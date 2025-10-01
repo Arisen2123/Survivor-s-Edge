@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 255dc713dcf3a9f46a34d863e5f10a27
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  - playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+  - playerExperience: {fileID: 11400000, guid: 27beb35a7fd8949459f47a6e4ab35c5a, type: 2}
+  - HUDPrefab: {fileID: 117406867767000513, guid: 56a9e7ea66a68204a98453b625f699ca, type: 3}
+  - inputActionAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

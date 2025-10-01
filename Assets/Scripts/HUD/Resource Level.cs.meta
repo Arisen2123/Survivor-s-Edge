@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 27ae765367f24df42b807cc0aebada2a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - Mana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+  - Health: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  - character: {instanceID: 0}
+  - healthMask: {instanceID: 0}
+  - healthText: {instanceID: 0}
+  - manaMask: {instanceID: 0}
+  - manaText: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
