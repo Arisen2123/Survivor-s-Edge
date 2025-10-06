@@ -12,7 +12,7 @@ public class PlayerMouseControll : MonoBehaviour
 
     private void Awake()
     {
-        player = GetComponent<NavMeshAgent>();
+        //player = GetComponent<NavMeshAgent>();
         player.updateRotation = false;
         player.updateUpAxis = false;
     }
