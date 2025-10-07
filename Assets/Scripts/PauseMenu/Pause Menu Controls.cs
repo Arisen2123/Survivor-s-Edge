@@ -1,68 +1,93 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PauseMenuControls : MonoBehaviour
 {
+    public GameObject controlsKeyboard;
+    public GameObject controlsMouse;
+    public GameObject Player;
+    
     public InputAction pauseActionUI;
     public InputAction pauseActionPlayer;
+    public InputAction pauseActionPlayerMouse;
     
-    public GameObject pauseMenu_obj;
-    public GameObject pauseOptions_obj;
+    public GameObject pauseMenuObj;
+    public GameObject pauseOptionsObj;
     public InputActionAsset inputActionAsset;
 
-    public void pauseResume()
+    public void PauseResume()
     {
-        pauseMenu_obj.SetActive(false);
+        pauseMenuObj.SetActive(false);
         inputActionAsset.FindActionMap("UI").Enable();
         inputActionAsset.FindActionMap("Player").Enable();
     }
 
-    public GameObject pauseControls_obj;
+    public GameObject pauseControlsObj;
 
-    public void pauseControls()
+    public void PauseControls()
     {
-        pauseOptions_obj.SetActive(false);
-        pauseControls_obj.SetActive(true);
+        pauseOptionsObj.SetActive(false);
+        pauseControlsObj.SetActive(true);
     }
 
-    public void pauseMenuReturn()
+    public void PauseMenuReturn()
     {
-        pauseControls_obj.SetActive(false);
-        pauseOptions_obj.SetActive(true);
+        pauseControlsObj.SetActive(false);
+        pauseOptionsObj.SetActive(true);
     }
 
-    public void exitGame()
+    public void ExitGame()
     {
         Application.Quit();
     }
 
-    public void saveControls()
+    public void SaveControls()
     {
         var rebinds = inputActionAsset.SaveBindingOverridesAsJson();
         PlayerPrefs.SetString("rebinds", rebinds);
         PlayerPrefs.Save();
     }
 
+    public void HandleDropdown(int value)
+    {
+        if (value == 0)
+        {
+            Player.GetComponent<Movement>().enabled = true;
+            Player.GetComponent<PlayerMouseControll>().enabled = false;
+            controlsKeyboard.SetActive(true);
+            controlsMouse.SetActive(false);
+        }
+        else if (value == 1)
+        {
+            Player.GetComponent<Movement>().enabled = false;
+            Player.GetComponent<PlayerMouseControll>().enabled = true;
+            controlsKeyboard.SetActive(false);
+            controlsMouse.SetActive(true);
+        }
+    }
+    
     private void Awake()
-    {  
+    {
+        pauseActionPlayerMouse = inputActionAsset.FindAction("Player(Mouse)/Pause");
         pauseActionPlayer = inputActionAsset.FindAction("Player/Pause");
         pauseActionUI = inputActionAsset.FindAction("UI/Pause");
     }
 
     private void Update()
     {
-        if (pauseActionUI == null || pauseActionPlayer == null) return;
+        if (pauseActionUI == null || pauseActionPlayer == null || pauseActionPlayerMouse == null) return;
         if (pauseActionPlayer.WasPressedThisFrame())
         {
             inputActionAsset.FindActionMap("Player").Disable();
             inputActionAsset.FindActionMap("UI").Enable();
-            pauseMenu_obj.SetActive(true);
+            pauseMenuObj.SetActive(true);
         }
         else if (pauseActionUI.WasReleasedThisFrame())
         {
             inputActionAsset.FindActionMap("UI").Disable();
+            
             inputActionAsset.FindActionMap("Player").Enable();
-            pauseMenu_obj.SetActive(false);
         }
         
     }
