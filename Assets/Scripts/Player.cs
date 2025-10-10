@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
@@ -17,10 +19,30 @@ public class Player : MonoBehaviour
         ResourceLevel = Instantiate(HUDPrefab);
         ResourceLevel.character = this;
     }
-    
-    void Update()
+
+    void Awake()
     {
-        
+        string m_MouseControlled = PlayerPrefs.GetString("ControlScheme");
+        if (String.IsNullOrEmpty(m_MouseControlled))
+        {
+            Debug.LogError("Control scheme not found, setting default.");
+            this.GetComponent<Movement>().enabled = true;
+            this.GetComponent<NavMeshAgent>().enabled = false;
+            return;
+        }
+
+        if (m_MouseControlled == "Mouse")
+        {
+            this.GetComponent<Movement>().enabled = false;
+            this.GetComponent<PlayerMouseControll>().enabled = true;
+            this.GetComponent<NavMeshAgent>().enabled = true;
+        }
+        else if (m_MouseControlled == "Keyboard")
+        {
+            this.GetComponent<Movement>().enabled = true;
+            this.GetComponent<PlayerMouseControll>().enabled = false;
+            this.GetComponent<NavMeshAgent>().enabled = false;
+        }
     }
 
     private void addHealth(int amount)

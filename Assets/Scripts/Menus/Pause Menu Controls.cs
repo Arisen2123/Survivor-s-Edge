@@ -4,8 +4,6 @@ using UnityEngine.InputSystem;
 
 public class PauseMenuControls : MonoBehaviour
 {
-    public GameObject controlsKeyboard;
-    public GameObject controlsMouse;
     public GameObject Player;
     
     public InputAction pauseActionUI;
@@ -48,24 +46,6 @@ public class PauseMenuControls : MonoBehaviour
         PlayerPrefs.SetString("rebinds", rebinds);
         PlayerPrefs.Save();
     }
-
-    public void HandleDropdown(int value)
-    {
-        if (value == 0)
-        {
-            Player.GetComponent<Movement>().enabled = true;
-            Player.GetComponent<PlayerMouseControll>().enabled = false;
-            controlsKeyboard.SetActive(true);
-            controlsMouse.SetActive(false);
-        }
-        else if (value == 1)
-        {
-            Player.GetComponent<Movement>().enabled = false;
-            Player.GetComponent<PlayerMouseControll>().enabled = true;
-            controlsKeyboard.SetActive(false);
-            controlsMouse.SetActive(true);
-        }
-    }
     
     private void Awake()
     {
@@ -76,18 +56,18 @@ public class PauseMenuControls : MonoBehaviour
 
     private void Update()
     {
-        if (pauseActionUI == null || pauseActionPlayer == null || pauseActionPlayerMouse == null) return;
+        if (pauseActionUI == null || pauseActionPlayer == null) return;
         if (pauseActionPlayer.WasPressedThisFrame())
         {
             inputActionAsset.FindActionMap("Player").Disable();
             inputActionAsset.FindActionMap("UI").Enable();
             pauseMenuObj.SetActive(true);
         }
-        else if (pauseActionUI.WasReleasedThisFrame())
+        else if (pauseActionUI.WasPressedThisFrame())
         {
             inputActionAsset.FindActionMap("UI").Disable();
-            
             inputActionAsset.FindActionMap("Player").Enable();
+            pauseMenuObj.SetActive(false);
         }
         
     }
