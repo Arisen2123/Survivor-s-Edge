@@ -75,7 +75,6 @@ public class MainMenu : MonoBehaviour
 
     public void StartSingleplayer()
     {
-        Debug.Log("Starting singleplayer");
         actions.FindActionMap("UI").Disable();
         actions.FindActionMap("Player").Enable();
         SceneManager.LoadScene(singleplayerSceneName);

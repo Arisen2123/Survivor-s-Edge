@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Samples.RebindUI;
+using UnityEngine.SceneManagement;
 
 public class PauseMenuControls : MonoBehaviour
 {
@@ -12,16 +14,20 @@ public class PauseMenuControls : MonoBehaviour
     
     public GameObject pauseMenuObj;
     public GameObject pauseOptionsObj;
-    public InputActionAsset inputActionAsset;
+    public GameObject pauseControlsObj;
+    public GameObject confirmUnsavedObj;
+    
+    public InputActionAsset actions;
+    
+    private string menuSceneName = "MainMenu";
 
     public void PauseResume()
     {
         pauseMenuObj.SetActive(false);
-        inputActionAsset.FindActionMap("UI").Enable();
-        inputActionAsset.FindActionMap("Player").Enable();
+        actions.FindActionMap("UI").Enable();
+        actions.FindActionMap("Player").Enable();
     }
 
-    public GameObject pauseControlsObj;
 
     public void PauseControls()
     {
@@ -42,16 +48,41 @@ public class PauseMenuControls : MonoBehaviour
 
     public void SaveControls()
     {
-        var rebinds = inputActionAsset.SaveBindingOverridesAsJson();
+        var rebinds = actions.SaveBindingOverridesAsJson();
         PlayerPrefs.SetString("rebinds", rebinds);
         PlayerPrefs.Save();
+        confirmUnsavedObj.SetActive(false);
+        pauseControlsObj.SetActive(false);
+        pauseOptionsObj.SetActive(true);
+    }
+
+    public void ReturnToMenu()
+    {
+        actions.FindActionMap("UI").Enable();
+        actions.FindActionMap("Player").Disable();
+        SceneManager.LoadScene(menuSceneName);
+    }
+
+    public void DiscardChanges()
+    {
+        var rebinds = PlayerPrefs.GetString("rebinds");
+        
+        if (actions.SaveBindingOverridesAsJson() != PlayerPrefs.GetString("rebinds"))
+        {
+            actions.LoadBindingOverridesFromJson(rebinds);
+            Debug.Log("Changes discarded");
+        }
+        confirmUnsavedObj.SetActive(false);
+        
+        pauseControlsObj.SetActive(false);
+        pauseOptionsObj.SetActive(true);
     }
     
     private void Awake()
     {
-        pauseActionPlayerMouse = inputActionAsset.FindAction("Player(Mouse)/Pause");
-        pauseActionPlayer = inputActionAsset.FindAction("Player/Pause");
-        pauseActionUI = inputActionAsset.FindAction("UI/Pause");
+        pauseActionPlayerMouse = actions.FindAction("Player(Mouse)/Pause");
+        pauseActionPlayer = actions.FindAction("Player/Pause");
+        pauseActionUI = actions.FindAction("UI/Pause");
     }
 
     private void Update()
@@ -59,15 +90,28 @@ public class PauseMenuControls : MonoBehaviour
         if (pauseActionUI == null || pauseActionPlayer == null) return;
         if (pauseActionPlayer.WasPressedThisFrame())
         {
-            inputActionAsset.FindActionMap("Player").Disable();
-            inputActionAsset.FindActionMap("UI").Enable();
+            actions.FindActionMap("Player").Disable();
+            actions.FindActionMap("UI").Enable();
             pauseMenuObj.SetActive(true);
         }
         else if (pauseActionUI.WasPressedThisFrame())
         {
-            inputActionAsset.FindActionMap("UI").Disable();
-            inputActionAsset.FindActionMap("Player").Enable();
-            pauseMenuObj.SetActive(false);
+            Debug.Log("esc");
+            if (actions.SaveBindingOverridesAsJson() != PlayerPrefs.GetString("rebinds"))
+            {
+                confirmUnsavedObj.SetActive(true);
+            }
+            else if (pauseControlsObj.activeSelf)
+            {
+                pauseControlsObj.SetActive(false);
+                pauseOptionsObj.SetActive(true);
+            }
+            else
+            {
+                PauseResume();
+                pauseOptionsObj.SetActive(true);
+                pauseControlsObj.SetActive(false);
+            }
         }
         
     }

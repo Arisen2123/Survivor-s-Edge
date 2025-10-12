@@ -15,15 +15,18 @@ public class DropdownHandle : MonoBehaviour
     {
         if (PlayerPrefs.GetString("ControlScheme") == "Keyboard")
         {
+            controlsMouse.SetActive(false);
+            controlsKeyboard.SetActive(true);
             dropdown.SetValueWithoutNotify(0);
-            // dropdown.value = 0;
         }
         else if (PlayerPrefs.GetString("ControlScheme") == "Mouse")
         {
+            controlsMouse.SetActive(true);
+            controlsKeyboard.SetActive(false);
             dropdown.SetValueWithoutNotify(1);
-            // dropdown.value = 1;
         }
         dropdown.RefreshShownValue();
+        
     }
     public void HandleDropdown(int value)
     {
