@@ -4,42 +4,41 @@ using UnityEngine.InputSystem;
 
 public class Movement : MonoBehaviour
 {
-    public InputActionAsset InputActions;
+    public InputActionAsset inputActions;
     public InputAction moveAction;
 
-    [SerializeField] public float movespeed = 3.0f;
+    [SerializeField] public float basicMovespeed = 3.0f;
+    [HideInInspector] public float currentMovespeed;
     
-    Rigidbody2D rb;
-    
-
+    Rigidbody2D m_rb;
 
     private void OnEnable()
     {
-        InputActions.FindActionMap("Player").Enable();
+        inputActions.FindActionMap("Player").Enable();
     }
 
     private void OnDisable()
     {
-        InputActions.FindActionMap("Player").Disable();
+        inputActions.FindActionMap("Player").Disable();
     }
     
     private void Awake()
     {
-        if (InputActions == null) return;
+        if (inputActions == null) return;
         
-        moveAction = InputActions.FindAction("Move");
+        moveAction = inputActions.FindAction("Move");
         if (moveAction == null) return;
         
         moveAction.Enable();
-
         
-        rb = GetComponent<Rigidbody2D>();
+        m_rb = GetComponent<Rigidbody2D>();
+        currentMovespeed = basicMovespeed;
     }
     
     private void FixedUpdate()
     {
         Vector2 moveValue = moveAction.ReadValue<Vector2>();
-        rb.linearVelocity = moveValue.normalized * movespeed;
+        m_rb.linearVelocity = moveValue.normalized * currentMovespeed;
     }
 
    

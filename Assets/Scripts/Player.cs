@@ -8,7 +8,7 @@ public class Player : MonoBehaviour
     public PlayerResource playerHealth;
     public PlayerResource playerMana;
     public PlayerExperience playerExperience;
-    public ResourceLevel ResourceLevel;
+    [HideInInspector] public ResourceLevel ResourceLevel;
 
     public ResourceLevel HUDPrefab;
     
