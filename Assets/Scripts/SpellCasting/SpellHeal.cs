@@ -72,7 +72,7 @@ public class SpellHeal : MonoBehaviour
             else
             {
                 var remainingTime = (int)cooldown.RemainingCooldown()+1;
-                m_SpellCooldownText.text = remainingTime.ToString() + "s";
+                m_SpellCooldownText.text = remainingTime + "s";
             }
             
         }
