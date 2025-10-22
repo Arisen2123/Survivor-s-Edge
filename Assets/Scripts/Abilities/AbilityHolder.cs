@@ -14,6 +14,7 @@ public class AbilityHolder : MonoBehaviour
     private Transform m_HUDRoot;
     private Image m_SpellSlotMask;
     private TMP_Text m_SpellCooldownText;
+    private float m_ActiveDurationTime;
     
     // private float m_CooldownTime;
     // private float activeTime;
@@ -73,7 +74,9 @@ public class AbilityHolder : MonoBehaviour
             {
                 m_SpellCooldownText = cooldownTextTr.GetComponentInChildren<TMP_Text>();
             }
-            
+
+            ability.cooldownText = m_SpellCooldownText;
+            ability.slotMask = m_SpellSlotMask;
             ability.SetIcon(slotRoot);
             ability.state = Ability.AbilityState.ready;
         }
@@ -90,7 +93,7 @@ public class AbilityHolder : MonoBehaviour
             switch (ability.state)
             {
                 case Ability.AbilityState.ready:
-                    m_SpellCooldownText.text = "Ready";
+                    ability.cooldownText.text = "Ready";
                     if (ability.useAbilityAction.WasPressedThisFrame())
                     {
                         ability.Activate(gameObject);
@@ -98,22 +101,25 @@ public class AbilityHolder : MonoBehaviour
                     }
                     break;
                 case Ability.AbilityState.active:
-                    if (ability.activeTime > 0)
+                    if (m_ActiveDurationTime > 0)
                     {
-                        ability.activeTime -= Time.deltaTime;
+                        m_ActiveDurationTime -= Time.deltaTime;
                     }
                     else
                     {
+                        ability.Deactivate(gameObject);
                         ability.state = Ability.AbilityState.cooldown;
                         ability.currentCooldownTime = ability.cooldownTime;
                     }
                     break;
                 case Ability.AbilityState.cooldown:
+                    m_ActiveDurationTime = ability.activeTime;
+                    
                     if (ability.currentCooldownTime > 0)
                     {
                         ability.currentCooldownTime -= Time.deltaTime;
                         var remainingTime = (int)ability.currentCooldownTime+1;
-                        m_SpellCooldownText.text = remainingTime + "s";
+                        ability.cooldownText.text = remainingTime + "s";
                     }
                     else
                     {
@@ -123,7 +129,7 @@ public class AbilityHolder : MonoBehaviour
             }
             if (ability.currentCooldownTime >= 0)
             {
-                m_SpellSlotMask.fillAmount = ability.currentCooldownTime / ability.cooldownTime;
+                ability.slotMask.fillAmount = ability.currentCooldownTime / ability.cooldownTime;
             }
         }
         

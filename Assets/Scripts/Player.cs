@@ -14,9 +14,14 @@ public class Player : MonoBehaviour
     
     
     public InputActionAsset inputActionAsset;
-    void Start()
+    private void OnEnable()
     {
-        
+        inputActionAsset.FindActionMap("Player").Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputActionAsset.FindActionMap("Player").Disable();
     }
 
     void Awake()

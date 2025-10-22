@@ -12,15 +12,15 @@ public class Movement : MonoBehaviour
     
     Rigidbody2D m_rb;
 
-    private void OnEnable()
-    {
-        inputActions.FindActionMap("Player").Enable();
-    }
-
-    private void OnDisable()
-    {
-        inputActions.FindActionMap("Player").Disable();
-    }
+    // private void OnEnable()
+    // {
+    //     inputActions.FindActionMap("Player").Enable();
+    // }
+    //
+    // private void OnDisable()
+    // {
+    //     inputActions.FindActionMap("Player").Disable();
+    // }
     
     private void Awake()
     {

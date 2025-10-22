@@ -1,4 +1,5 @@
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -10,11 +11,14 @@ public class Ability : ScriptableObject
     public string description;
     public float cooldownTime;
     public float activeTime;
-    public int assignedSlot;
-    public float currentCooldownTime;
-    public InputAction useAbilityAction;
+    
+    [HideInInspector] public float currentCooldownTime;
+    [HideInInspector] public InputAction useAbilityAction;
+    [HideInInspector] public Image slotMask;
+    [HideInInspector] public TMP_Text cooldownText;
 
     private Image m_SpellIcon;
+    
     
     public enum AbilityState
     {
@@ -25,6 +29,8 @@ public class Ability : ScriptableObject
     public AbilityState state;
 
     public virtual void Activate(GameObject parent) {}
+    
+    public virtual void Deactivate(GameObject parent) {}
 
     public void SetIcon(Transform slotRoot)
     {
