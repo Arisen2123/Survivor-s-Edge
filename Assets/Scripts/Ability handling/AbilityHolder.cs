@@ -8,18 +8,12 @@ using UnityEngine.UI;
 public class AbilityHolder : MonoBehaviour
 {
     public InputActionAsset inputActions;
-    // private InputAction m_UseAbilityAction;
     
     private Player m_Player;
     private Transform m_HUDRoot;
     private Image m_SpellSlotMask;
     private TMP_Text m_SpellCooldownText;
     private float m_ActiveDurationTime;
-    
-    // private float m_CooldownTime;
-    // private float activeTime;
-    // private float m_CurrentCooldown;
-    // private int spellSlot;
     
     public Ability ability1;
     public Ability ability2;
@@ -44,9 +38,6 @@ public class AbilityHolder : MonoBehaviour
             if (ability.useAbilityAction != null) ability.useAbilityAction.Enable();
             ability.currentCooldownTime = 0;
         }
-        // spellSlot = ability.assignedSlot;
-        
-        
     }
 
     void Start()
@@ -80,8 +71,6 @@ public class AbilityHolder : MonoBehaviour
             ability.SetIcon(slotRoot);
             ability.state = Ability.AbilityState.ready;
         }
-        // m_CooldownTime = ability.cooldownTime;
-        
     }
     
     void Update()
