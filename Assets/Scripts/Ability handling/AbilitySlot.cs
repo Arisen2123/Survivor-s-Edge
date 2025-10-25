@@ -6,22 +6,25 @@ using UnityEngine.InputSystem;
 public class AbilitySlot : MonoBehaviour, IDropHandler
 {
     [HideInInspector] public AbilityHolder abilityHolder;
+    [HideInInspector] public Ability newAbility;
     public InputActionAsset actions;
+    [HideInInspector] public int slotNumber;
 
     void Awake()
     {
         abilityHolder = GameObject.Find("Player").GetComponent<AbilityHolder>();
+        slotNumber = int.Parse(gameObject.name.Split(" ")[2]);
     }
     
     public void OnDrop(PointerEventData eventData)
     {
         if (eventData.pointerDrag != null)
         {
-            Ability newAbility = eventData.pointerDrag.GetComponent<DragNDrop>().ability;
+            newAbility = eventData.pointerDrag.GetComponent<DragNDrop>().ability;
             newAbility.state = Ability.AbilityState.active;
             for (int i = 1; i <= 6; i++)
             {
-                if (i == int.Parse(gameObject.name.Split(" ")[2]))
+                if (i == slotNumber)
                 {
                     if (!abilityHolder.m_abilities.Contains(newAbility))
                     {

@@ -90,7 +90,6 @@ public class AbilityHolder : MonoBehaviour
         foreach (var ability in m_abilities)
         {
             if (ability == null) continue;
-            Debug.Log(ability.useAbilityAction);
             switch (ability.state)
             {
                 case Ability.AbilityState.ready:
