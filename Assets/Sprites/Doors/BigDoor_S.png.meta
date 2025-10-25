@@ -137,7 +137,7 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: 8be05940a19e31870800000000000000
       internalID: 8652515607064153784
@@ -159,7 +159,7 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: 3c9fe8e9a29060810800000000000000
       internalID: 1731081185423980995
@@ -181,7 +181,7 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: 383cb2ef78b63db90800000000000000
       internalID: -7218307545915735165
@@ -202,8 +202,16 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: -3, y: -8}
+        - {x: 14, y: -5}
+        - {x: 14, y: -16}
+        - {x: -2, y: -20}
+      - - {x: -3, y: 8}
+        - {x: 14, y: 5}
+        - {x: 14, y: 17}
+        - {x: -3, y: 20}
+      tessellationDetail: 0
       bones: []
       spriteID: faafec05c1b3a60a0800000000000000
       internalID: -6887627687308887377
@@ -224,8 +232,16 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: -3, y: 9}
+        - {x: 15, y: 9}
+        - {x: 14, y: 20}
+        - {x: -3, y: 20}
+      - - {x: -3, y: -21}
+        - {x: 15, y: -21}
+        - {x: 15, y: -7}
+        - {x: -3, y: -7}
+      tessellationDetail: 0
       bones: []
       spriteID: da1b399294f6c2bb0800000000000000
       internalID: -4959466729620917843
@@ -246,8 +262,16 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: -3, y: 8}
+        - {x: 14, y: 8}
+        - {x: 14, y: 20}
+        - {x: -3, y: 20}
+      - - {x: -4, y: -20}
+        - {x: 15, y: -20}
+        - {x: 15, y: -7}
+        - {x: -4, y: -7}
+      tessellationDetail: 0
       bones: []
       spriteID: 050902586210b87f0800000000000000
       internalID: -609392059624681392

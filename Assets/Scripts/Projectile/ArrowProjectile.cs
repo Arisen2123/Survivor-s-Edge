@@ -1,0 +1,39 @@
+using UnityEngine;
+
+public class ArrowProjectile : MonoBehaviour
+{
+    public float speed = 2f;
+    
+    public Vector3 target;
+    public Vector3 start;
+    private BoxCollider2D boxCollider;
+
+    private void Awake()
+    {
+        boxCollider = GetComponent<BoxCollider2D>();
+    }
+    
+    void Update()
+    {
+        transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+    }
+
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        gameObject.SetActive(false);
+        boxCollider.enabled = false;
+        Debug.Log("Trafienie przeciwnika");
+    }
+
+    public void SetDirection(Vector3 _target, Vector3 _start)
+    {
+        target = _target;
+        transform.position = _start;
+        Vector3 direction = target - transform.position;
+        float angleRadians = Mathf.Atan2(direction.y, direction.x);
+        float angleDegrees = angleRadians * Mathf.Rad2Deg;
+        transform.eulerAngles = new Vector3(0, 0, angleDegrees - 90f);
+        gameObject.SetActive(true);
+        boxCollider.enabled = true;
+    }
+}
