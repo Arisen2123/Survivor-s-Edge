@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c26438c0d7192b49bbf8047970acfab, type: 3}
   m_Name: Dash Ability
   m_EditorClassIdentifier: Assembly-CSharp::DashAbility
-  name: 
+  name: Dash
   icon: {fileID: 7110878671101974141, guid: 1cc12faa6267de4438076d771cc38615, type: 3}
   description: 
   cooldownTime: 1
   activeTime: 0.1
-  currentCooldownTime: 0.21030734
+  currentCooldownTime: -0.0011137545
   useAbilityAction:
     m_Name: Spell Slot 2
     m_Type: 1
@@ -29,5 +29,5 @@ MonoBehaviour:
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
-  state: 1
+  state: 0
   dashSpeed: 50
