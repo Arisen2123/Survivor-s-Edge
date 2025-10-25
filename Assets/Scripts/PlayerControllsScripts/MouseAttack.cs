@@ -20,7 +20,7 @@ public class MouseAttack : MonoBehaviour
     
     void Update()
     {
-        if (Mouse.current.rightButton.wasPressedThisFrame)
+        if (Mouse.current.rightButton.wasPressedThisFrame && anim.GetBool("isMoving") == false)
         {
             Vector3 mousePosition = Mouse.current.position.ReadValue();
             mousePosition.z = 10f;
@@ -50,19 +50,23 @@ public class MouseAttack : MonoBehaviour
         ArrowPointer.transform.position = new Vector3(target.x, target.y, 0);
         if (math.abs(animAttack.x) > math.abs(animAttack.y))
         {
-            anim.SetTrigger("AttackSide");
             anim.SetBool("isAttack", true);
-            if (animAttack.x > 0)
-                transform.localScale = new Vector3(-1, 1, 1);
-            else
+            anim.SetTrigger("AttackSide");
+            //Debug.Log(animAttack.x < 0);
+            if (animAttack.x < 0)
                 transform.localScale = new Vector3(1, 1, 1);
+            else
+            {
+                Debug.Log("jest w else");
+                transform.localScale = new Vector3(-1, 1, 1);
+            }
         }
         else
         {
             anim.SetBool("isAttack", true);
             if (animAttack.y > 0)
             {
-                anim.SetTrigger("AttackUP");
+                anim.SetTrigger("AttackUp");
             }
             if (animAttack.y < 0)
             {
