@@ -150,8 +150,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7667652314839777808}
   - component: {fileID: 4289844150591208913}
+  - component: {fileID: 3822564312705183190}
   m_Layer: 5
-  m_Name: Spell Slot (2)
+  m_Name: Spell Slot 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -204,6 +205,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &3822564312705183190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153080828454598702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d01cf0711dc87c46bd3913fe95142a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  abilityHolder: {fileID: 0}
+  actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &196973482420778574
 GameObject:
   m_ObjectHideFlags: 0
@@ -1076,8 +1091,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4762433991219078911}
   - component: {fileID: 7763133160109709375}
+  - component: {fileID: 8914480552469550634}
   m_Layer: 5
-  m_Name: Spell Slot (6)
+  m_Name: Spell Slot 6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1130,6 +1146,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &8914480552469550634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323543020430712645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d01cf0711dc87c46bd3913fe95142a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  abilityHolder: {fileID: 0}
+  actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &1340049522992846119
 GameObject:
   m_ObjectHideFlags: 0
@@ -1140,8 +1170,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2822276880086302839}
   - component: {fileID: 6585451377341586884}
+  - component: {fileID: 5565624609217105185}
   m_Layer: 5
-  m_Name: Spell Slot (3)
+  m_Name: Spell Slot 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1194,6 +1225,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &5565624609217105185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340049522992846119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d01cf0711dc87c46bd3913fe95142a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  abilityHolder: {fileID: 0}
+  actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &1631179806721690500
 GameObject:
   m_ObjectHideFlags: 0
@@ -1343,8 +1388,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6351386096186015483}
   - component: {fileID: 2939969503858205129}
+  - component: {fileID: 7855693782464036936}
   m_Layer: 5
-  m_Name: Spell Slot (4)
+  m_Name: Spell Slot 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1397,6 +1443,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &7855693782464036936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773789610948928117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d01cf0711dc87c46bd3913fe95142a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  abilityHolder: {fileID: 0}
+  actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &1836554440768353706
 GameObject:
   m_ObjectHideFlags: 0
@@ -2170,7 +2230,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!114 &1703221008891889582
 MonoBehaviour:
@@ -2619,8 +2679,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1391294487197093146}
   - component: {fileID: 3313047390589421035}
+  - component: {fileID: 7968773352280574781}
   m_Layer: 5
-  m_Name: Spell Slot (5)
+  m_Name: Spell Slot 5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2673,6 +2734,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &7968773352280574781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3669610539640970934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d01cf0711dc87c46bd3913fe95142a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  abilityHolder: {fileID: 0}
+  actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &3852893085398303987
 GameObject:
   m_ObjectHideFlags: 0
@@ -4544,8 +4619,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6612149510876274458}
   - component: {fileID: 825195037061633722}
+  - component: {fileID: 412006010893122046}
   m_Layer: 5
-  m_Name: Spell Slot (1)
+  m_Name: Spell Slot 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4598,6 +4674,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &412006010893122046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6393942075337797169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d01cf0711dc87c46bd3913fe95142a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilitySlot
+  abilityHolder: {fileID: 0}
+  actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &6768508942830707437
 GameObject:
   m_ObjectHideFlags: 0

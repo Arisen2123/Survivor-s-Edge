@@ -20,7 +20,10 @@ public class AbilityChoiceHolder : MonoBehaviour
             return numA.CompareTo(numB);
         });
 
-
+        foreach (Image abilitySlot in abilitySlots)
+        {
+            abilitySlot.sprite = null;
+        }
 
         foreach (Ability ability in abilities.unlockedAbilities)
         {
@@ -30,8 +33,10 @@ public class AbilityChoiceHolder : MonoBehaviour
                 {
                     slot.gameObject.SetActive(true);
                     slot.sprite = ability.icon;
+                    slot.gameObject.GetComponentInParent<DragNDrop>().ability = ability;
                     break;
                 }
+                
             }
         }
         

@@ -32,14 +32,16 @@ public class Ability : ScriptableObject
     
     public virtual void Deactivate(GameObject parent) {}
 
-    public void SetIcon(Transform slotRoot, string componentName = "Spell Icon")
+    public void SetIcon(Image slotRoot, string componentName = "Spell Icon")
     {
         if (icon == null) return;
         
-        m_SpellIcon = slotRoot ? slotRoot.GetComponentsInChildren<Image>(true)
-                .FirstOrDefault(i => i.name == componentName)
-            : null;
-        m_SpellIcon.sprite = icon;
-        m_SpellIcon.gameObject.SetActive(true);
+        // m_SpellIcon = slotRoot ? slotRoot.GetComponentsInChildren<Image>(true)
+        //         .FirstOrDefault(i => i.name == componentName)
+        //     : null;
+        // m_SpellIcon.sprite = null;
+        // m_SpellIcon.sprite = icon;
+        slotRoot.sprite = icon;
+        slotRoot.gameObject.SetActive(true);
     }
 }

@@ -1,0 +1,86 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class DragNDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
+{
+    [SerializeField] private Canvas canvas;
+    private RectTransform rectTransform;
+    private CanvasGroup canvasGroup;
+    private Transform originalParent;
+    private int originalSiblingIndex;
+    private int originalSortingOrder;
+    private Canvas dragOverlayCanvas;
+    private Vector2 originalPosition;
+    
+    public Ability ability;
+    private AbilityHolder abilityHolder;
+
+    private void Awake()
+    {
+        rectTransform = GetComponent<RectTransform>();
+        canvasGroup = GetComponent<CanvasGroup>();
+        originalSortingOrder  = canvas.sortingOrder;
+        
+        CreateDragOverlayCanvas();
+    }
+    
+    private void CreateDragOverlayCanvas()
+    {
+        GameObject dragCanvasObj = GameObject.Find("DragOverlayCanvas");
+        
+        if (dragCanvasObj == null)
+        {
+            dragCanvasObj = new GameObject("DragOverlayCanvas");
+            dragOverlayCanvas = dragCanvasObj.AddComponent<Canvas>();
+            dragOverlayCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            dragOverlayCanvas.sortingOrder = 100;
+
+            var scaler = dragCanvasObj.AddComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            
+            dragCanvasObj.AddComponent<UnityEngine.UI.GraphicRaycaster>();
+        }
+        else
+        {
+            dragOverlayCanvas = dragCanvasObj.GetComponent<Canvas>();
+        }
+    }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        if (ability == null) return;
+        
+        originalPosition = rectTransform.anchoredPosition;
+        originalParent = transform.parent;
+        originalSiblingIndex = transform.GetSiblingIndex();
+        canvasGroup.blocksRaycasts = false;
+        canvasGroup.alpha = 0.8f;
+
+        canvas.sortingOrder = 0;
+        
+        transform.SetParent(dragOverlayCanvas.transform);
+        transform.SetAsLastSibling();
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        if (ability == null) return;
+        
+        rectTransform.anchoredPosition += eventData.delta /  canvas.scaleFactor;
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        if (ability == null) return;
+        
+        canvasGroup.blocksRaycasts = true;
+        canvasGroup.alpha = 1f;
+        
+        canvas.sortingOrder = originalSortingOrder;
+        
+        transform.SetParent(originalParent);
+        transform.SetSiblingIndex(originalSiblingIndex);
+        rectTransform.anchoredPosition = originalPosition;
+    }
+}
