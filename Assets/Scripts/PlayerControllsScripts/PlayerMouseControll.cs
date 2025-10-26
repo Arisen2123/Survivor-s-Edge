@@ -9,14 +9,17 @@ public class PlayerMouseControll : MonoBehaviour
     [HideInInspector] public NavMeshAgent player;
     public Animator anim;
     private Vector3 lastPosition;
+    private Rigidbody2D rb;
 
     private void Awake()
     {
         //player = GetComponent<NavMeshAgent>();
         // anim = GetComponent<Animator>();
         player = GetComponent<NavMeshAgent>();
+        rb = GetComponent<Rigidbody2D>();
         player.updateRotation = false;
         player.updateUpAxis = false;
+        player.updatePosition = false;
     }
     
     private void Start()
@@ -39,6 +42,8 @@ public class PlayerMouseControll : MonoBehaviour
             {
                 //Debug.Log((target - transform.position));
                 AnimationCon(target);
+                player.ResetPath();
+                rb.linearVelocity = Vector3.zero;
                 player.SetDestination(target);
             }
         }
@@ -46,6 +51,15 @@ public class PlayerMouseControll : MonoBehaviour
         anim.SetBool("isMoving", isMoving);
         //anim.SetBool("isMoving", !(Vector3.Distance(transform.position, lastPosition) < 0.01f));
         lastPosition = transform.position;
+    }
+    private void FixedUpdate()
+    {
+        if (player.hasPath)
+        {
+            Vector3 next = player.nextPosition;
+            Vector2 newPos = Vector2.MoveTowards(rb.position, next, player.speed * Time.fixedDeltaTime);
+            rb.MovePosition(newPos);
+        }
     }
     
     public Vector3 GetTargetPosition()
