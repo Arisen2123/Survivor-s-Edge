@@ -5,22 +5,16 @@ using UnityEngine.InputSystem;
 public class DashAbility : Ability
 {
     private Rigidbody2D m_rb;
-    public int dashSpeed;
+    public float dashSpeed = 80f;
+    public float minimumDashSpeed = 20f;
+    public float dashSpeedDrop = 10f;
+    private Movement m_Movement;
     public override void Activate(GameObject parent)
     {
-        parent.GetComponent<Movement>().enabled = false;
-        
-        m_rb = parent.GetComponent<Rigidbody2D>();
-        Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
-        Vector2 direction = (mousePosition - m_rb.position).normalized;
-        // Movement movement = parent.GetComponent<Movement>();
-        
-        // m_rb.linearVelocity = movement.moveAction.ReadValue<Vector2>().normalized * dashSpeed;
-        m_rb.linearVelocity = direction * dashSpeed;
-    }
-
-    public override void Deactivate(GameObject parent)
-    {
-        parent.GetComponent<Movement>().enabled = true;
+        m_Movement = parent.GetComponent<Movement>();
+        m_Movement.dashSpeedDrop = dashSpeedDrop;
+        m_Movement.minimumDashSpeed = minimumDashSpeed;
+        m_Movement.dashSpeed = dashSpeed;
+        m_Movement.state = Movement.State.Dashing;
     }
 }
