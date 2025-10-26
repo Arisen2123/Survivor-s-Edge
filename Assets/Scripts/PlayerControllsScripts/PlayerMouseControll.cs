@@ -18,6 +18,11 @@ public class PlayerMouseControll : MonoBehaviour
         player.updateRotation = false;
         player.updateUpAxis = false;
     }
+    
+    private void Start()
+    {
+        anim.runtimeAnimatorController = anim.runtimeAnimatorController;
+    }
 
     private void Update()
     {
@@ -37,7 +42,9 @@ public class PlayerMouseControll : MonoBehaviour
                 player.SetDestination(target);
             }
         }
-        anim.SetBool("isMoving", !(Vector3.Distance(transform.position, lastPosition) < 0.01f));
+        bool isMoving = player.velocity.magnitude > 0.05f;
+        anim.SetBool("isMoving", isMoving);
+        //anim.SetBool("isMoving", !(Vector3.Distance(transform.position, lastPosition) < 0.01f));
         lastPosition = transform.position;
     }
     
