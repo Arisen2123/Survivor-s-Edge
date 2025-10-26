@@ -1,0 +1,47 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class ShowTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+{
+    private Ability ability;
+    private int slotNumber;
+    private AbilityHolder abilityHolder;
+
+    void Start()
+    {
+        if (GetComponent<DragNDrop>() != null)
+        {
+            ability = GetComponent<DragNDrop>().ability;
+        }
+        else if (GetComponent<AbilitySlot>() != null)
+        {
+            abilityHolder = GetComponent<AbilitySlot>().abilityHolder;
+            slotNumber = GetComponent<AbilitySlot>().slotNumber;
+            
+            ability = abilityHolder.m_abilities[slotNumber - 1];
+        }
+    }
+
+    void OnDisable()
+    {
+        if (TooltipManager.Instance == null) return;
+        
+        TooltipManager.Instance?.HideTooltip();
+    }
+    
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (ability == null) return;
+        if (TooltipManager.Instance == null) return;
+        
+        TooltipManager.Instance?.ShowTooltip(ability);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (TooltipManager.Instance == null) return;
+        
+        TooltipManager.Instance?.HideTooltip();
+    }
+}

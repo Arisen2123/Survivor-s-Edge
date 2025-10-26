@@ -70,7 +70,6 @@ public class PauseMenuControls : MonoBehaviour
         if (actions.SaveBindingOverridesAsJson() != PlayerPrefs.GetString("rebinds"))
         {
             actions.LoadBindingOverridesFromJson(rebinds);
-            Debug.Log("Changes discarded");
         }
         confirmUnsavedObj.SetActive(false);
         
@@ -96,7 +95,6 @@ public class PauseMenuControls : MonoBehaviour
         }
         else if (pauseActionUI.WasPressedThisFrame())
         {
-            Debug.Log("esc");
             if (actions.SaveBindingOverridesAsJson() != PlayerPrefs.GetString("rebinds"))
             {
                 confirmUnsavedObj.SetActive(true);
