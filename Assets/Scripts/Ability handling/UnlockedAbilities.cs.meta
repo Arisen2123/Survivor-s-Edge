@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 6a31c5bf9add73b4e95965d8ebe36c62
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - heal: {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
+  - dash: {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

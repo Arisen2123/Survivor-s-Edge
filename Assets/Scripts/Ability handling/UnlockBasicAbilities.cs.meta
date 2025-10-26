@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e59de393c043ff243b7021534e19338b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - unlockedAbilities: {fileID: 11400000, guid: 24f7729adc8a44746a35295f6ba05d93, type: 2}
+  - basicAbility1: {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
+  - basicAbility2: {instanceID: 0}
+  - basicAbility3: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

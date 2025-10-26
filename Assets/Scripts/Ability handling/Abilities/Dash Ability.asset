@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c26438c0d7192b49bbf8047970acfab, type: 3}
+  m_Name: Dash Ability
+  m_EditorClassIdentifier: Assembly-CSharp::DashAbility
+  name: Dash
+  icon: {fileID: 7110878671101974141, guid: 1cc12faa6267de4438076d771cc38615, type: 3}
+  description: Player makes a dash in chosen direction.
+  cooldownTime: 1
+  activeTime: 0
+  currentCooldownTime: 0.17657398
+  useAbilityAction:
+    m_Name: Spell Slot 2
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: b831ac6a-a16d-4fb5-b3ea-f9736e3a0c9d
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  slotMask: {fileID: 0}
+  cooldownText: {fileID: 0}
+  state: 1
+  dashSpeed: 80
+  minimumDashSpeed: 20
+  dashSpeedDrop: 10

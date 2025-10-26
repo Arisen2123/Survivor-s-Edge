@@ -8,16 +8,20 @@ public class Player : MonoBehaviour
     public PlayerResource playerHealth;
     public PlayerResource playerMana;
     public PlayerExperience playerExperience;
-    ResourceLevel ResourceLevel;
+    [HideInInspector] public ResourceLevel ResourceLevel;
 
     public ResourceLevel HUDPrefab;
     
     
     public InputActionAsset inputActionAsset;
-    void Start()
+    private void OnEnable()
     {
-        ResourceLevel = Instantiate(HUDPrefab);
-        ResourceLevel.character = this;
+        inputActionAsset.FindActionMap("Player").Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputActionAsset.FindActionMap("Player").Disable();
     }
 
     void Awake()
@@ -43,9 +47,12 @@ public class Player : MonoBehaviour
             this.GetComponent<PlayerMouseControll>().enabled = false;
             this.GetComponent<NavMeshAgent>().enabled = false;
         }
+        
+        ResourceLevel = Instantiate(HUDPrefab);
+        ResourceLevel.character = this;
     }
 
-    private void addHealth(int amount)
+    public void addHealth(int amount)
     {
         if (playerHealth.value + amount <= playerHealth.maxValue)
         {
