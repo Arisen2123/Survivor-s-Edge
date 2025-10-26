@@ -11,7 +11,7 @@ public class TooltipManager : MonoBehaviour
     
     private RectTransform tooltipRectTransform;
     private Canvas canvas;
-    private Vector2 offset = new(300f, -20f);
+    private Vector2 offset = new(250f, -20f);
     
     
     void Awake()
@@ -42,9 +42,9 @@ public class TooltipManager : MonoBehaviour
     {
         if (ability == null) return;
         
-        string activeTime = ability.activeTime == 0 ? "Single Use" : ability.activeTime.ToString();
+        string activeTime = ability.activeTime == 0 ? "Single Use" : ability.activeTime+"s"+"\t";
         tooltipText.alignment = TextAlignmentOptions.Justified;
-        tooltipText.text = $"Active Time: {activeTime}\tCooldown: {ability.cooldownTime}\n\nDescription:\n{ability.description}";
+        tooltipText.text = $"Active Time: {activeTime}\t\tCooldown: {ability.cooldownTime}\n\nDescription:\n{ability.description}";
         
         tooltipPanel.SetActive(true);
         PositionTooltip();
