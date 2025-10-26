@@ -141,6 +141,7 @@ GameObject:
   - component: {fileID: 63495619}
   - component: {fileID: 63495621}
   - component: {fileID: 63495620}
+  - component: {fileID: 63495622}
   m_Layer: 0
   m_Name: Controller
   m_TagString: Untagged
@@ -148,14 +149,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &63495619
-Transform:
+--- !u!224 &63495619
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 63495617}
-  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -163,6 +163,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &63495620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,6 +226,20 @@ MonoBehaviour:
   pauseControlsObj: {fileID: 1531231484}
   confirmUnsavedObj: {fileID: 405862442}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &63495622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63495617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 0
 --- !u!114 &71203834 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6605844210857317609, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
@@ -9386,9 +9405,9 @@ SceneRoots:
   - {fileID: 411768921}
   - {fileID: 734051591}
   - {fileID: 2089168386}
-  - {fileID: 63495619}
   - {fileID: 9126316641678434539}
   - {fileID: 1666226441}
   - {fileID: 99085054}
   - {fileID: 518131486}
   - {fileID: 687698213}
+  - {fileID: 63495619}
