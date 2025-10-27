@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Mathematics;
 
 
 public class Movement : MonoBehaviour
@@ -9,6 +10,7 @@ public class Movement : MonoBehaviour
     public InputAction moveAction;
 
     [SerializeField] public float basicMovespeed = 3.0f;
+    public Animator anim;
     [HideInInspector] public float currentMovespeed;
     [HideInInspector] public float dashSpeed;
     
@@ -59,12 +61,32 @@ public class Movement : MonoBehaviour
         switch (state)
         {
             case State.Normal:
+                AnimationControll(moveValue);
                 m_rb.linearVelocity = moveValue.normalized * currentMovespeed;
                 break;
             case State.Dashing:
+                AnimationControll(moveValue);
                 m_rb.linearVelocity = moveValue.normalized * dashSpeed;
                 break;
+    }
+    }
+
+    private void AnimationControll(Vector2 moveValue)
+    {
+        if (moveValue.x == 0 && moveValue.y == 0)
+        {
+            anim.SetBool("isMoving", false);
         }
+        else
+        {
+            anim.SetBool("isMoving", true);
+        }
+        anim.SetFloat("moveX", math.abs(moveValue.x));
+        if (moveValue.x > 0)
+            transform.localScale = new Vector3(-1, 1, 1);
+        else
+            transform.localScale = new Vector3(1, 1, 1);
+        anim.SetFloat("moveY",moveValue.y);
     }
     
 }

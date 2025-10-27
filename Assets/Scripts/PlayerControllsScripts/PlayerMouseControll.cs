@@ -1,20 +1,29 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
+using Unity.Mathematics;
 
 public class PlayerMouseControll : MonoBehaviour
 {
     private Vector3 target;
-    public float attackRange = 1.5f;
-    public NavMeshAgent player;
-    private Transform enemyTarget;
-    public LayerMask enemyLayer;
+    [HideInInspector] public NavMeshAgent player;
+    public Animator anim;
+    private Rigidbody2D rb;
 
     private void Awake()
     {
         //player = GetComponent<NavMeshAgent>();
+        // anim = GetComponent<Animator>();
+        player = GetComponent<NavMeshAgent>();
+        rb = GetComponent<Rigidbody2D>();
         player.updateRotation = false;
         player.updateUpAxis = false;
+        player.updatePosition = false;
+    }
+    
+    private void Start()
+    {
+        anim.runtimeAnimatorController = anim.runtimeAnimatorController;
     }
 
     private void Update()
@@ -22,43 +31,61 @@ public class PlayerMouseControll : MonoBehaviour
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             Vector3 mousePosition = Mouse.current.position.ReadValue();
-            mousePosition.z = 10f; 
+            mousePosition.z = 10f;
             target = Camera.main.ScreenToWorldPoint(mousePosition);
             target.z = 0f;
-            
+
             RaycastHit2D[] hits = Physics2D.RaycastAll(target, Vector2.zero);
-            
-            if (hits.Length == 1 && LayerMask.LayerToName(hits[0].collider.gameObject.layer)== "ground")
+
+            if (hits.Length == 1 && LayerMask.LayerToName(hits[0].collider.gameObject.layer) == "ground")
             {
-                //Debug.Log("Kliknięto w: " + hi.collider.name + " | Layer: " + LayerMask.LayerToName(hi.collider.gameObject.layer));
+                //Debug.Log((target - transform.position));
+                AnimationCon(target);
+                //player.isStopped = true;
+                player.ResetPath();
+                player.velocity = Vector3.zero;
+                rb.linearVelocity = Vector3.zero;
                 player.SetDestination(target);
-            }
-            
-            if (LayerMask.LayerToName(hits[0].collider.gameObject.layer)== "enemy")
-            {
-                Collider2D enemy = Physics2D.OverlapCircle(transform.position, attackRange, enemyLayer);
-                if (enemy != null && enemy.name == hits[0].collider.gameObject.name)
-                {
-                    Attack();
-                }
-                else
-                {
-                    enemyTarget = hits[0].collider.transform;
-                    Vector2 direction = (enemyTarget.position - transform.position).normalized;
-                    Vector2 stopPosition = (Vector2)enemyTarget.position - direction * attackRange;
-                    player.SetDestination(stopPosition);
-                }
+                //player.isStopped = false;
             }
         }
+        bool isMoving = player.velocity.magnitude > 0.05f;
+        anim.SetBool("isMoving", isMoving);
+        //anim.SetBool("isMoving", !(Vector3.Distance(transform.position, lastPosition) < 0.01f));
     }
 
-    private void Attack()
+    private void FixedUpdate()
     {
-        Debug.Log("Attack ");
+        if (player.hasPath)
+        {
+            Vector3 next = player.nextPosition;
+            Vector2 newPos = Vector2.MoveTowards(rb.position, next, player.speed );
+            rb.MovePosition(newPos);
+        }
     }
+    
     public Vector3 GetTargetPosition()
     {
         return target;
+    }
+    private void AnimationCon(Vector3 target)
+    {
+        //Debug.Log("Anim Con hello");
+        Vector2 animMovement = (target - transform.position).normalized;
+        if (math.abs(animMovement.x) > math.abs(animMovement.y))
+        {
+            anim.SetFloat("moveX", math.abs(animMovement.x));
+            if (animMovement.x > 0)
+                transform.localScale = new Vector3(-1, 1, 1);
+            else
+                transform.localScale = new Vector3(1, 1, 1);
+            anim.SetFloat("moveY", 0f);
+        }
+        else
+        {
+            anim.SetFloat("moveY", animMovement.y);
+            anim.SetFloat("moveX", 0f);
+        }
     }
 }
 

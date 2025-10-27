@@ -13,9 +13,9 @@ TagManager:
   - UI
   - ground
   - enemy
-  - 
-  - 
-  - 
+  - Walls
+  - HunterArrow
+  - Player
   - 
   - 
   - 
@@ -43,6 +43,9 @@ TagManager:
     locked: 0
   - name: ground
     uniqueID: 2437765695
+    locked: 0
+  - name: walls
+    uniqueID: 3501500791
     locked: 0
   - name: player
     uniqueID: 3119250701
