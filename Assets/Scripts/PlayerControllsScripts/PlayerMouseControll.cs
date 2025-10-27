@@ -8,7 +8,6 @@ public class PlayerMouseControll : MonoBehaviour
     private Vector3 target;
     [HideInInspector] public NavMeshAgent player;
     public Animator anim;
-    private Vector3 lastPosition;
     private Rigidbody2D rb;
 
     private void Awake()
@@ -42,22 +41,25 @@ public class PlayerMouseControll : MonoBehaviour
             {
                 //Debug.Log((target - transform.position));
                 AnimationCon(target);
+                //player.isStopped = true;
                 player.ResetPath();
+                player.velocity = Vector3.zero;
                 rb.linearVelocity = Vector3.zero;
                 player.SetDestination(target);
+                //player.isStopped = false;
             }
         }
         bool isMoving = player.velocity.magnitude > 0.05f;
         anim.SetBool("isMoving", isMoving);
         //anim.SetBool("isMoving", !(Vector3.Distance(transform.position, lastPosition) < 0.01f));
-        lastPosition = transform.position;
     }
+
     private void FixedUpdate()
     {
         if (player.hasPath)
         {
             Vector3 next = player.nextPosition;
-            Vector2 newPos = Vector2.MoveTowards(rb.position, next, player.speed * Time.fixedDeltaTime);
+            Vector2 newPos = Vector2.MoveTowards(rb.position, next, player.speed );
             rb.MovePosition(newPos);
         }
     }
