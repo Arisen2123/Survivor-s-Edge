@@ -9,12 +9,14 @@ public class DashAbility : Ability
     public float minimumDashSpeed = 20f;
     public float dashSpeedDrop = 10f;
     private Movement m_Movement;
+    
+    [SerializeField] private Statistics agilityStat;
     public override void Activate(GameObject parent)
     {
         m_Movement = parent.GetComponent<Movement>();
-        m_Movement.dashSpeedDrop = dashSpeedDrop;
+        m_Movement.dashSpeedDrop = dashSpeedDrop - agilityStat.value/100;
         m_Movement.minimumDashSpeed = minimumDashSpeed;
-        m_Movement.dashSpeed = dashSpeed;
+        m_Movement.dashSpeed = dashSpeed + agilityStat.value/50;
         m_Movement.state = Movement.State.Dashing;
     }
 }

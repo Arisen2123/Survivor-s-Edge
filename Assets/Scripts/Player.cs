@@ -52,7 +52,7 @@ public class Player : MonoBehaviour
         ResourceLevel.character = this;
     }
 
-    public void addHealth(int amount)
+    public void addHealth(float amount)
     {
         if (playerHealth.value + amount <= playerHealth.maxValue)
         {

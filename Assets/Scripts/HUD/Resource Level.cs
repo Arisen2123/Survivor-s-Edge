@@ -36,7 +36,7 @@ public class ResourceLevel : MonoBehaviour
             
         }
         healthMask.fillAmount = Health.value / maxHealth;
-        healthText.text = Health.value + " / " + Health.maxValue;
+        healthText.text = (int)Health.value + " / " + Health.maxValue;
         manaMask.fillAmount = Mana.value / maxMana;
         manaText.text = Mana.value + " / " + Mana.maxValue;
         experienceMask.fillAmount = Experience.value / maxExperience;
