@@ -19,15 +19,16 @@ MonoBehaviour:
   activeTime: 0
   currentCooldownTime: 0
   useAbilityAction:
-    m_Name: 
-    m_Type: 0
+    m_Name: Spell Slot 1
+    m_Type: 1
     m_ExpectedControlType: 
-    m_Id: 555cba8e-9bd9-4475-afd0-86ec475621ab
+    m_Id: fab03a03-a585-47d6-aed7-1f1fe88a3075
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
+  intelligenceStat: {fileID: 11400000, guid: 7915b26ddba60e74a932ccefbdc50c0c, type: 2}
   state: 0
   healAmount: 5
