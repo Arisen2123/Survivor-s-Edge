@@ -10,6 +10,6 @@ public class HealAbility : Ability
     {
         Player m_Player = parent.GetComponent<Player>();
         intelligenceBonus = intelligenceStat.value / 100;
-        m_Player.addHealth(healAmount + intelligenceBonus);
+        m_Player.AddHealth(healAmount + intelligenceBonus);
     }
 }
