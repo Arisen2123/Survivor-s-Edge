@@ -15285,6 +15285,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -37.5
       objectReference: {fileID: 0}
+    - target: {fileID: 3047121015776184448, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 3546934509934490347, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
       propertyPath: m_SizeDelta.y
       value: 901
