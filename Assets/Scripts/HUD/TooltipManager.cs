@@ -11,7 +11,7 @@ public class TooltipManager : MonoBehaviour
     
     private RectTransform tooltipRectTransform;
     private Canvas canvas;
-    private Vector2 offset = new(250f, -20f);
+    private Vector2 offset = new(200f, 50f);
     
     
     void Awake()
@@ -31,7 +31,6 @@ public class TooltipManager : MonoBehaviour
 
     void Update()
     {
-        // if (tooltipPanel == null) return;
         if (tooltipPanel.activeSelf)
         {
             PositionTooltip();
@@ -65,6 +64,7 @@ public class TooltipManager : MonoBehaviour
             canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera,
             out localPoint);
 
+        offset.y = tooltipRectTransform.sizeDelta.y / 4;
         Vector2 position = localPoint + offset;
         position = ClampToScreen(position);
         tooltipPanel.transform.localPosition = position;
@@ -77,8 +77,8 @@ public class TooltipManager : MonoBehaviour
         Vector2 canvasSize = canvasRect.sizeDelta;
         
         float minX = -canvasSize.x / 2;
-        float maxX = canvasSize.x / 2 - tooltipSize.x;
-        float minY = -canvasSize.y / 2 + tooltipSize.y;
+        float maxX = canvasSize.x / 2 - tooltipSize.x/2;
+        float minY = -canvasSize.y / 2 + tooltipSize.y/2;
         float maxY = canvasSize.y / 2;
         
         position.x = Mathf.Clamp(position.x, minX, maxX);
