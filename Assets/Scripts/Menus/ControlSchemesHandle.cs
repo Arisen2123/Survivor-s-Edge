@@ -46,9 +46,12 @@ public class ControlSchemesHandle : MonoBehaviour
         {
             PlayerPrefs.SetString("ControlScheme", scheme);
             text.text = scheme;
-            player.GetComponent<Movement>().enabled = true;
-            player.GetComponent<PlayerMouseControll>().enabled = false;
-            player.GetComponent<NavMeshAgent>().enabled = false;
+            if (player != null)
+            {
+                player.GetComponent<Movement>().enabled = true;
+                player.GetComponent<PlayerMouseControll>().enabled = false;
+                player.GetComponent<NavMeshAgent>().enabled = false;
+            }
             controlsKeyboard.SetActive(true);
             controlsMouse.SetActive(false);
             
@@ -60,9 +63,12 @@ public class ControlSchemesHandle : MonoBehaviour
         {
             PlayerPrefs.SetString("ControlScheme", scheme);
             text.text = scheme;
-            player.GetComponent<Movement>().enabled = false;
-            player.GetComponent<PlayerMouseControll>().enabled = true;
-            player.GetComponent<NavMeshAgent>().enabled = true;
+            if (player != null)
+            {
+                player.GetComponent<Movement>().enabled = false;
+                player.GetComponent<PlayerMouseControll>().enabled = true;
+                player.GetComponent<NavMeshAgent>().enabled = true;
+            }
             controlsKeyboard.SetActive(false);
             controlsMouse.SetActive(true);
             
