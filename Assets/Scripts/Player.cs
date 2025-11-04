@@ -52,9 +52,9 @@ public class Player : MonoBehaviour
         ResourceLevel.character = this;
     }
 
-    public void addHealth(int amount)
+    public void AddHealth(float amount)
     {
-        if (playerHealth.value + amount <= playerHealth.maxValue)
+        if ((int)(playerHealth.value + amount) <= playerHealth.maxValue)
         {
             playerHealth.value += amount;
         }
@@ -66,7 +66,7 @@ public class Player : MonoBehaviour
 
     private void addMana(int amount)
     {
-        if (playerMana.value + amount <= playerMana.maxValue)
+        if ((int)(playerMana.value + amount) <= playerMana.maxValue)
         {
             playerMana.value += amount; 
         }

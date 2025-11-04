@@ -51,9 +51,17 @@ public class PauseMenuControls : MonoBehaviour
         var rebinds = actions.SaveBindingOverridesAsJson();
         PlayerPrefs.SetString("rebinds", rebinds);
         PlayerPrefs.Save();
-        confirmUnsavedObj.SetActive(false);
-        pauseControlsObj.SetActive(false);
-        pauseOptionsObj.SetActive(true);
+        // confirmUnsavedObj.SetActive(false);
+        // pauseControlsObj.SetActive(false);
+        // pauseOptionsObj.SetActive(true);
+    }
+
+    public void CheckControls()
+    {
+        if (actions.SaveBindingOverridesAsJson() != PlayerPrefs.GetString("rebinds"))
+        {
+            confirmUnsavedObj.SetActive(true);
+        }
     }
 
     public void ReturnToMenu()
@@ -71,10 +79,10 @@ public class PauseMenuControls : MonoBehaviour
         {
             actions.LoadBindingOverridesFromJson(rebinds);
         }
-        confirmUnsavedObj.SetActive(false);
-        
-        pauseControlsObj.SetActive(false);
-        pauseOptionsObj.SetActive(true);
+        // confirmUnsavedObj.SetActive(false);
+        //
+        // pauseControlsObj.SetActive(false);
+        // pauseOptionsObj.SetActive(true);
     }
     
     private void Awake()
