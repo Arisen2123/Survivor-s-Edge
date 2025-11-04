@@ -167,6 +167,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "StatsUpgrade",
+                    "type": "Button",
+                    "id": "621bd9af-4bc0-469a-b730-82e9ad32e3df",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -464,6 +473,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "AbilityChoice",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5dd47669-9e3c-4cff-8d9c-afe64573a4ee",
+                    "path": "<Keyboard>/u",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "StatsUpgrade",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

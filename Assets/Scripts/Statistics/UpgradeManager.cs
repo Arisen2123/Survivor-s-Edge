@@ -12,6 +12,7 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private List<Transform> Panels;
     [SerializeField] private BaseStatistic BaseStatistic;
     [SerializeField] private int PunktyDoswiadczenia;
+    [SerializeField] private GameObject StatsUpgadeUI;
     private List<int> StartStats = Enumerable.Repeat(0, 5).ToList();
     private List<Toggle> CheckboxStat;
     private TMP_Text PercentStats;
@@ -19,6 +20,7 @@ public class UpgradeManager : MonoBehaviour
     private string json;
     private string path;
     PlayerStats stats = new PlayerStats();
+    
     void Start()
     {
         path = Application.persistentDataPath + "/player.json";
@@ -126,8 +128,7 @@ public class UpgradeManager : MonoBehaviour
     {
         json = JsonUtility.ToJson(stats, true);
         File.WriteAllText(path, json);
-        Debug.Log(json);
-        Debug.Log("plik zapisany");
+        StatsUpgadeUI.SetActive(false);
     }
     public void ResetStats()
     {

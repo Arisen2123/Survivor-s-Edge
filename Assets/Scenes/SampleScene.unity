@@ -816,6 +816,7 @@ GameObject:
   - component: {fileID: 63495622}
   - component: {fileID: 63495623}
   - component: {fileID: 63495624}
+  - component: {fileID: 63495625}
   m_Layer: 0
   m_Name: Controller
   m_TagString: Untagged
@@ -948,6 +949,20 @@ MonoBehaviour:
   vitalityStat: {fileID: 11400000, guid: 4b67e33db0c2989449fb680736c28220, type: 2}
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+--- !u!114 &63495625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63495617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e06c463e3e63e4493af7f9c50156c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatsUpgradeControl
+  actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  StatsUpgadeUI: {fileID: 1941062474}
 --- !u!1 &66118568
 GameObject:
   m_ObjectHideFlags: 0
@@ -1299,6 +1314,7 @@ MonoBehaviour:
   - {fileID: 1467405913}
   BaseStatistic: {fileID: 11400000, guid: 7c36e11077f0b4f4ca56b8476b6d9907, type: 2}
   PunktyDoswiadczenia: 10
+  StatsUpgadeUI: {fileID: 1941062474}
   AvailablePoint: {fileID: 1244488758}
 --- !u!4 &88267960
 Transform:
@@ -1308,7 +1324,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 88267958}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 885.54126, y: 777.08813, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -24468,7 +24484,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1941062475
 MonoBehaviour:
   m_ObjectHideFlags: 0
