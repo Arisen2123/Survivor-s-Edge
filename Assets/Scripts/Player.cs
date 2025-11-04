@@ -26,26 +26,44 @@ public class Player : MonoBehaviour
 
     void Awake()
     {
-        string m_MouseControlled = PlayerPrefs.GetString("ControlScheme");
-        if (String.IsNullOrEmpty(m_MouseControlled))
+        if (String.IsNullOrEmpty(PlayerPrefs.GetString("ControlScheme")))
         {
             Debug.LogError("Control scheme not found, setting default.");
-            this.GetComponent<Movement>().enabled = true;
-            this.GetComponent<NavMeshAgent>().enabled = false;
+            PlayerPrefs.SetString("ControlScheme", "Keyboard");
             return;
         }
-
+        
+        string m_MouseControlled = PlayerPrefs.GetString("ControlScheme");
         if (m_MouseControlled == "Mouse")
         {
-            this.GetComponent<Movement>().enabled = false;
-            this.GetComponent<PlayerMouseControll>().enabled = true;
-            this.GetComponent<NavMeshAgent>().enabled = true;
+            GetComponent<Movement>().enabled = false;
+            GetComponent<PlayerMouseControll>().enabled = true;
+            GetComponent<NavMeshAgent>().enabled = true;
         }
         else if (m_MouseControlled == "Keyboard")
         {
-            this.GetComponent<Movement>().enabled = true;
-            this.GetComponent<PlayerMouseControll>().enabled = false;
-            this.GetComponent<NavMeshAgent>().enabled = false;
+            GetComponent<Movement>().enabled = true;
+            GetComponent<PlayerMouseControll>().enabled = false;
+            GetComponent<NavMeshAgent>().enabled = false;
+        }
+        
+        if (String.IsNullOrEmpty(PlayerPrefs.GetString("AttackScheme")))
+        {
+            Debug.LogError("Attack scheme not found, setting default.");
+            PlayerPrefs.SetString("AttackScheme", "Mouse");
+            return;
+        }
+
+        string attackScheme = PlayerPrefs.GetString("AttackScheme");
+        if (attackScheme == "Mouse")
+        {
+            GetComponent<MouseAttack>().enabled = true;
+            GetComponent<AutoAttack>().enabled = false;
+        }
+        else if (attackScheme == "Auto")
+        {
+            GetComponent<MouseAttack>().enabled = false;
+            GetComponent<AutoAttack>().enabled = true;
         }
         
         ResourceLevel = Instantiate(HUDPrefab);
