@@ -5,22 +5,24 @@ using UnityEngine.InputSystem;
 
 public class MouseAttack : MonoBehaviour
 {
-    [SerializeField] private Transform ArrowPointer;
+    [SerializeField] private Transform EnemyPointer;
     [SerializeField] private GameObject[] arrows;
     private Vector3 target;
     public float attackRange = 1.5f;
     private Transform enemyTarget;
     public LayerMask enemyLayer;
-    
     public Animator anim;
+    public float coolDownAttack;
+    private float cooldownTimer = Mathf.Infinity;
+    private SpriteRenderer SR;
     void Start()
     {
-        
+        SR = GetComponent<SpriteRenderer>();
     }
     
     void Update()
     {
-        if (Mouse.current.rightButton.wasPressedThisFrame && anim.GetBool("isMoving") == false)
+        if (Mouse.current.rightButton.wasPressedThisFrame && anim.GetBool("isMoving") == false && cooldownTimer > coolDownAttack)
         {
             Vector3 mousePosition = Mouse.current.position.ReadValue();
             mousePosition.z = 10f;
@@ -37,28 +39,28 @@ public class MouseAttack : MonoBehaviour
                     if (enemy.gameObject == hit.gameObject)
                     {
                         Attack(worldPosition);
+                        EnemyPointer.transform.position = worldPosition;
                         break;
                     }
                 }
             }
         }
+        cooldownTimer += Time.deltaTime;
     }
     
     private void Attack(Vector3 target)
     {
         Vector2 animAttack = (target - transform.position).normalized;
-        ArrowPointer.transform.position = new Vector3(target.x, target.y, 0);
         if (math.abs(animAttack.x) > math.abs(animAttack.y))
         {
             anim.SetBool("isAttack", true);
             anim.SetTrigger("AttackSide");
             //Debug.Log(animAttack.x < 0);
             if (animAttack.x < 0)
-                transform.localScale = new Vector3(1, 1, 1);
+                SR.flipX = false;
             else
             {
-                Debug.Log("jest w else");
-                transform.localScale = new Vector3(-1, 1, 1);
+                SR.flipX = true;
             }
         }
         else
@@ -73,13 +75,12 @@ public class MouseAttack : MonoBehaviour
                 anim.SetTrigger("AttackDown");
             }   
         }
-        arrows[BaseArrow()].GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
-        Debug.Log("Attack ");
+        cooldownTimer = 0;
     }
     public void AttackEnd()
     {
-        //Debug.Log("koniec ataku");
         anim.SetBool("isAttack", false);
+        GetComponent<SpriteRenderer>().flipX = false;
         anim.ResetTrigger("AttackDown");
         anim.ResetTrigger("AttackUp");
         anim.ResetTrigger("AttackSide");

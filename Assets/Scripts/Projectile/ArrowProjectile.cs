@@ -7,6 +7,7 @@ public class ArrowProjectile : MonoBehaviour
     public Vector3 target;
     public Vector3 start;
     private BoxCollider2D boxCollider;
+    private Vector3 direction;
 
     private void Awake()
     {
@@ -15,7 +16,8 @@ public class ArrowProjectile : MonoBehaviour
     
     void Update()
     {
-        transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+        //transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+        transform.position += direction * speed * Time.deltaTime;
     }
 
     private void OnCollisionEnter2D(Collision2D other)
@@ -29,11 +31,12 @@ public class ArrowProjectile : MonoBehaviour
     {
         target = _target;
         transform.position = _start;
-        Vector3 direction = target - transform.position;
+        direction = target - transform.position;
         float angleRadians = Mathf.Atan2(direction.y, direction.x);
         float angleDegrees = angleRadians * Mathf.Rad2Deg;
         transform.eulerAngles = new Vector3(0, 0, angleDegrees - 270f);
         gameObject.SetActive(true);
         boxCollider.enabled = true;
+        direction = direction.normalized;
     }
 }

@@ -9,6 +9,7 @@ public class PlayerMouseControll : MonoBehaviour
     [HideInInspector] public NavMeshAgent player;
     public Animator anim;
     private Rigidbody2D rb;
+    private SpriteRenderer SR;
 
     private void Awake()
     {
@@ -19,6 +20,7 @@ public class PlayerMouseControll : MonoBehaviour
         player.updateRotation = false;
         player.updateUpAxis = false;
         player.updatePosition = false;
+        SR = GetComponent<SpriteRenderer>();
     }
     
     private void Start()
@@ -71,14 +73,17 @@ public class PlayerMouseControll : MonoBehaviour
     private void AnimationCon(Vector3 target)
     {
         //Debug.Log("Anim Con hello");
+        SR.flipX = false;
         Vector2 animMovement = (target - transform.position).normalized;
         if (math.abs(animMovement.x) > math.abs(animMovement.y))
         {
             anim.SetFloat("moveX", math.abs(animMovement.x));
             if (animMovement.x > 0)
-                transform.localScale = new Vector3(-1, 1, 1);
+                //transform.localScale = new Vector3(-1, 1, 1);
+                SR.flipX = true;
             else
-                transform.localScale = new Vector3(1, 1, 1);
+                //transform.localScale = new Vector3(1, 1, 1);
+                SR.flipX = false;
             anim.SetFloat("moveY", 0f);
         }
         else
