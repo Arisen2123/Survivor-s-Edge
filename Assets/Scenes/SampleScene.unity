@@ -3657,6 +3657,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   anim: {fileID: 734051601}
+  coolDownAttack: 1
 --- !u!95 &734051601
 Animator:
   serializedVersion: 7
@@ -3731,7 +3732,7 @@ MonoBehaviour:
   - {fileID: 2111621206}
   - {fileID: 1685736035}
   - {fileID: 1642356049}
-  attackRange: 3
+  attackRange: 4
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128

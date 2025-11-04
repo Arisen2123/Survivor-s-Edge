@@ -12,6 +12,8 @@ public class MouseAttack : MonoBehaviour
     private Transform enemyTarget;
     public LayerMask enemyLayer;
     public Animator anim;
+    public float coolDownAttack;
+    private float cooldownTimer = Mathf.Infinity;
     private SpriteRenderer SR;
     void Start()
     {
@@ -20,7 +22,7 @@ public class MouseAttack : MonoBehaviour
     
     void Update()
     {
-        if (Mouse.current.rightButton.wasPressedThisFrame && anim.GetBool("isMoving") == false)
+        if (Mouse.current.rightButton.wasPressedThisFrame && anim.GetBool("isMoving") == false && cooldownTimer > coolDownAttack)
         {
             Vector3 mousePosition = Mouse.current.position.ReadValue();
             mousePosition.z = 10f;
@@ -43,6 +45,7 @@ public class MouseAttack : MonoBehaviour
                 }
             }
         }
+        cooldownTimer += Time.deltaTime;
     }
     
     private void Attack(Vector3 target)
@@ -72,7 +75,7 @@ public class MouseAttack : MonoBehaviour
                 anim.SetTrigger("AttackDown");
             }   
         }
-        //arrows[BaseArrow()].GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
+        cooldownTimer = 0;
     }
     public void AttackEnd()
     {
