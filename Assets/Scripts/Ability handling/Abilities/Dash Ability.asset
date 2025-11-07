@@ -29,9 +29,8 @@ MonoBehaviour:
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
-  intelligenceStat: {fileID: 11400000, guid: 7915b26ddba60e74a932ccefbdc50c0c, type: 2}
+  stats: {fileID: 11400000, guid: 7c36e11077f0b4f4ca56b8476b6d9907, type: 2}
   state: 0
   dashSpeed: 80
   minimumDashSpeed: 20
   dashSpeedDrop: 10
-  agilityStat: {fileID: 11400000, guid: 2be13080a9f31d248b1e0960b1169d92, type: 2}

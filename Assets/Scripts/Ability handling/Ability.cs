@@ -18,7 +18,7 @@ public class Ability : ScriptableObject
     [HideInInspector] public TMP_Text cooldownText;
 
     private Image m_SpellIcon;
-    public Statistics intelligenceStat;
+    public BaseStatistic stats;
     
     
     public enum AbilityState

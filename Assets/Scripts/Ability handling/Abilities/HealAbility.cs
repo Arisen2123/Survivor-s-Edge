@@ -9,7 +9,7 @@ public class HealAbility : Ability
     public override void Activate(GameObject parent)
     {
         Player m_Player = parent.GetComponent<Player>();
-        intelligenceBonus = intelligenceStat.value / 100;
+        intelligenceBonus = (float)stats.baseInt / 100;
         m_Player.AddHealth(healAmount + intelligenceBonus);
     }
 }
