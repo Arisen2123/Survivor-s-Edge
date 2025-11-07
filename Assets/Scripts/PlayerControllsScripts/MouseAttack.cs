@@ -80,7 +80,8 @@ public class MouseAttack : MonoBehaviour
     public void AttackEnd()
     {
         anim.SetBool("isAttack", false);
-        GetComponent<SpriteRenderer>().flipX = false;
+        if (anim.GetBool("isMoving") == false)
+            GetComponent<SpriteRenderer>().flipX = false;
         anim.ResetTrigger("AttackDown");
         anim.ResetTrigger("AttackUp");
         anim.ResetTrigger("AttackSide");

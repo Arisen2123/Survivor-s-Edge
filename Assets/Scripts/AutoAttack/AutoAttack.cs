@@ -30,8 +30,10 @@ public class AutoAttack : MonoBehaviour
             minDistance = Vector2.Distance(transform.position, enemiesInRange[0].transform.position);
             foreach (Collider2D enemy in enemiesInRange)
             {
+                float newMinDistance = Vector2.Distance(transform.position, enemy.transform.position);
                 if (minDistance >= Vector2.Distance(transform.position, enemy.transform.position))
                 {
+                    minDistance = newMinDistance;
                     target = enemy.transform.position;
                 }
             }

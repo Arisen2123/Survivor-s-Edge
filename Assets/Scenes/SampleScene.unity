@@ -1618,7 +1618,7 @@ MonoBehaviour:
   - {fileID: 477856128}
   - {fileID: 1467405913}
   BaseStatistic: {fileID: 11400000, guid: 7c36e11077f0b4f4ca56b8476b6d9907, type: 2}
-  PunktyDoswiadczenia: 10
+  PunktyDoswiadczenia: 1
   StatsUpgadeUI: {fileID: 1941062474}
   AvailablePoint: {fileID: 1244488758}
 --- !u!4 &88267960
@@ -7726,6 +7726,7 @@ GameObject:
   - component: {fileID: 734051597}
   - component: {fileID: 734051596}
   - component: {fileID: 734051595}
+  - component: {fileID: 734051605}
   - component: {fileID: 734051598}
   - component: {fileID: 734051600}
   - component: {fileID: 734051601}
@@ -7809,7 +7810,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 734051590}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -8049,6 +8050,43 @@ MonoBehaviour:
     m_Bits: 128
   anim: {fileID: 734051601}
   coolDownAttack: 1
+--- !u!70 &734051605
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 734051590}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.57, y: 0.98}
+  m_Direction: 0
 --- !u!1 &735960940
 GameObject:
   m_ObjectHideFlags: 0
