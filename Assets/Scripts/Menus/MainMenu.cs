@@ -37,12 +37,6 @@ public class MainMenu : MonoBehaviour
         controlsObj.SetActive(true);
     }
 
-    public void MenuReturn()
-    {
-        controlsObj.SetActive(false);
-        optionsObj.SetActive(true);
-    }
-
     public void ExitGame()
     {
         Application.Quit();
@@ -54,23 +48,15 @@ public class MainMenu : MonoBehaviour
         PlayerPrefs.SetString("rebinds", rebinds);
         PlayerPrefs.Save();
     }
-
-    public void HandleDropdown(int value)
+    
+    public void DiscardChanges()
     {
-        if (value == 0)
-        {
-            m_ControlScheme = "Keyboard";
-            controlsKeyboard.SetActive(true);
-            controlsMouse.SetActive(false);
-        }
-        else if (value == 1)
-        {
-            m_ControlScheme = "Mouse";
-            controlsKeyboard.SetActive(false);
-            controlsMouse.SetActive(true);
-        }
+        var rebinds = PlayerPrefs.GetString("rebinds");
         
-        PlayerPrefs.SetString("ControlScheme", m_ControlScheme);
+        if (actions.SaveBindingOverridesAsJson() != PlayerPrefs.GetString("rebinds"))
+        {
+            actions.LoadBindingOverridesFromJson(rebinds);
+        }
     }
 
     public void StartSingleplayer()

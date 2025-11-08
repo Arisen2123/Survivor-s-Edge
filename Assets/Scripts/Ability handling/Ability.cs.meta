@@ -7,7 +7,7 @@ MonoImporter:
   - icon: {instanceID: 0}
   - slotMask: {instanceID: 0}
   - cooldownText: {instanceID: 0}
-  - stats: {fileID: 11400000, guid: 7c36e11077f0b4f4ca56b8476b6d9907, type: 2}
+  - stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

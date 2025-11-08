@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: HunterBaseStatistic
   m_EditorClassIdentifier: Assembly-CSharp::BaseStatistic
   characterStats: 0
-  baseVit: 125
-  baseStr: 25
-  baseDex: 1
-  baseInt: 125
-  BasePen: 1
+  baseVit: 40
+  baseStr: 5
+  baseDex: 5
+  baseInt: 5
+  BasePen: 5
