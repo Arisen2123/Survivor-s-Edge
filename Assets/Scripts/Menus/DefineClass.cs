@@ -1,7 +1,10 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class DefineClass : MonoBehaviour
 {
+    public CinemachineCamera cinemachine;
+    
     [SerializeField] private GameObject hunter;
     [SerializeField] private GameObject mage;
     // [SerializeField] private GameObject knight;
@@ -26,18 +29,21 @@ public class DefineClass : MonoBehaviour
                 hunter.SetActive(true);
                 mage.SetActive(false);
                 // knight.SetActive(false);
+                cinemachine.Target.TrackingTarget = hunter.transform;
                 break;
             case "Mage":
                 if (mage == null) break;
                 mage.SetActive(true);
                 hunter.SetActive(false);
                 // knight.SetActive(false);
+                cinemachine.Target.TrackingTarget = mage.transform;
                 break;
             // case "Knight":
             //     if (knight == null) break;
             //     knight.SetActive(true);
             //     hunter.SetActive(false);
             //     mage.SetActive(false);
+            //     cinemachine.Target.TrackingTarget = knight.transform;
             //     break;
             default:
                 hunter.SetActive(true);
