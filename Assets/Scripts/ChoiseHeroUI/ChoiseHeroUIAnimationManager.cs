@@ -18,8 +18,8 @@ public class ChoiseHeroUIAnimationManager : MonoBehaviour
         if (AnimCounter == -1)
             AnimCounter = 3;
         anim.SetInteger("direction", AnimCounter);
-        //int x = -1 % 4;
-        //Debug.Log(x.ToString());
+        int x = -1 % 4;
+        Debug.Log(x.ToString());
     }
 
     public void AnimCounterRest()
