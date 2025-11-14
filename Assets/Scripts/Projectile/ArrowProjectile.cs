@@ -6,12 +6,12 @@ public class ArrowProjectile : MonoBehaviour
     
     public Vector3 target;
     public Vector3 start;
-    private BoxCollider2D boxCollider;
+    private CapsuleCollider2D boxCollider;
     private Vector3 direction;
 
     private void Awake()
     {
-        boxCollider = GetComponent<BoxCollider2D>();
+        boxCollider = GetComponent<CapsuleCollider2D>();
     }
     
     void Update()
@@ -22,8 +22,9 @@ public class ArrowProjectile : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        gameObject.SetActive(false);
-        boxCollider.enabled = false;
+        gameObject.GetComponent<Animator>().SetTrigger("Hit");
+        // gameObject.SetActive(false);
+        // boxCollider.enabled = false;
         Debug.Log("Trafienie przeciwnika");
     }
 
@@ -34,7 +35,7 @@ public class ArrowProjectile : MonoBehaviour
         direction = target - transform.position;
         float angleRadians = Mathf.Atan2(direction.y, direction.x);
         float angleDegrees = angleRadians * Mathf.Rad2Deg;
-        transform.eulerAngles = new Vector3(0, 0, angleDegrees - 270f);
+        transform.eulerAngles = new Vector3(0, 0, angleDegrees);
         gameObject.SetActive(true);
         boxCollider.enabled = true;
         direction = direction.normalized;
