@@ -22,9 +22,8 @@ public class ArrowProjectile : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        gameObject.GetComponent<Animator>().SetTrigger("Hit");
-        // gameObject.SetActive(false);
-        // boxCollider.enabled = false;
+        gameObject.SetActive(false);
+        boxCollider.enabled = false;
         Debug.Log("Trafienie przeciwnika");
     }
 
@@ -35,7 +34,7 @@ public class ArrowProjectile : MonoBehaviour
         direction = target - transform.position;
         float angleRadians = Mathf.Atan2(direction.y, direction.x);
         float angleDegrees = angleRadians * Mathf.Rad2Deg;
-        transform.eulerAngles = new Vector3(0, 0, angleDegrees);
+        transform.eulerAngles = new Vector3(0, 0, angleDegrees - 270f);
         gameObject.SetActive(true);
         boxCollider.enabled = true;
         direction = direction.normalized;

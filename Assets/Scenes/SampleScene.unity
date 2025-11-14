@@ -3073,6 +3073,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1175716595
+      objectReference: {fileID: 0}
     - target: {fileID: 5965746817766146064, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_Name
       value: Firebolt (2)
@@ -7962,6 +7970,7 @@ GameObject:
   - component: {fileID: 734051603}
   - component: {fileID: 734051602}
   - component: {fileID: 734051604}
+  - component: {fileID: 734051606}
   m_Layer: 10
   m_Name: Player
   m_TagString: Hunter
@@ -8187,11 +8196,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseAttack
   EnemyPointer: {fileID: 759681361}
-  arrows:
-  - {fileID: 1806714687}
-  - {fileID: 2111621206}
-  - {fileID: 1685736035}
-  - {fileID: 1642356049}
   attackRange: 4
   enemyLayer:
     serializedVersion: 2
@@ -8267,11 +8271,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoAttack
   EnemyPointer: {fileID: 759681361}
-  arrows:
-  - {fileID: 1806714687}
-  - {fileID: 2111621206}
-  - {fileID: 1685736035}
-  - {fileID: 1642356049}
   attackRange: 4
   enemyLayer:
     serializedVersion: 2
@@ -8315,6 +8314,25 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.57, y: 0.98}
   m_Direction: 0
+--- !u!114 &734051606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 734051590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39323d40c0fa041408c3259e7cb3f3b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileControl
+  projectiles:
+  - {fileID: 1806714687}
+  - {fileID: 2111621206}
+  - {fileID: 1685736035}
+  - {fileID: 1642356049}
+  target: {fileID: 759681361}
+  anim: {fileID: 734051601}
 --- !u!1 &735960940
 GameObject:
   m_ObjectHideFlags: 0
@@ -10218,6 +10236,7 @@ GameObject:
   - component: {fileID: 917595770}
   - component: {fileID: 917595769}
   - component: {fileID: 917595768}
+  - component: {fileID: 917595781}
   m_Layer: 10
   m_Name: Player
   m_TagString: Mage
@@ -10238,11 +10257,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoAttack
   EnemyPointer: {fileID: 759681361}
-  arrows:
-  - {fileID: 249402504}
-  - {fileID: 1136729069}
-  - {fileID: 190690283}
-  - {fileID: 1064465184}
   attackRange: 4
   enemyLayer:
     serializedVersion: 2
@@ -10318,11 +10332,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseAttack
   EnemyPointer: {fileID: 759681361}
-  arrows:
-  - {fileID: 249402504}
-  - {fileID: 1136729069}
-  - {fileID: 190690283}
-  - {fileID: 1064465184}
   attackRange: 4
   enemyLayer:
     serializedVersion: 2
@@ -10571,6 +10580,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &917595781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 917595767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39323d40c0fa041408c3259e7cb3f3b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileControl
+  projectiles:
+  - {fileID: 249402504}
+  - {fileID: 1136729069}
+  - {fileID: 190690283}
+  - {fileID: 1064465184}
+  target: {fileID: 759681361}
+  anim: {fileID: 917595771}
 --- !u!1 &935339773
 GameObject:
   m_ObjectHideFlags: 0
@@ -17911,6 +17939,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1175716595
+      objectReference: {fileID: 0}
     - target: {fileID: 5965746817766146064, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_Name
       value: Firebolt (3)
@@ -25165,6 +25201,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1175716595
+      objectReference: {fileID: 0}
     - target: {fileID: 5965746817766146064, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_Name
       value: Firebolt (1)
@@ -28024,6 +28068,14 @@ PrefabInstance:
     - target: {fileID: 860807074643137425, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1175716595
       objectReference: {fileID: 0}
     - target: {fileID: 5965746817766146064, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_Name

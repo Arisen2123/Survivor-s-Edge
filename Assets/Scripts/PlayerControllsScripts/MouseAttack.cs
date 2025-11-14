@@ -6,7 +6,6 @@ using UnityEngine.InputSystem;
 public class MouseAttack : MonoBehaviour
 {
     [SerializeField] private Transform EnemyPointer;
-    [SerializeField] private GameObject[] arrows;
     private Vector3 target;
     public float attackRange = 1.5f;
     private Transform enemyTarget;
@@ -77,25 +76,5 @@ public class MouseAttack : MonoBehaviour
         }
         cooldownTimer = 0;
     }
-    public void AttackEnd()
-    {
-        anim.SetBool("isAttack", false);
-        if (anim.GetBool("isMoving") == false)
-            GetComponent<SpriteRenderer>().flipX = false;
-        anim.ResetTrigger("AttackDown");
-        anim.ResetTrigger("AttackUp");
-        anim.ResetTrigger("AttackSide");
     }
-
-    private int BaseArrow()
-    {
-        for (int i = 0; i < arrows.Length; i++)
-        {
-            if (!arrows[i].activeInHierarchy)
-                return i;
-        }
-        return 0;
-    }
-    
-}
 

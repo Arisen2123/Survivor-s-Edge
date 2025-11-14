@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 860807074643137425}
   - component: {fileID: 5065220162787168511}
   - component: {fileID: 6548474100966861161}
-  - component: {fileID: 8978418329493937186}
   - component: {fileID: 3612806729303143918}
+  - component: {fileID: 6730967565898465681}
   m_Layer: 9
   m_Name: Firebolt
   m_TagString: Untagged
@@ -115,21 +115,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8978418329493937186
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5965746817766146064}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7daa6d8159e8ddd408301a66f9cb57e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ArrowProjectile
-  speed: 2
-  target: {x: 0, y: 0, z: 0}
-  start: {x: 0, y: 0, z: 0}
 --- !u!70 &3612806729303143918
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -167,3 +152,18 @@ CapsuleCollider2D:
   m_Offset: {x: 0.05712223, y: -0.06543057}
   m_Size: {x: 0.34083304, y: 0.13519563}
   m_Direction: 1
+--- !u!114 &6730967565898465681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5965746817766146064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f551c6921185f540957e19203f46e69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MagicalProjectile
+  speed: 2
+  target: {x: 0, y: 0, z: 0}
+  start: {x: 0, y: 0, z: 0}
