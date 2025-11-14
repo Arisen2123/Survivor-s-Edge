@@ -6,12 +6,12 @@ public class ArrowProjectile : MonoBehaviour
     
     public Vector3 target;
     public Vector3 start;
-    private BoxCollider2D boxCollider;
+    private CapsuleCollider2D boxCollider;
     private Vector3 direction;
 
     private void Awake()
     {
-        boxCollider = GetComponent<BoxCollider2D>();
+        boxCollider = GetComponent<CapsuleCollider2D>();
     }
     
     void Update()
