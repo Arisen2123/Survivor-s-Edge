@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11ff4de7386f79e4baf4dc371dc39fd8, type: 3}
+  m_Name: FireArrowsAbility
+  m_EditorClassIdentifier: Assembly-CSharp::FireArrows
+  name: FireArrow
+  icon: {fileID: 6505490657888944051, guid: b6efb031c7b3ff042baf079a0dcbe6b7, type: 3}
+  description: XDDD
+  cooldownTime: 10
+  activeTime: 2
+  currentCooldownTime: -0.0023388206
+  useAbilityAction:
+    m_Name: Spell Slot 2
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: b831ac6a-a16d-4fb5-b3ea-f9736e3a0c9d
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  slotMask: {fileID: 0}
+  cooldownText: {fileID: 0}
+  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  state: 0
+  arowsNumber: 3

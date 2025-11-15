@@ -5,9 +5,16 @@ public class ProjectileControl : MonoBehaviour
     [SerializeField] private GameObject[] projectiles;
     [SerializeField] private Transform target;
     [SerializeField] private Animator anim;
+    [SerializeField] private GameObject[] SpecialArrows;
+    public int SpecialArrowsNumber = 0;
     public void ArrowShoot()
     {
-        projectiles[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target.transform.position, transform.position);
+        if(SpecialArrowsNumber == 0) projectiles[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target.transform.position, transform.position);
+        else
+        {
+            SpecialArrows[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target.transform.position, transform.position);
+            SpecialArrowsNumber--;
+        }
     }
     
     public void MagicShoot()
