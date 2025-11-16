@@ -1,6 +1,6 @@
 using UnityEngine;
-
-public class EnemyHealth : MonoBehaviour, AttackStats.IDamageable
+using IDamageable = InterfaceDamageable.IDamageable;
+public class EnemyHealth : MonoBehaviour, IDamageable
 {
     public int maxHealth = 100;
     public int currentHealth;

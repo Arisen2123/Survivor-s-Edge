@@ -7,8 +7,10 @@ public class FireArrows : Ability
 
     public override void Activate(GameObject parent)
     {
-        //Player m_Player = parent.GetComponent<Player>();
         ProjectileControl projectile = parent.GetComponent<ProjectileControl>();
-        projectile.SpecialArrowsNumber += arowsNumber;
+        projectile.SpecialArrows.Clear();
+        projectile.arrowType = ProjectileControl.SpecialArrowsType.FireA;
+        projectile.refillArrows(ProjectileControl.SpecialArrowsType.FireA);
+        projectile.SpecialArrowsNumber = arowsNumber;
     }
 }

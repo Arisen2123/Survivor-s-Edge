@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using IDamageable = InterfaceDamageable.IDamageable;
 public class BaseArrowDamage : MonoBehaviour
 {
     private CapsuleCollider2D boxCollider;
@@ -23,7 +23,7 @@ public class BaseArrowDamage : MonoBehaviour
     {
         if (other.gameObject.layer == enemyLayer)
         {
-            AttackStats.IDamageable enemy = other.gameObject.GetComponent<AttackStats.IDamageable>();
+            IDamageable enemy = other.gameObject.GetComponent<IDamageable>();
             enemy.TakeHit(ArrowDamage());
         }
         gameObject.SetActive(false);

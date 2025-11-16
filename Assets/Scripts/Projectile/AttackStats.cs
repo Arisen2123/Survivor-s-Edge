@@ -10,11 +10,6 @@ public class AttackStats : MonoBehaviour
         public AttackEffectType effects;
     }
     
-    public interface IDamageable
-    {
-        void TakeHit(AttackData attack);
-    }
-    
     public enum AttackEffectType
     {
         None,
