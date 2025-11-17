@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: IceArrowAbility
   m_EditorClassIdentifier: Assembly-CSharp::IceArrows
   name: Ice Arrows
-  icon: {fileID: -723862831719615485, guid: 18886cb1553639949b397d32929d7c81, type: 3}
+  icon: {fileID: -223853020034190254, guid: ac590987ca678554fb62470623822650, type: 3}
   description: 
   cooldownTime: 10
   activeTime: 0
-  currentCooldownTime: -0.0023354688
+  currentCooldownTime: 0
   useAbilityAction:
     m_Name: Spell Slot 3
     m_Type: 1

@@ -5,6 +5,7 @@ public class BaseArrowDamage : MonoBehaviour
     private CapsuleCollider2D boxCollider;
     private int enemyLayer = 7;
     public int baseDamage = 10;
+    public AttackStats.AttackEffectType effects;
     
     private void Awake()
     {
@@ -15,7 +16,7 @@ public class BaseArrowDamage : MonoBehaviour
         return new AttackStats.AttackData()
         {
             damage = baseDamage,
-            effects = AttackStats.AttackEffectType.Fire
+            effects = effects
         };
     }
 

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: FireArrowsAbility
   m_EditorClassIdentifier: Assembly-CSharp::FireArrows
   name: FireArrow
-  icon: {fileID: 6505490657888944051, guid: b6efb031c7b3ff042baf079a0dcbe6b7, type: 3}
+  icon: {fileID: -2278682214599933250, guid: f7509c0519f398f4d9afe289cac0ec2c, type: 3}
   description: XDDD
   cooldownTime: 10
   activeTime: 0
-  currentCooldownTime: -0.00028170692
+  currentCooldownTime: 0
   useAbilityAction:
     m_Name: Spell Slot 2
     m_Type: 1
