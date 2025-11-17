@@ -30,7 +30,8 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
                     {
                         newAbility.useAbilityAction = actions.FindAction($"Spell Slot {i}");
                         if (newAbility.useAbilityAction != null) newAbility.useAbilityAction.Enable();
-                        if (newAbility.currentCooldownTime < 0) newAbility.currentCooldownTime = 0;
+                        // if (newAbility.currentCooldownTime < 0) newAbility.currentCooldownTime = 0;
+                        newAbility.currentCooldownTime = 0;
                         abilityHolder.m_abilities[i-1] = newAbility;
                     }
                     abilityHolder.Start();

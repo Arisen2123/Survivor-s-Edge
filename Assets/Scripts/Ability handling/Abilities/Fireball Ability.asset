@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dedb92db3eb738043809ec4948a2176f, type: 3}
+  m_Name: Fireball Ability
+  m_EditorClassIdentifier: Assembly-CSharp::FireballAbility
+  name: Fireball
+  icon: {fileID: -3884485359023492735, guid: 2728faeff32318346824f02c898fdeb2, type: 3}
+  description: Fires a fireball with a homing effect on the nearest enemy
+  cooldownTime: 3
+  activeTime: 0
+  currentCooldownTime: -0.0014008479
+  useAbilityAction:
+    m_Name: Spell Slot 3
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: df6ceb03-46e6-4ee6-bd6a-78068b9f8f17
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  slotMask: {fileID: 0}
+  cooldownText: {fileID: 0}
+  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  state: 0
+  fireballPrefab: {fileID: 8200271671191882315, guid: 98f8deea482b0c74e8d2ed5d6250904f, type: 3}
