@@ -5,6 +5,7 @@ public class AttackEffects : MonoBehaviour
 {
     private EnemyHealth health;
     private bool isBurning = false;
+    [SerializeField] private BaseStatistic CurrentStatisticsHero;
     private void Awake()
     {
         health = GetComponent<EnemyHealth>();
@@ -14,7 +15,7 @@ public class AttackEffects : MonoBehaviour
     {
         switch (effect)
         {
-            case AttackStats.AttackEffectType.doubledmg:
+            case AttackStats.AttackEffectType.Ice:
                 Debug.Log("przeciwnik stoi");
                 break;
             case AttackStats.AttackEffectType.Fire:
@@ -40,8 +41,9 @@ public class AttackEffects : MonoBehaviour
     {
         return new AttackStats.AttackData()
         {
-            damage = 2,
+            damage = 2 + (2*CurrentStatisticsHero.baseInt/10),
             effects = AttackStats.AttackEffectType.None
         };
     }
+    
 }

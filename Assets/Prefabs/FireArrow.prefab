@@ -157,5 +157,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f685efc50c49f2d4aaf08c24c639b494, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseArrowDamage
+  CurrentStatistics: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   baseDamage: 2
   effects: 2
+  DamageTypeScale: 0
