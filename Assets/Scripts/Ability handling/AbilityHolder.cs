@@ -96,8 +96,8 @@ public class AbilityHolder : MonoBehaviour
                     ability.cooldownText.text = "Ready";
                     if (ability.useAbilityAction.WasPressedThisFrame())
                     {
-                        ability.Activate(gameObject);
                         ability.state = Ability.AbilityState.active;
+                        ability.Activate(gameObject);
                     }
                     break;
                 case Ability.AbilityState.active:
@@ -107,9 +107,9 @@ public class AbilityHolder : MonoBehaviour
                     }
                     else
                     {
-                        ability.Deactivate(gameObject);
                         ability.state = Ability.AbilityState.cooldown;
                         ability.currentCooldownTime = ability.cooldownTime;
+                        ability.Deactivate(gameObject);
                     }
                     break;
                 case Ability.AbilityState.cooldown:

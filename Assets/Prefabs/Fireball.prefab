@@ -20,7 +20,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &719229548647286690
 Transform:
   m_ObjectHideFlags: 0
@@ -192,5 +192,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2aa361dcf05c8fb419d2e54954407c5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Homing
-  target: {fileID: 0}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  ability: {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}
   speed: 3
+  turnGain: 2
+  detectionRange: 8
+  searchInterval: 0.1
+  target: {fileID: 0}
