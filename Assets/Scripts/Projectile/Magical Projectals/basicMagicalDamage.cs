@@ -27,8 +27,8 @@ public class basicMagicalDamage : MonoBehaviour
             IDamageable enemy = other.gameObject.GetComponent<IDamageable>();
             enemy.TakeHit(MagicalDamage());
         }
-        gameObject.SetActive(false);
-        boxCollider.enabled = false;
+        // gameObject.SetActive(false);
+        // boxCollider.enabled = false;
         Debug.Log(other.gameObject.layer);
     }
 }

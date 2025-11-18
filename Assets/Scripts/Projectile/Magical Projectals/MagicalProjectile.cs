@@ -9,7 +9,7 @@ public class MagicalProjectile : MonoBehaviour
     private CapsuleCollider2D boxCollider;
     private Vector3 direction;
 
-    private bool moving = true;
+    public bool moving = true;
 
     private void Awake()
     {
@@ -18,7 +18,6 @@ public class MagicalProjectile : MonoBehaviour
     
     void Update()
     {
-        //transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
         if (moving) transform.position += direction * speed * Time.deltaTime;
     }
 
@@ -27,14 +26,14 @@ public class MagicalProjectile : MonoBehaviour
         gameObject.GetComponent<Animator>().SetTrigger("Hit");
         transform.position = other.contacts[0].point;
         moving = false;
-        Debug.Log("Trafienie przeciwnika");
+        // Debug.Log("Trafienie przeciwnika");
     }
 
     public void DestroyMagicalProjectile()
     {
+        moving = true;
         gameObject.SetActive(false);
         boxCollider.enabled = false;
-        moving = true;
     }
 
     public void SetDirection(Vector3 _target, Vector3 _start)
