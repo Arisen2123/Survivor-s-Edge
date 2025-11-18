@@ -13,13 +13,14 @@ GameObject:
   - component: {fileID: 6548474100966861161}
   - component: {fileID: 3612806729303143918}
   - component: {fileID: 6730967565898465681}
+  - component: {fileID: 4811798135275764600}
   m_Layer: 9
   m_Name: Firebolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &860807074643137425
 Transform:
   m_ObjectHideFlags: 0
@@ -79,8 +80,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -793466505
-  m_SortingLayer: 2
+  m_SortingLayerID: -1175716595
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 7548742475732107364, guid: 2728faeff32318346824f02c898fdeb2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -167,3 +168,17 @@ MonoBehaviour:
   speed: 2
   target: {x: 0, y: 0, z: 0}
   start: {x: 0, y: 0, z: 0}
+--- !u!114 &4811798135275764600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5965746817766146064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99c508b8f62e6554abc43f04786f4b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::basicMagicalDamage
+  baseDamage: 10
+  effects: 0

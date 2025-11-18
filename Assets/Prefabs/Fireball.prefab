@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4627255529267831107}
   - component: {fileID: 1586600257092659430}
   - component: {fileID: 7981458655554732158}
+  - component: {fileID: 1075179417158257963}
   m_Layer: 9
   m_Name: Fireball
   m_TagString: Untagged
@@ -201,3 +202,17 @@ MonoBehaviour:
   detectionRange: 8
   searchInterval: 0.1
   target: {fileID: 0}
+--- !u!114 &1075179417158257963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200271671191882315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99c508b8f62e6554abc43f04786f4b0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::basicMagicalDamage
+  baseDamage: 10
+  effects: 2
