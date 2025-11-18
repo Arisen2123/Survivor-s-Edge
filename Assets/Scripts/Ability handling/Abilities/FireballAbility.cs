@@ -8,6 +8,7 @@ public class FireballAbility : Ability
     public override void Activate(GameObject parent)
     {
         GameObject projectile = Instantiate(fireballPrefab);
-        projectile.transform.position = GameObject.Find("Player").transform.position;
+        projectile.transform.position = parent.transform.position;
     }
+
 }
