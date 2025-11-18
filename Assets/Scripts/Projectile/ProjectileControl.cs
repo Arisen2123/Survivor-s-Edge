@@ -1,13 +1,24 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class ProjectileControl : MonoBehaviour
 {
     [SerializeField] private GameObject[] projectiles;
     [SerializeField] private Transform target;
     [SerializeField] private Animator anim;
+    [SerializeField] public List<GameObject> SpecialArrows;
+    [SerializeField] private GameObject fireArrowsHolder;
+    [SerializeField] private GameObject IceArrowsHolder;
+    public SpecialArrowsType arrowType;
+    public int SpecialArrowsNumber = 0;
     public void ArrowShoot()
     {
-        projectiles[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target.transform.position, transform.position);
+        if(SpecialArrowsNumber == 0) projectiles[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target.transform.position, transform.position);
+        else
+        {
+            SpecialArrows[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target.transform.position, transform.position);
+            SpecialArrowsNumber--;
+        }
     }
     
     public void MagicShoot()
@@ -32,5 +43,31 @@ public class ProjectileControl : MonoBehaviour
         anim.ResetTrigger("AttackDown");
         anim.ResetTrigger("AttackUp");
         anim.ResetTrigger("AttackSide");
+    }
+    
+    public enum SpecialArrowsType
+    {
+        FireA,
+        IceA
+    }
+
+    public void refillArrows(SpecialArrowsType arrowType)
+    {
+        if (arrowType == SpecialArrowsType.FireA)
+        {
+            Transform _fireArrowHolder = fireArrowsHolder.transform;
+            foreach (Transform arrow in _fireArrowHolder)
+            {
+                SpecialArrows.Add(arrow.gameObject);
+            }
+        }
+        if (arrowType == SpecialArrowsType.IceA)
+        {
+            Transform _iceArrowHolder = IceArrowsHolder.transform;
+            foreach (Transform arrow in _iceArrowHolder)
+            {
+                SpecialArrows.Add(arrow.gameObject);
+            }
+        }
     }
 }
