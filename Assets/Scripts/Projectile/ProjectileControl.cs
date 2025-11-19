@@ -9,6 +9,7 @@ public class ProjectileControl : MonoBehaviour
     [SerializeField] public List<GameObject> SpecialArrows;
     [SerializeField] private GameObject fireArrowsHolder;
     [SerializeField] private GameObject IceArrowsHolder;
+    [SerializeField] private GameObject TripleArrowsHolder;
     public SpecialArrowsType arrowType;
     public int SpecialArrowsNumber = 0;
     public void ArrowShoot()
@@ -48,7 +49,8 @@ public class ProjectileControl : MonoBehaviour
     public enum SpecialArrowsType
     {
         FireA,
-        IceA
+        IceA,
+        TripleA
     }
 
     public void refillArrows(SpecialArrowsType arrowType)
@@ -65,6 +67,14 @@ public class ProjectileControl : MonoBehaviour
         {
             Transform _iceArrowHolder = IceArrowsHolder.transform;
             foreach (Transform arrow in _iceArrowHolder)
+            {
+                SpecialArrows.Add(arrow.gameObject);
+            }
+        }
+        if (arrowType == SpecialArrowsType.TripleA)
+        {
+            Transform _TripleArrowHolder = TripleArrowsHolder.transform;
+            foreach (Transform arrow in _TripleArrowHolder)
             {
                 SpecialArrows.Add(arrow.gameObject);
             }
