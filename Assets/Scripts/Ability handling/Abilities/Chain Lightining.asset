@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChainLightining
   name: Chain Lightning
   icon: {fileID: 21300000, guid: d2400aac8599a624cb7fd46a605db28f, type: 3}
-  description: Creates a lightning that hits the target and jumps to two nearest
-    enemys
+  description: Creates a lightning that jumps to the nearest enemy. Up to 3 targets.
   cooldownTime: 3
   activeTime: 0
   remainingActiveTime: 0
@@ -36,3 +35,6 @@ MonoBehaviour:
   lightningEffectPrefab: {fileID: 1062262515736632646, guid: 7f2e07520bf3a3d46bac413a5999404c, type: 3}
   maxJumpDistance: 15
   maxJumps: 2
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128

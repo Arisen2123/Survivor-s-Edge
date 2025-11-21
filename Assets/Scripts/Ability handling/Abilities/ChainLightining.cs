@@ -8,6 +8,7 @@ public class ChainLightining : Ability
     public GameObject lightningEffectPrefab;
     public float maxJumpDistance = 5f;
     public int maxJumps = 2;
+    public LayerMask enemyLayer;
 
     private Coroutine chainCoroutine;
 
@@ -64,7 +65,7 @@ public class ChainLightining : Ability
 
     private Transform FindNearestTarget(Vector2 position, HashSet<Transform> excludeTargets)
     {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(position, maxJumpDistance);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(position, maxJumpDistance, enemyLayer);
         Transform nearestTarget = null;
         float minDistance = float.MaxValue;
 
