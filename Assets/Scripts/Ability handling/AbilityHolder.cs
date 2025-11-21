@@ -13,7 +13,6 @@ public class AbilityHolder : MonoBehaviour
     private Transform m_HUDRoot;
     private Image m_SpellSlotMask;
     private TMP_Text m_SpellCooldownText;
-    private float m_ActiveDurationTime;
     
     private Image m_SpellIcon;
     
@@ -55,32 +54,37 @@ public class AbilityHolder : MonoBehaviour
             // if (ability == null) continue;
             
             var slotRoot = m_HUDRoot.Find($"HUD Background/Spellslots/Spell Slot {abilityCounter}");
+            if (slotRoot == null) continue;
             
-            m_SpellSlotMask = slotRoot ? slotRoot.GetComponentsInChildren<Image>(true)
-                    .FirstOrDefault(i => i.name == "SpellCooldownMask")
-                : null;
+            var abilitySlot = slotRoot.GetComponent<AbilitySlot>();
+            if (abilitySlot != null) abilitySlot.newAbility = ability;
             
-            m_SpellIcon = slotRoot ? slotRoot.GetComponentsInChildren<Image>(true)
-                .FirstOrDefault(i => i.name == "Spell Icon")
-            : null;
+            var images = slotRoot.GetComponentsInChildren<Image>(true);
+            var mask = images.FirstOrDefault(i => i.name == "SpellCooldownMask");
+            var icon = images.FirstOrDefault(i => i.name == "Spell Icon");
 
-            m_SpellIcon.sprite = null;
-            m_SpellIcon.gameObject.SetActive(false);
-            
-            var cooldownTextPath = $"HUD Background/Spellslots/Spell Slot {abilityCounter}/Spell Cooldown Slot/Spell Cooldown Text";
-            var cooldownTextTr = m_HUDRoot.Find(cooldownTextPath);
+            TMP_Text cooldownText = null;
+            var cooldownTextTr = m_HUDRoot.Find(
+                $"HUD Background/Spellslots/Spell Slot {abilityCounter}/Spell Cooldown Slot/Spell Cooldown Text");
             if (cooldownTextTr != null)
-            {
-                m_SpellCooldownText = cooldownTextTr.GetComponentInChildren<TMP_Text>();
-            }
+                cooldownText = cooldownTextTr.GetComponentInChildren<TMP_Text>();
+
             
-            m_SpellCooldownText.text = null;
+            if (icon != null)
+            {
+                icon.sprite = null;
+                icon.gameObject.SetActive(false);
+            }
+            if (cooldownText != null)
+                cooldownText.text = string.Empty;
+
             
             if (ability == null) continue;
-            
-            ability.cooldownText = m_SpellCooldownText;
-            ability.slotMask = m_SpellSlotMask;
-            ability.SetIcon(m_SpellIcon);
+
+            // powiąż ability z UI
+            ability.cooldownText = cooldownText;
+            ability.slotMask = mask;
+            ability.SetIcon(icon);
             ability.state = Ability.AbilityState.ready;
         }
     }
@@ -97,13 +101,14 @@ public class AbilityHolder : MonoBehaviour
                     if (ability.useAbilityAction.WasPressedThisFrame())
                     {
                         ability.state = Ability.AbilityState.active;
+                        ability.remainingActiveTime  = ability.activeTime;
                         ability.Activate(gameObject);
                     }
                     break;
                 case Ability.AbilityState.active:
-                    if (m_ActiveDurationTime > 0)
+                    if (ability.remainingActiveTime > 0)
                     {
-                        m_ActiveDurationTime -= Time.deltaTime;
+                        ability.remainingActiveTime -= Time.deltaTime;
                     }
                     else
                     {
@@ -113,7 +118,6 @@ public class AbilityHolder : MonoBehaviour
                     }
                     break;
                 case Ability.AbilityState.cooldown:
-                    m_ActiveDurationTime = ability.activeTime;
                     
                     if (ability.currentCooldownTime > 0)
                     {
@@ -134,4 +138,5 @@ public class AbilityHolder : MonoBehaviour
         }
         
     }
+    
 }

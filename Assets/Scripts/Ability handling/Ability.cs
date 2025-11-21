@@ -11,6 +11,7 @@ public class Ability : ScriptableObject
     public string description;
     public float cooldownTime;
     public float activeTime;
+    public float remainingActiveTime;
     
     [HideInInspector] public float currentCooldownTime;
     [HideInInspector] public InputAction useAbilityAction;

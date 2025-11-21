@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class AbilitySlot : MonoBehaviour, IDropHandler
 {
     [HideInInspector] public AbilityHolder abilityHolder;
-    [HideInInspector] public Ability newAbility;
+    public Ability newAbility;
     public InputActionAsset actions;
     [HideInInspector] public int slotNumber;
 
@@ -35,6 +35,7 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
                         abilityHolder.m_abilities[i-1] = newAbility;
                     }
                     abilityHolder.Start();
+                    gameObject.GetComponent<ShowTooltip>().RefreshReferences();
                     break;
                 }
             }
