@@ -231,7 +231,7 @@ GameObject:
   - component: {fileID: 2169252}
   m_Layer: 7
   m_Name: enemy (2)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1106,6 +1106,7 @@ MonoBehaviour:
   basicAbility1: {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
   basicAbility2: {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
   basicAbility3: {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}
+  basicAbility4: {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
 --- !u!114 &63495623
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1178,7 +1179,7 @@ GameObject:
   - component: {fileID: 65972488}
   m_Layer: 7
   m_Name: enemy (3)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9136,7 +9137,7 @@ GameObject:
   - component: {fileID: 775222759}
   m_Layer: 7
   m_Name: enemy (1)
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

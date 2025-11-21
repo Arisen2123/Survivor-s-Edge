@@ -7,6 +7,7 @@ public sealed class UnlockBasicAbilities : MonoBehaviour
     public Ability basicAbility1;
     public Ability basicAbility2;
     public Ability basicAbility3;
+    public Ability basicAbility4;
 
     void Awake()
     {
@@ -25,8 +26,14 @@ public sealed class UnlockBasicAbilities : MonoBehaviour
 
         if (basicAbility3 != null && abilities.unlockedAbilities.Contains(basicAbility3) == false)
         {
-            basicAbility3.currentCooldownTime = -0;
+            basicAbility3.currentCooldownTime = 0;
             abilities.UnlockAbility(basicAbility3);
+        }
+
+        if (basicAbility4 != null && abilities.unlockedAbilities.Contains(basicAbility4) == false)
+        {
+            basicAbility4.currentCooldownTime = 0;
+            abilities.UnlockAbility(basicAbility4);
         }
     }
 }
