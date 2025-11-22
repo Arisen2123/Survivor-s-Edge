@@ -36,7 +36,8 @@ public class ChainLightining : Ability
         while (currentTarget != null && jumps <= maxJumps && remainingActiveTime >= 0)
         {
             Debug.Log(currentTarget.name);
-            SpawnLightningEffect(fromPosition, currentTarget.position);
+            SpawnLightningEffect(fromPosition, currentTarget.position, jumps);
+            
             
             // ApplyDamage(currentTarget.gameObject);
 
@@ -76,7 +77,7 @@ public class ChainLightining : Ability
         return nearestTarget;
     }
 
-    private void SpawnLightningEffect(Vector2 start, Vector2 end)
+    private void SpawnLightningEffect(Vector2 start, Vector2 end, int jumps)
     {
         Debug.Log("Spawning lightning effect");
         if (lightningEffectPrefab == null) return;
@@ -101,6 +102,8 @@ public class ChainLightining : Ability
         // Vector3 scale = effect.transform.localScale;
         // scale.x = distance;
         // effect.transform.localScale = scale;
+
+        effect.GetComponent<basicMagicalDamage>().baseDamage += (jumps+1) * 5;
         
         Destroy(effect,0.15f*maxJumps);
     }
