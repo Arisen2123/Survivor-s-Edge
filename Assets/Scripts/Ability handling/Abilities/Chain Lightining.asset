@@ -18,7 +18,7 @@ MonoBehaviour:
   cooldownTime: 3
   activeTime: 0
   remainingActiveTime: 0
-  currentCooldownTime: 1.4735858
+  currentCooldownTime: 0.8705607
   useAbilityAction:
     m_Name: Spell Slot 2
     m_Type: 1
@@ -38,3 +38,6 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 256
