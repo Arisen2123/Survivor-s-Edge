@@ -9,6 +9,7 @@ public class ChainLightining : Ability
     public float maxJumpDistance = 5f;
     public int maxJumps = 2;
     public LayerMask enemyLayer;
+    public LayerMask wallLayer;
 
     private Coroutine chainCoroutine;
 
@@ -16,16 +17,6 @@ public class ChainLightining : Ability
     {
         parent.GetComponent<MonoBehaviour>().StartCoroutine(ChainLightningRoutine(parent.transform));
     }
-
-    // public override void Deactivate(GameObject parent)
-    // {
-    //     // Stop the coroutine if still running
-    //     if (chainCoroutine != null)
-    //     {
-    //         parent.GetComponent<MonoBehaviour>().StopCoroutine(chainCoroutine);
-    //         chainCoroutine = null;
-    //     }
-    // }
 
     private IEnumerator ChainLightningRoutine(Transform caster)
     {
@@ -56,8 +47,7 @@ public class ChainLightining : Ability
             Vector2 previousPosition = currentTarget.position;
 
             currentTarget = FindNearestTarget(currentTarget.position, hitTargets);
-
-            // fromPosition = currentTarget != null ? (Vector2)currentTarget.position : Vector2.zero;
+            
             fromPosition = previousPosition;
             jumps++;
         }
@@ -73,6 +63,8 @@ public class ChainLightining : Ability
         {
             if (excludeTargets != null && excludeTargets.Contains(hit.transform)) continue;
             if (!hit.CompareTag("Enemy")) continue;
+            
+            if (!HasLineOfSight(position,hit.transform.position)) continue;
 
             float distance = Vector2.Distance(position, hit.transform.position);
             if (distance < minDistance)
@@ -110,7 +102,13 @@ public class ChainLightining : Ability
         // scale.x = distance;
         // effect.transform.localScale = scale;
         
-        Destroy(effect,0.5f);
+        Destroy(effect,0.15f*maxJumps);
+    }
+
+    private bool HasLineOfSight(Vector2 start, Vector2 end)
+    {
+        RaycastHit2D hit = Physics2D.Linecast(start, end, wallLayer);
+        return hit.collider == null;
     }
 
     private void ApplyDamage(GameObject target)
