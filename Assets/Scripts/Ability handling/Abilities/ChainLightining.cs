@@ -10,12 +10,23 @@ public class ChainLightining : Ability
     public int maxJumps = 2;
     public LayerMask enemyLayer;
     public LayerMask wallLayer;
+    public int damage;
+    public AttackStats.AttackEffectType effects;
 
     private Coroutine chainCoroutine;
 
     public override void Activate(GameObject parent)
     {
         parent.GetComponent<MonoBehaviour>().StartCoroutine(ChainLightningRoutine(parent.transform));
+    }
+    
+    public AttackStats.AttackData MagicalDamage(int multiplier)
+    {
+        return new AttackStats.AttackData()
+        {
+            damage = damage * multiplier,
+            effects = effects
+        };
     }
 
     private IEnumerator ChainLightningRoutine(Transform caster)
@@ -35,18 +46,20 @@ public class ChainLightining : Ability
         
         while (currentTarget != null && jumps <= maxJumps && remainingActiveTime >= 0)
         {
-            Debug.Log(currentTarget.name);
             SpawnLightningEffect(fromPosition, currentTarget.position, jumps);
-            
-            
-            // ApplyDamage(currentTarget.gameObject);
 
-            hitTargets.Add(currentTarget);
-            
             yield return new WaitForSeconds(0.05f);
             
             Vector2 previousPosition = currentTarget.position;
 
+            if (!hitTargets.Contains(currentTarget))
+            {
+                InterfaceDamageable.IDamageable enemy = currentTarget.gameObject.GetComponent<InterfaceDamageable.IDamageable>();
+                enemy.TakeHit(MagicalDamage(jumps+1));
+            }
+            
+            hitTargets.Add(currentTarget);
+            
             currentTarget = FindNearestTarget(currentTarget.position, hitTargets);
             
             fromPosition = previousPosition;
@@ -79,7 +92,6 @@ public class ChainLightining : Ability
 
     private void SpawnLightningEffect(Vector2 start, Vector2 end, int jumps)
     {
-        Debug.Log("Spawning lightning effect");
         if (lightningEffectPrefab == null) return;
 
         var effect = Instantiate(lightningEffectPrefab);
@@ -95,15 +107,10 @@ public class ChainLightining : Ability
         SpriteRenderer renderer = effect.GetComponent<SpriteRenderer>();
         if (renderer != null && renderer.sprite != null)
         {
-            float spriteWidth = renderer.sprite.bounds.size.x; // in world units
-            float scaleFactor = distance / spriteWidth; // compute required scale
+            float spriteWidth = renderer.sprite.bounds.size.x;
+            float scaleFactor = distance / spriteWidth;
             effect.transform.localScale = new Vector3(scaleFactor, 1f, 1f);
         }
-        // Vector3 scale = effect.transform.localScale;
-        // scale.x = distance;
-        // effect.transform.localScale = scale;
-
-        effect.GetComponent<basicMagicalDamage>().baseDamage += (jumps+1) * 5;
         
         Destroy(effect,0.15f*maxJumps);
     }

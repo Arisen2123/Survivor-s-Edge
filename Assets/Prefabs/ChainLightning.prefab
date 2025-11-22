@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 8599269962152351289}
   - component: {fileID: 1330119051295748150}
   - component: {fileID: 1986562556208221067}
-  - component: {fileID: 8475146987770215047}
   m_Layer: 9
   m_Name: ChainLightning
   m_TagString: Untagged
@@ -161,17 +160,3 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.13, y: 0.25073165}
   m_EdgeRadius: 0
---- !u!114 &8475146987770215047
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1062262515736632646}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99c508b8f62e6554abc43f04786f4b0a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::basicMagicalDamage
-  baseDamage: 5
-  effects: 0
