@@ -7,13 +7,19 @@ public class AttackStats : MonoBehaviour
     public class AttackData
     {
         public int damage;
+        public DamageType? DamageTypeScale;
         public AttackEffectType effects;
     }
     
     public enum AttackEffectType
     {
         None,
-        doubledmg,
+        Ice,
         Fire
+    }
+    public enum DamageType
+    {
+        Inteligent,
+        Dexterity,
     }
 }

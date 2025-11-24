@@ -17,6 +17,7 @@ public class ChainLightining : Ability
 
     public override void Activate(GameObject parent)
     {
+        
         parent.GetComponent<MonoBehaviour>().StartCoroutine(ChainLightningRoutine(parent.transform));
     }
     
@@ -31,6 +32,7 @@ public class ChainLightining : Ability
 
     private IEnumerator ChainLightningRoutine(Transform caster)
     {
+        
         Transform initialTarget = FindNearestTarget(caster.position, null);
 
         if (initialTarget == null)
@@ -43,6 +45,7 @@ public class ChainLightining : Ability
         Vector2 fromPosition = caster.position;
         int jumps = 0;
         
+        Debug.Log(currentTarget);
         
         while (currentTarget != null && jumps <= maxJumps && remainingActiveTime >= 0)
         {
@@ -70,13 +73,13 @@ public class ChainLightining : Ability
     private Transform FindNearestTarget(Vector2 position, HashSet<Transform> excludeTargets)
     {
         Collider2D[] hits = Physics2D.OverlapCircleAll(position, maxJumpDistance, enemyLayer);
+        
         Transform nearestTarget = null;
         float minDistance = float.MaxValue;
 
         foreach (var hit in hits)
         {
             if (excludeTargets != null && excludeTargets.Contains(hit.transform)) continue;
-            if (!hit.CompareTag("Enemy")) continue;
             
             if (!HasLineOfSight(position,hit.transform.position)) continue;
 

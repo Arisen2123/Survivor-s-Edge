@@ -4,8 +4,10 @@ public class BaseArrowDamage : MonoBehaviour
 {
     private CapsuleCollider2D boxCollider;
     private int enemyLayer = 7;
+    [SerializeField] private BaseStatistic CurrentStatistics;
     public int baseDamage = 10;
     public AttackStats.AttackEffectType effects;
+    public AttackStats.DamageType DamageTypeScale;
     
     private void Awake()
     {
@@ -15,8 +17,9 @@ public class BaseArrowDamage : MonoBehaviour
     {
         return new AttackStats.AttackData()
         {
-            damage = baseDamage,
-            effects = effects
+            damage = baseDamage + (baseDamage * (DamageTypeScale == AttackStats.DamageType.Inteligent ? CurrentStatistics.baseInt : CurrentStatistics.baseDex)/5),
+            effects = effects,
+            DamageTypeScale = DamageTypeScale
         };
     }
 

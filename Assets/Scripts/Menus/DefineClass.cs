@@ -8,6 +8,7 @@ public class DefineClass : MonoBehaviour
     [SerializeField] private GameObject hunter;
     [SerializeField] private GameObject mage;
     // [SerializeField] private GameObject knight;
+    [SerializeField] private BaseStatistic CurrentStatistics;
 
     void Awake()
     {
@@ -28,6 +29,7 @@ public class DefineClass : MonoBehaviour
                 if (hunter == null) break;
                 hunter.SetActive(true);
                 mage.SetActive(false);
+                CurrentStatistics.characterStats = BaseStatistic.CharacterStats.Hunter;
                 // knight.SetActive(false);
                 cinemachine.Target.TrackingTarget = hunter.transform;
                 break;
@@ -35,6 +37,7 @@ public class DefineClass : MonoBehaviour
                 if (mage == null) break;
                 mage.SetActive(true);
                 hunter.SetActive(false);
+                CurrentStatistics.characterStats = BaseStatistic.CharacterStats.Mage;
                 // knight.SetActive(false);
                 cinemachine.Target.TrackingTarget = mage.transform;
                 break;
@@ -46,8 +49,8 @@ public class DefineClass : MonoBehaviour
             //     cinemachine.Target.TrackingTarget = knight.transform;
             //     break;
             default:
-                hunter.SetActive(true);
-                mage.SetActive(false);
+                hunter.SetActive(false);
+                mage.SetActive(true);
                 // knight.SetActive(false);
                 break;
         }

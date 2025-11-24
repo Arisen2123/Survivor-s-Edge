@@ -100,9 +100,15 @@ public class AbilityHolder : MonoBehaviour
                     ability.cooldownText.text = "Ready";
                     if (ability.useAbilityAction.WasPressedThisFrame())
                     {
-                        ability.state = Ability.AbilityState.active;
-                        ability.remainingActiveTime  = ability.activeTime;
-                        ability.Activate(gameObject);
+                        // Debug.Log("Ability was pressed");
+                        if (m_Player.playerMana.value >= ability.manaCost)
+                        {
+                            m_Player.playerMana.value -= ability.manaCost;
+                            ability.state = Ability.AbilityState.active;
+                            ability.remainingActiveTime = ability.activeTime;
+                            ability.Activate(gameObject);
+                        }
+                        
                     }
                     break;
                 case Ability.AbilityState.active:

@@ -18,7 +18,8 @@ MonoBehaviour:
   cooldownTime: 3
   activeTime: 0
   remainingActiveTime: 0
-  currentCooldownTime: 0.8705607
+  manaCost: 20
+  currentCooldownTime: 1.531973
   useAbilityAction:
     m_Name: Spell Slot 2
     m_Type: 1

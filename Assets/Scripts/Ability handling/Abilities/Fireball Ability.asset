@@ -17,12 +17,14 @@ MonoBehaviour:
   description: Fires a fireball with a homing effect on the nearest enemy
   cooldownTime: 3
   activeTime: 0
-  currentCooldownTime: -0.0014008479
+  remainingActiveTime: 0
+  manaCost: 26
+  currentCooldownTime: -0.0013158976
   useAbilityAction:
-    m_Name: Spell Slot 3
+    m_Name: Spell Slot 2
     m_Type: 1
     m_ExpectedControlType: 
-    m_Id: df6ceb03-46e6-4ee6-bd6a-78068b9f8f17
+    m_Id: b831ac6a-a16d-4fb5-b3ea-f9736e3a0c9d
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
