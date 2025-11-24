@@ -1056,6 +1056,7 @@ MonoBehaviour:
   cinemachine: {fileID: 657546530}
   hunter: {fileID: 734051590}
   mage: {fileID: 917595767}
+  CurrentStatistics: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!1 &66118568
 GameObject:
   m_ObjectHideFlags: 0

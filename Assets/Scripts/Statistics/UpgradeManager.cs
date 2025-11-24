@@ -24,7 +24,7 @@ public class UpgradeManager : MonoBehaviour
     
     void Start()
     {
-        path = Application.persistentDataPath + "/player.json";
+        path = Application.persistentDataPath + $"/{CurrentStatistics.characterStats.ToString()}.json";
         Debug.Log(path);
         if (!File.Exists(path))
         {

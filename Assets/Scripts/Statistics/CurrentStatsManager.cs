@@ -9,7 +9,7 @@ public class CurrentStatsManager : MonoBehaviour
     private PlayerStats stats;
     private void Awake()
     {
-        string path = Application.persistentDataPath + "/player.json";
+        string path = Application.persistentDataPath + $"/{CurrentStatistics.characterStats.ToString()}.json";
         if (!File.Exists(path))
         {
             CurrentStatistics.baseVit = BaseStatistic.baseVit;
