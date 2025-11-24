@@ -5,7 +5,6 @@ using Unity.VisualScripting;
 public class AutoAttack : MonoBehaviour
 {
     [SerializeField] private Transform EnemyPointer;
-    [SerializeField] private GameObject[] arrows;
     private Vector3 target;
     public float attackRange = 1.5f;
     private Transform enemyTarget;
@@ -78,19 +77,6 @@ public class AutoAttack : MonoBehaviour
         cooldownTimer = 0;
     }
 
-    public void ArrowShoot()
-    {
-        arrows[BaseArrow()].GetComponent<ArrowProjectile>().SetDirection(EnemyPointer.transform.position, transform.position);
-    }
-
-    private int BaseArrow()
-    {
-        for (int i = 0; i < arrows.Length; i++)
-        {
-            if (!arrows[i].activeInHierarchy)
-                return i;
-        }
-        return 0;
-    }
+    
     
 }

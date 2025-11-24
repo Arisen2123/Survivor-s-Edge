@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CurrentStatistics
   m_EditorClassIdentifier: Assembly-CSharp::BaseStatistic
   characterStats: 0
-  baseVit: 407
-  baseStr: 5
+  baseVit: 1
+  baseStr: 2
   baseDex: 5
-  baseInt: 55
-  BasePen: 5
+  baseInt: 3
+  BasePen: 0

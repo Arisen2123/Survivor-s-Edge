@@ -10,17 +10,7 @@ public class ShowTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     void Start()
     {
-        if (GetComponent<DragNDrop>() != null)
-        {
-            ability = GetComponent<DragNDrop>().ability;
-        }
-        else if (GetComponent<AbilitySlot>() != null)
-        {
-            abilityHolder = GetComponent<AbilitySlot>().abilityHolder;
-            slotNumber = GetComponent<AbilitySlot>().slotNumber;
-            
-            ability = abilityHolder.m_abilities[slotNumber - 1];
-        }
+        RefreshReferences();
     }
 
     void OnDisable()
@@ -36,6 +26,11 @@ public class ShowTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (TooltipManager.Instance == null) return;
         
         TooltipManager.Instance?.ShowTooltip(ability);
+        if (GetComponent<AbilitySlot>() != null)
+        {
+            Debug.Log(slotNumber + " " + abilityHolder.m_abilities[slotNumber - 1].name);
+            //
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -43,5 +38,21 @@ public class ShowTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (TooltipManager.Instance == null) return;
         
         TooltipManager.Instance?.HideTooltip();
+    }
+    
+    public void RefreshReferences()
+    {
+        if (GetComponent<DragNDrop>() != null)
+        {
+            ability = GetComponent<DragNDrop>().ability;
+        }
+        else if (GetComponent<AbilitySlot>() != null)
+        {
+            abilityHolder = GetComponent<AbilitySlot>().abilityHolder;
+            slotNumber = GetComponent<AbilitySlot>().slotNumber;
+            
+            ability = abilityHolder.m_abilities[slotNumber - 1];
+            // ability = GetComponent<AbilitySlot>().newAbility;
+        }
     }
 }

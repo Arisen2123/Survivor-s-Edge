@@ -84,7 +84,7 @@ public class Movement : MonoBehaviour
         anim.SetFloat("moveX", math.abs(moveValue.x));
         if (moveValue.x > 0)
             transform.localScale = new Vector3(-1, 1, 1);
-        else
+        else if (moveValue.x < 0)
             transform.localScale = new Vector3(1, 1, 1);
         anim.SetFloat("moveY",moveValue.y);
     }

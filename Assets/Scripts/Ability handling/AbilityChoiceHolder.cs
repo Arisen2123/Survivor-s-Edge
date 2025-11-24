@@ -5,7 +5,9 @@ using UnityEngine.UI;
 
 public class AbilityChoiceHolder : MonoBehaviour
 {
-    public GlobalAbilities abilities;
+    public GlobalAbilities mageAbilities;
+    public GlobalAbilities hunterAbilities;
+    
     private List<Image> abilitySlots;
     
     void OnEnable()
@@ -25,20 +27,49 @@ public class AbilityChoiceHolder : MonoBehaviour
             abilitySlot.sprite = null;
         }
 
-        foreach (Ability ability in abilities.unlockedAbilities)
+        switch (PlayerPrefs.GetString("CurrentClass"))
         {
-            foreach (Image slot in abilitySlots)
+            case "Mage":
             {
-                if (slot.sprite == null)
+                foreach (Ability ability in mageAbilities.unlockedAbilities)
                 {
-                    slot.gameObject.SetActive(true);
-                    slot.sprite = ability.icon;
-                    slot.gameObject.GetComponentInParent<DragNDrop>().ability = ability;
-                    break;
-                }
+                    foreach (Image slot in abilitySlots)
+                    {
+                        if (slot.sprite == null)
+                        {
+                            slot.gameObject.SetActive(true);
+                            slot.sprite = ability.icon;
+                            slot.gameObject.GetComponentInParent<DragNDrop>().ability = ability;
+                            break;
+                        }
                 
+                    }
+                }
+                break;
+            }
+            case "Hunter":
+            {
+                foreach (Ability ability in hunterAbilities.unlockedAbilities)
+                {
+                    foreach (Image slot in abilitySlots)
+                    {
+                        if (slot.sprite == null)
+                        {
+                            slot.gameObject.SetActive(true);
+                            slot.sprite = ability.icon;
+                            slot.gameObject.GetComponentInParent<DragNDrop>().ability = ability;
+                            break;
+                        }
+                
+                    }
+                }
+                break;
             }
         }
+        
+        
+
+        
         
     }
     

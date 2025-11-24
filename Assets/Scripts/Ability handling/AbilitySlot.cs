@@ -2,18 +2,41 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class AbilitySlot : MonoBehaviour, IDropHandler
 {
     [HideInInspector] public AbilityHolder abilityHolder;
-    [HideInInspector] public Ability newAbility;
+    public Ability newAbility;
     public InputActionAsset actions;
     [HideInInspector] public int slotNumber;
+    private Player player;
 
     void Awake()
     {
+        player = GameObject.Find("Player").GetComponent<Player>();
         abilityHolder = GameObject.Find("Player").GetComponent<AbilityHolder>();
         slotNumber = int.Parse(gameObject.name.Split(" ")[2]);
+    }
+
+    void Update()
+    {
+        foreach (Image image in GetComponentsInChildren<Image>(true))
+        {
+            if (image.gameObject.name == "NoManaMask")
+            {
+                if (abilityHolder.m_abilities[slotNumber - 1] == null) return;
+                
+                if (player.playerMana.value < abilityHolder.m_abilities[slotNumber - 1].manaCost)
+                {
+                    image.gameObject.SetActive(true);
+                }
+                else
+                {
+                    image.gameObject.SetActive(false);
+                }
+            }
+        }
     }
     
     public void OnDrop(PointerEventData eventData)
@@ -30,10 +53,11 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
                     {
                         newAbility.useAbilityAction = actions.FindAction($"Spell Slot {i}");
                         if (newAbility.useAbilityAction != null) newAbility.useAbilityAction.Enable();
-                        if (newAbility.currentCooldownTime < 0) newAbility.currentCooldownTime = 0;
+                        newAbility.currentCooldownTime = 0;
                         abilityHolder.m_abilities[i-1] = newAbility;
                     }
                     abilityHolder.Start();
+                    gameObject.GetComponent<ShowTooltip>().RefreshReferences();
                     break;
                 }
             }

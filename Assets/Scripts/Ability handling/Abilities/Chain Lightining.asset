@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85dc43571fda5f448be1a505d7045e83, type: 3}
+  m_Name: Chain Lightining
+  m_EditorClassIdentifier: Assembly-CSharp::ChainLightining
+  name: Chain Lightning
+  icon: {fileID: 21300000, guid: d2400aac8599a624cb7fd46a605db28f, type: 3}
+  description: Creates a lightning that jumps to the nearest enemy. Up to 3 targets.
+  cooldownTime: 3
+  activeTime: 0
+  remainingActiveTime: 0
+  manaCost: 20
+  currentCooldownTime: 1.531973
+  useAbilityAction:
+    m_Name: Spell Slot 2
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: b831ac6a-a16d-4fb5-b3ea-f9736e3a0c9d
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  slotMask: {fileID: 0}
+  cooldownText: {fileID: 0}
+  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  state: 1
+  lightningEffectPrefab: {fileID: 1062262515736632646, guid: 7f2e07520bf3a3d46bac413a5999404c, type: 3}
+  maxJumpDistance: 15
+  maxJumps: 2
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  damage: 5
+  effects: 0

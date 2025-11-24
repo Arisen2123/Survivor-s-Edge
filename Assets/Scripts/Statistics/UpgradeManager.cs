@@ -11,6 +11,7 @@ public class UpgradeManager : MonoBehaviour
 
     [SerializeField] private List<Transform> Panels;
     [SerializeField] private BaseStatistic BaseStatistic;
+    [SerializeField] private BaseStatistic CurrentStatistics;
     [SerializeField] private int PunktyDoswiadczenia;
     [SerializeField] private GameObject StatsUpgadeUI;
     private List<int> StartStats = Enumerable.Repeat(0, 5).ToList();
@@ -23,7 +24,7 @@ public class UpgradeManager : MonoBehaviour
     
     void Start()
     {
-        path = Application.persistentDataPath + "/player.json";
+        path = Application.persistentDataPath + $"/{CurrentStatistics.characterStats.ToString()}.json";
         Debug.Log(path);
         if (!File.Exists(path))
         {
@@ -32,6 +33,13 @@ public class UpgradeManager : MonoBehaviour
             StartStats[2] = BaseStatistic.baseDex;
             StartStats[3] = BaseStatistic.baseInt;
             StartStats[4] = BaseStatistic.BasePen;
+            
+            CurrentStatistics.baseVit = BaseStatistic.baseVit;
+            CurrentStatistics.baseStr = BaseStatistic.baseStr;
+            CurrentStatistics.baseDex = BaseStatistic.baseDex;
+            CurrentStatistics.baseInt = BaseStatistic.baseInt;
+            CurrentStatistics.BasePen = BaseStatistic.BasePen;
+            
             stats.bonusVit = StartStats[0];
             stats.bonusStr = StartStats[1];
             stats.bonusDex = StartStats[2];
@@ -48,7 +56,7 @@ public class UpgradeManager : MonoBehaviour
             StartStats[2] = stats.bonusDex;
             StartStats[3] = stats.bonusInt;
             StartStats[4] = stats.bonusPen;
-            Debug.Log("plik odtworzony");
+            //Debug.Log("plik odtworzony");
         }
         int j = 0;
         foreach (var panel in Panels)
@@ -75,18 +83,23 @@ public class UpgradeManager : MonoBehaviour
         {
             case 0:
                 stats.bonusVit++;
+                CurrentStatistics.baseVit++;
                 break;
             case 1:
                 stats.bonusStr++;
+                CurrentStatistics.baseStr++;
                 break;
             case 2:
                 stats.bonusDex++;
+                CurrentStatistics.baseDex++;
                 break;
             case 3:
                 stats.bonusInt++;
+                CurrentStatistics.baseInt++;
                 break;
             case 4:
                 stats.bonusPen++;
+                CurrentStatistics.BasePen++;
                 break;
         }
         PunktyDoswiadczenia--;
@@ -105,18 +118,23 @@ public class UpgradeManager : MonoBehaviour
         {
             case 0:
                 stats.bonusVit--;
+                CurrentStatistics.baseVit--;
                 break;
             case 1:
                 stats.bonusStr--;
+                CurrentStatistics.baseStr--;
                 break;
             case 2:
                 stats.bonusDex--;
+                CurrentStatistics.baseDex--;
                 break;
             case 3:
                 stats.bonusInt--;
+                CurrentStatistics.baseInt--;
                 break;
             case 4:
                 stats.bonusPen--;
+                CurrentStatistics.BasePen--;
                 break;
         }
         PunktyDoswiadczenia++;
@@ -132,8 +150,11 @@ public class UpgradeManager : MonoBehaviour
     }
     public void ResetStats()
     {
-        json = File.ReadAllText(path);
-        stats = JsonUtility.FromJson<PlayerStats>(json);
+        if (File.Exists(path))
+        {
+            json = File.ReadAllText(path);
+            stats = JsonUtility.FromJson<PlayerStats>(json);
+        }
         PunktyDoswiadczenia += stats.MaxPoint - 5;
         File.Delete(path);
         StartStats = null;
