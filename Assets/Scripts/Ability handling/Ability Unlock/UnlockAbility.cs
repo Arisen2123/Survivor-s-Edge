@@ -9,9 +9,12 @@ public class UnlockAbility : MonoBehaviour, IPointerClickHandler
     private GlobalAbilities abilityList;
     private Ability ability;
     private UnlockSlot slot;
+    private PlayerExperience playerExperience;
 
     void Start()
     {
+        playerExperience = GameObject.Find("Player").GetComponent<Player>().playerExperience;
+        
         slot = GetComponentInParent<UnlockSlot>();
         if (PlayerPrefs.GetString("CurrentClass") == "Mage")
         {
@@ -23,11 +26,11 @@ public class UnlockAbility : MonoBehaviour, IPointerClickHandler
         }
         
         ability = slot.ability;
-        
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        
         bool contains = false;
         foreach (GameObject previousSlot in previousSlots)
         {
@@ -38,6 +41,10 @@ public class UnlockAbility : MonoBehaviour, IPointerClickHandler
                 contains = true;
             }
         }
-        if (contains) abilityList.UnlockAbility(ability);
+        if (contains && ability.abilityPointCost <= playerExperience.abilityPoints)
+        {
+            playerExperience.abilityPoints -= ability.abilityPointCost;
+            abilityList.UnlockAbility(ability);
+        }
     }
 }

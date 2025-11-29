@@ -17,6 +17,9 @@ MonoBehaviour:
   description: Player makes a dash in chosen direction.
   cooldownTime: 1
   activeTime: 0
+  remainingActiveTime: 0
+  manaCost: 0
+  abilityPointCost: 2
   currentCooldownTime: -0.00059884926
   useAbilityAction:
     m_Name: Spell Slot 2

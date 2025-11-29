@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnlockedAbilities
   unlockedAbilities:
   - {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
+  - {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
+  - {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}

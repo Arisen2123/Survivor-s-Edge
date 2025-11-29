@@ -17,7 +17,10 @@ MonoBehaviour:
   description: Heals the player for a small amount of HP
   cooldownTime: 3
   activeTime: 5
-  currentCooldownTime: -0.0010140177
+  remainingActiveTime: 0
+  manaCost: 0
+  abilityPointCost: 2
+  currentCooldownTime: 0
   useAbilityAction:
     m_Name: Spell Slot 1
     m_Type: 1

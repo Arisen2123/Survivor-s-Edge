@@ -8,22 +8,23 @@ using UnityEngine.Rendering;
 
 public class UpgradeManager : MonoBehaviour
 {
-
+    public PlayerExperience playerExperience;
     [SerializeField] private List<Transform> Panels;
     [SerializeField] private BaseStatistic BaseStatistic;
     [SerializeField] private BaseStatistic CurrentStatistics;
-    [SerializeField] private int PunktyDoswiadczenia;
     [SerializeField] private GameObject StatsUpgadeUI;
     private List<int> StartStats = Enumerable.Repeat(0, 5).ToList();
     private List<Toggle> CheckboxStat;
     private TMP_Text PercentStats;
     [SerializeField] private TMP_Text AvailablePoint;
+    private int PunktyDoswiadczenia;
     private string json;
     private string path;
     PlayerStats stats = new PlayerStats();
     
     void Start()
     {
+        PunktyDoswiadczenia = playerExperience.abilityPoints;
         path = Application.persistentDataPath + $"/{CurrentStatistics.characterStats.ToString()}.json";
         Debug.Log(path);
         if (!File.Exists(path))
