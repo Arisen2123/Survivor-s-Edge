@@ -1396,6 +1396,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5b7255d225a89c47b3ad426a183cd36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
+  playerExperience: {fileID: 11400000, guid: 27beb35a7fd8949459f47a6e4ab35c5a, type: 2}
   Panels:
   - {fileID: 1525934379}
   - {fileID: 1104740806}
@@ -1404,7 +1405,6 @@ MonoBehaviour:
   - {fileID: 1467405913}
   BaseStatistic: {fileID: 11400000, guid: 7c36e11077f0b4f4ca56b8476b6d9907, type: 2}
   CurrentStatistics: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
-  PunktyDoswiadczenia: 1
   StatsUpgadeUI: {fileID: 1941062474}
   AvailablePoint: {fileID: 1244488758}
 --- !u!4 &88267960

@@ -102,10 +102,12 @@ public class Player : MonoBehaviour
         }
         else
         {
-            playerExperience.value = (playerExperience.value + amount) - playerExperience.maxValue;
-            if (playerExperience.level++ <= playerExperience.maxLevel)
+            if (playerExperience.level+1 <= playerExperience.maxLevel)
             {
+                playerExperience.value = (playerExperience.value + amount) - playerExperience.maxValue;
+                playerExperience.maxValue = (int)(playerExperience.maxValue * 1.2f);
                 playerExperience.level++;
+                playerExperience.abilityPoints++;
             }
         }
     }

@@ -7,5 +7,6 @@ public class PlayerExperience : ScriptableObject
     public int maxValue;
     public int level;
     public int maxLevel;
+    public int abilityPoints;
 
 }

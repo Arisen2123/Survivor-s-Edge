@@ -54,5 +54,9 @@ public class ShowTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             ability = abilityHolder.m_abilities[slotNumber - 1];
             // ability = GetComponent<AbilitySlot>().newAbility;
         }
+        else if (GetComponent<UnlockSlot>() != null)
+        {
+            ability = GetComponent<UnlockSlot>().ability;
+        }
     }
 }
