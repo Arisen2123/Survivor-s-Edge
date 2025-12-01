@@ -99,7 +99,6 @@ public class AbilityHolder : MonoBehaviour
                 case Ability.AbilityState.ready:
                     if (ability.cooldownText == null || ability.slotMask == null) continue;
                     
-                    Debug.Log(ability.cooldownText);
                     ability.cooldownText.text = "Ready";
                     if (ability.useAbilityAction.WasPressedThisFrame())
                     {

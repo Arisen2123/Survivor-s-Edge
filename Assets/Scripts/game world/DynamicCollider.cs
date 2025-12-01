@@ -1,14 +1,14 @@
 using UnityEngine;
 
-[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(PolygonCollider2D))]
 public class DynamicCollider : MonoBehaviour
 {
-    private BoxCollider2D box;
+    private PolygonCollider2D box;
     private SpriteRenderer sr;
 
     void Start()
     {
-        box = GetComponent<BoxCollider2D>();
+        box = GetComponent<PolygonCollider2D>();
         sr = GetComponent<SpriteRenderer>();
     }
 
