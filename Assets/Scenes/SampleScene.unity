@@ -841,6 +841,7 @@ GameObject:
   - component: {fileID: 63495624}
   - component: {fileID: 63495625}
   - component: {fileID: 63495626}
+  - component: {fileID: 63495627}
   m_Layer: 0
   m_Name: Controller
   m_TagString: Untagged
@@ -1006,6 +1007,32 @@ MonoBehaviour:
   hunter: {fileID: 734051590}
   mage: {fileID: 917595767}
   CurrentStatistics: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+--- !u!114 &63495627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63495617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e74b8e3e4374ad48b97a92f5c7fe963, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveAllToFile
+  objectsToSave:
+  - {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  - {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+  - {fileID: 11400000, guid: 27beb35a7fd8949459f47a6e4ab35c5a, type: 2}
+  - {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  - {fileID: 11400000, guid: 24f7729adc8a44746a35295f6ba05d93, type: 2}
+  - {fileID: 11400000, guid: 61a13b1f1701c9a44be01a0dfc15df1a, type: 2}
+  - {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
+  - {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
+  - {fileID: 11400000, guid: d968f374a8439814ebd86fcc197012ae, type: 2}
+  - {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}
+  - {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
+  - {fileID: 11400000, guid: 1e71df444a232c247ba4ab5e0fe42d0f, type: 2}
+  - {fileID: 11400000, guid: 88bde04a608c14f44b2e5e885b828cd4, type: 2}
 --- !u!1 &66118568
 GameObject:
   m_ObjectHideFlags: 0
