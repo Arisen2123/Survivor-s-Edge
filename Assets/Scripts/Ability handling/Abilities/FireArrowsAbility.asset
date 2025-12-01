@@ -17,6 +17,9 @@ MonoBehaviour:
   description: XDDD
   cooldownTime: 10
   activeTime: 0
+  remainingActiveTime: 0
+  manaCost: 0
+  abilityPointCost: 0
   currentCooldownTime: 0
   useAbilityAction:
     m_Name: Spell Slot 2

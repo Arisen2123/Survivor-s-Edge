@@ -8,8 +8,9 @@ public class SaveAllToFile : MonoBehaviour
 
     private string path;
 
-    void Start()
+    void Awake()
     {
+        path = Application.persistentDataPath + $"/{PlayerPrefs.GetString("CurrentClass")}_save.json";
         LoadAll();
     }
 
@@ -21,8 +22,6 @@ public class SaveAllToFile : MonoBehaviour
     public void SaveAll()
     {
         if (objectsToSave == null || objectsToSave.Count == 0) return;
-        
-        path = Application.persistentDataPath + $"/{PlayerPrefs.GetString("CurrentClass")}.json";
 
         // Create wrapper to hold all serialized objects
         SaveDataWrapper wrapper = new SaveDataWrapper();
@@ -53,8 +52,6 @@ public class SaveAllToFile : MonoBehaviour
     
     public void LoadAll()
     {
-        path = Application.persistentDataPath + $"/{PlayerPrefs.GetString("CurrentClass")}.json";
-    
         if (!File.Exists(path))
         {
             Debug.LogWarning($"Save file not found at {path}");

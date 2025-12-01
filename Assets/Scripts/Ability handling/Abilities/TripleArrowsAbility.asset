@@ -17,6 +17,9 @@ MonoBehaviour:
   description: 3 arrows
   cooldownTime: 6
   activeTime: 0
+  remainingActiveTime: 0
+  manaCost: 0
+  abilityPointCost: 0
   currentCooldownTime: -0.00045486586
   useAbilityAction:
     m_Name: Spell Slot 4

@@ -27,7 +27,7 @@ public class UnlockAbility : MonoBehaviour, IPointerClickHandler
         
         ability = slot.ability;
     }
-
+    
     public void OnPointerClick(PointerEventData eventData)
     {
         

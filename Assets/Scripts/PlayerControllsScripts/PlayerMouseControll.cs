@@ -39,7 +39,8 @@ public class PlayerMouseControll : MonoBehaviour
 
             RaycastHit2D[] hits = Physics2D.RaycastAll(target, Vector2.zero);
 
-            if (hits.Length == 1 && LayerMask.LayerToName(hits[0].collider.gameObject.layer) == "ground")
+            if ((hits.Length == 1  && LayerMask.LayerToName(hits[0].collider.gameObject.layer) == "ground") 
+                || (hits[0].collider.isTrigger && LayerMask.LayerToName(hits[1].collider.gameObject.layer) == "ground"))
             {
                 //Debug.Log((target - transform.position));
                 AnimationCon(target);
