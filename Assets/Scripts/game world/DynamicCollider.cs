@@ -3,24 +3,31 @@ using UnityEngine;
 [RequireComponent(typeof(PolygonCollider2D))]
 public class DynamicCollider : MonoBehaviour
 {
-    private PolygonCollider2D box;
+    private PolygonCollider2D polyCollider;
     private SpriteRenderer sr;
+    private Sprite currentSprite;
 
     void Start()
     {
-        box = GetComponent<PolygonCollider2D>();
+        polyCollider = GetComponent<PolygonCollider2D>();
         sr = GetComponent<SpriteRenderer>();
+        UpdateCollider();
     }
 
     void Update()
     {
-        if (sr.sprite.name == "BigDoor_S_0" || sr.sprite.name == "BigDoor_S_1" || sr.sprite.name == "BigDoor_S_2")
+        if (currentSprite != sr.sprite)
         {
-            box.enabled = true;
+            currentSprite = sr.sprite;
+            UpdateCollider();
         }
-        else
+    }
+
+    void UpdateCollider()
+    {
+        if (polyCollider != null && sr.sprite != null)
         {
-            box.enabled = false;
+            polyCollider.CreateFromSprite(sr.sprite);
         }
     }
 }
