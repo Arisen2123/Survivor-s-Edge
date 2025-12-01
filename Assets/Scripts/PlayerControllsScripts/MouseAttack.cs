@@ -29,7 +29,7 @@ public class MouseAttack : MonoBehaviour
             worldPosition.z = 0f;
             
             Collider2D hit = Physics2D.OverlapPoint(worldPosition, enemyLayer);
-            if (hit != null)
+            if (hit != null && hit.isTrigger == false)
             {
                 Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, attackRange, enemyLayer);
 
