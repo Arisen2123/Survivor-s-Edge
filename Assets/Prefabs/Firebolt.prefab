@@ -81,7 +81,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 7548742475732107364, guid: 2728faeff32318346824f02c898fdeb2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -165,9 +165,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f551c6921185f540957e19203f46e69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagicalProjectile
-  speed: 2
+  speed: 8
   target: {x: 0, y: 0, z: 0}
   start: {x: 0, y: 0, z: 0}
+  moving: 1
 --- !u!114 &4811798135275764600
 MonoBehaviour:
   m_ObjectHideFlags: 0
