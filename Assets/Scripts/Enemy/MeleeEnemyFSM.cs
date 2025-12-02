@@ -227,6 +227,11 @@ public class MeleeEnemyFSM : MonoBehaviour
     {
         AttackCollider.enabled = true;
     }
+    
+    private void EnemyDisable()
+    {
+        Destroy(gameObject);
+    }
 
     private void OnDrawGizmos()
     {

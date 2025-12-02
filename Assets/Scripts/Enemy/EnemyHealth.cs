@@ -40,6 +40,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     private void Die()
     {
-        Destroy(gameObject);
+        GetComponent<Animator>().SetTrigger("isDead");
     }
 }
