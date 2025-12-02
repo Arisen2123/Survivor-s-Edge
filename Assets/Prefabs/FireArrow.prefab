@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 6505490657888944051, guid: b6efb031c7b3ff042baf079a0dcbe6b7, type: 3}
   m_Color: {r: 0.9669811, g: 0.9707362, b: 1, a: 1}
@@ -105,9 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7daa6d8159e8ddd408301a66f9cb57e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowProjectile
-  speed: 2
-  target: {x: 0, y: 0, z: 0}
-  start: {x: 0, y: 0, z: 0}
+  speed: 8
+  direction: {x: 0, y: 0, z: 0}
 --- !u!70 &6527055658794837502
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

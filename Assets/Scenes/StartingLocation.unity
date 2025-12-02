@@ -6157,19 +6157,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[0]'
+      propertyPath: ExtraArrows.Array.data[0]
       value: 
       objectReference: {fileID: 13481058}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[1]'
+      propertyPath: ExtraArrows.Array.data[1]
       value: 
       objectReference: {fileID: 809205511}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[2]'
+      propertyPath: ExtraArrows.Array.data[2]
       value: 
       objectReference: {fileID: 334096486}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[3]'
+      propertyPath: ExtraArrows.Array.data[3]
       value: 
       objectReference: {fileID: 404838608}
     m_RemovedComponents: []
@@ -8852,19 +8852,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[0]'
+      propertyPath: ExtraArrows.Array.data[0]
       value: 
       objectReference: {fileID: 13481058}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[1]'
+      propertyPath: ExtraArrows.Array.data[1]
       value: 
       objectReference: {fileID: 809205511}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[2]'
+      propertyPath: ExtraArrows.Array.data[2]
       value: 
       objectReference: {fileID: 334096486}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[3]'
+      propertyPath: ExtraArrows.Array.data[3]
       value: 
       objectReference: {fileID: 404838608}
     m_RemovedComponents: []
@@ -15398,19 +15398,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[0]'
+      propertyPath: ExtraArrows.Array.data[0]
       value: 
       objectReference: {fileID: 13481058}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[1]'
+      propertyPath: ExtraArrows.Array.data[1]
       value: 
       objectReference: {fileID: 809205511}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[2]'
+      propertyPath: ExtraArrows.Array.data[2]
       value: 
       objectReference: {fileID: 334096486}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: 'ExtraArrows.Array.data[3]'
+      propertyPath: ExtraArrows.Array.data[3]
       value: 
       objectReference: {fileID: 404838608}
     m_RemovedComponents: []
