@@ -1031,7 +1031,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90f4544bb3372b740b49335caffcc9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseStatsHandler
-  stats: {fileID: 11400000, guid: 7c36e11077f0b4f4ca56b8476b6d9907, type: 2}
+  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
 --- !u!114 &63495625
@@ -10328,19 +10328,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 734148983}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 607658467}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 1224153987}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 1432797081}
     m_RemovedComponents: []
@@ -23437,19 +23437,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 734148983}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 607658467}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 1224153987}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 1432797081}
     m_RemovedComponents: []
@@ -28527,19 +28527,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 734148983}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 607658467}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 1224153987}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 1432797081}
     m_RemovedComponents: []

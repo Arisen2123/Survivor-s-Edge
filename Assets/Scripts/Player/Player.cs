@@ -82,7 +82,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void addMana(int amount)
+    public void addMana(int amount)
     {
         if ((int)(playerMana.value + amount) <= playerMana.maxValue)
         {
@@ -94,21 +94,31 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void addExperience(int amount)
+    public void addExperience(int amount)
     {
-        if (playerExperience.value + amount <= playerExperience.maxValue)
+        playerExperience.value += amount;
+
+        while (playerExperience.value >= playerExperience.maxValue &&
+               playerExperience.level < playerExperience.maxLevel)
         {
-            playerExperience.value += amount;
+            RaiseLevel();
         }
-        else
+
+        if (playerExperience.level >= playerExperience.maxLevel)
         {
-            if (playerExperience.level+1 <= playerExperience.maxLevel)
-            {
-                playerExperience.value = (playerExperience.value + amount) - playerExperience.maxValue;
-                playerExperience.maxValue = (int)(playerExperience.maxValue * 1.2f);
-                playerExperience.level++;
-                playerExperience.abilityPoints++;
-            }
+            playerExperience.value = Mathf.Min(playerExperience.maxValue, playerExperience.value);
         }
+    }
+
+    private void RaiseLevel()
+    {
+        int overflow = playerExperience.value - playerExperience.maxValue;
+
+        playerExperience.level++;
+        playerExperience.abilityPoints++;
+
+        playerExperience.maxValue = (int)(playerExperience.maxValue * 1.2f);
+        
+        playerExperience.value = Mathf.Max(0, overflow);
     }
 }

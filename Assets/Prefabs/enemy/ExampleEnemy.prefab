@@ -88,7 +88,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 2847894867104497665, guid: 1c274d7d4271d2647969c2bce41cf455, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -221,6 +221,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 968cddf8e3c6e114c8fbe6bc2b62c481, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyFSM
+  expWorth: 200
   currentState: 0
   agent: {fileID: 176798770727442952}
   anim: {fileID: 2940903917133286360}
@@ -293,7 +294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b684f0a5a8159c4e9ea7be02cdfb0b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 100
+  maxHealth: 20
   currentHealth: 80
   HpBar: {fileID: 8173524209911066947}
 --- !u!114 &7489913338230585609

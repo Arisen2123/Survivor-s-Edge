@@ -6,6 +6,7 @@ using System.Collections;
 
 public class MeleeEnemyFSM : MonoBehaviour
 {
+    public int expWorth;
     public EnemyState currentState;
     public NavMeshAgent agent;
     public Animator anim;
@@ -230,6 +231,7 @@ public class MeleeEnemyFSM : MonoBehaviour
     
     private void EnemyDisable()
     {
+        GameObject.Find("Player").GetComponent<Player>().addExperience(expWorth);
         Destroy(gameObject);
     }
 

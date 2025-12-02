@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Player Health
   m_EditorClassIdentifier: Assembly-CSharp::PlayerResource
   value: 821
-  maxValue: 130
-  baseMaxValue: 130
+  maxValue: 190
+  baseMaxValue: 100
