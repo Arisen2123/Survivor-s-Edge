@@ -32,6 +32,6 @@ public class BaseArrowDamage : MonoBehaviour
         }
         gameObject.SetActive(false);
         boxCollider.enabled = false;
-        Debug.Log(other.gameObject.layer);
+        //Debug.Log(other.gameObject.layer);
     }
 }

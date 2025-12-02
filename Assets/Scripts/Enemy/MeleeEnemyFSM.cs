@@ -9,7 +9,8 @@ public class MeleeEnemyFSM : MonoBehaviour
     public EnemyState currentState;
     public NavMeshAgent agent;
     public Animator anim;
-    public Transform[] lista_punkow;
+    //public Transform[] lista_punkow;
+    public Vector3[] losowePunkty;
     public LayerMask playerLayer;
     private int currentPoint = 0;
     private PolygonCollider2D EnemyFOV;
@@ -19,9 +20,20 @@ public class MeleeEnemyFSM : MonoBehaviour
     private bool canAttack = true;
     private float distance;
     private bool isAttacking = false;
+    private bool inAttackAnim = false;
+
+    private void GenPatrol()
+    {
+        losowePunkty = GetComponent<PatrolPoint>().GetPatrolPoints(3);
+        foreach (var p in losowePunkty)
+        {
+            //Debug.Log(p);
+        }
+    }
 
     void Start()
     {
+        GenPatrol();
         anim = GetComponent<Animator>();
         agent = GetComponent<NavMeshAgent>();
         EnemyFOV = GetComponent<PolygonCollider2D>();
@@ -43,21 +55,25 @@ public class MeleeEnemyFSM : MonoBehaviour
             case EnemyState.Attack:
                 Attack();
                 break;
+            case EnemyState.chasePlayer:
+                chasePlayer();
+                break;
         }
     }
     public enum EnemyState
     {
         Patrol,
         PlayerInRange,
-        Attack
+        Attack,
+        chasePlayer
     }
 
     private void Patrol()
     {
         if (!agent.pathPending && agent.remainingDistance <= 0.2f)
         {
-            agent.SetDestination(lista_punkow[currentPoint % lista_punkow.Length].position);
-            EnemyAnimController(lista_punkow[currentPoint % lista_punkow.Length].position);
+            agent.SetDestination(losowePunkty[currentPoint % losowePunkty.Length]);
+            EnemyAnimController(losowePunkty[currentPoint % losowePunkty.Length]);
             currentPoint ++;
         }
         /*
@@ -73,14 +89,13 @@ public class MeleeEnemyFSM : MonoBehaviour
     private void PlayerInRange()
     { 
         distance = Vector2.Distance(transform.position, playerTrack.position);
-        if (distance > 1)
+        if (distance > 1.1f)
         {
-            agent.isStopped = false;
             agent.SetDestination(playerTrack.position);
         }
         else
         {
-            agent.isStopped = true;
+            agent.ResetPath();
         }
     }
 
@@ -151,12 +166,28 @@ public class MeleeEnemyFSM : MonoBehaviour
         }
     }
 
+    public void chasePlayer()
+    {
+        //if (currentState != EnemyState.Patrol) return;
+        Collider2D player = Physics2D.OverlapCircle(transform.position, 6f, playerLayer);
+        if (player != null)
+        {
+            agent.SetDestination(player.transform.position);
+            EnemyAnimController(player.transform.position);
+        }
+        else
+        {
+            currentState = EnemyState.Patrol;
+        }
+    }
+
     private void Attack()
     {
         if (!isAttacking)
         {
             isAttacking = true;
             //Debug.Log("attack");
+            inAttackAnim = true;
             anim.SetBool("isAttackAnim", true);
             anim.SetTrigger("AttackAnim");
             anim.SetFloat("AttackHorizontal", anim.GetFloat("HorizontalMove"));
@@ -173,13 +204,14 @@ public class MeleeEnemyFSM : MonoBehaviour
         anim.SetFloat("AttackVertical", 0);
         isAttacking = false;
         AttackCollider.enabled = false;
+        inAttackAnim = false;
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
+        if (inAttackAnim) return;
         if (other.GetComponent<Player>() != null)
         {
-            //agent.ResetPath();
             currentState = EnemyState.Patrol;
         }
     }
@@ -199,6 +231,6 @@ public class MeleeEnemyFSM : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.black;
-        Gizmos.DrawWireSphere(transform.position, 4f);
+        Gizmos.DrawWireSphere(transform.position, 5f);
     }
 }
