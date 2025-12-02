@@ -38,6 +38,7 @@ public class MouseAttack : MonoBehaviour
                     if (enemy.gameObject == hit.gameObject)
                     {
                         Attack(worldPosition);
+                        Debug.Log("kliknietoAttak");
                         EnemyPointer.transform.position = worldPosition;
                         break;
                     }

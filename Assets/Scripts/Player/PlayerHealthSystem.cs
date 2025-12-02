@@ -39,6 +39,7 @@ public class PlayerHealthSystem : MonoBehaviour, IDamageable
 
     private void Die()
     {
+        //Debug.Log("smierc");
         Debug.Log("smierc");
         GetComponent<Animator>().SetTrigger("isDead");
     }
