@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TripleArrowsAbility
   m_EditorClassIdentifier: Assembly-CSharp::TripleArrows
   name: TripleArrow
-  icon: {fileID: 21300000, guid: af88e637281e9a548aa31d1cb76a0486, type: 3}
+  icon: {fileID: 21300000, guid: eed1ebcab0d6c3743950949d537f1f5b, type: 3}
   description: 3 arrows
   cooldownTime: 6
   activeTime: 0

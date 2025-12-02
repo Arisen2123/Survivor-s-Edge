@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 7375173944655038069}
   - component: {fileID: 1215628464596692315}
   - component: {fileID: 8241028209698742702}
+  - component: {fileID: 8662323099630130950}
   m_Layer: 0
-  m_Name: Magic Shield
+  m_Name: Barrier
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 1920814028039950632, guid: 48d5891ef93af584e825ecc9c5d76db1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -113,3 +114,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8662323099630130950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2568339897534879275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47eba872b619b494982ea4e133730a40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Destructor

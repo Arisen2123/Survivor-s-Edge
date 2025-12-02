@@ -33,6 +33,7 @@ public class AbilityChoiceHolder : MonoBehaviour
             {
                 foreach (Ability ability in mageAbilities.unlockedAbilities)
                 {
+                    if (ability == null) return;
                     foreach (Image slot in abilitySlots)
                     {
                         if (slot.sprite == null)
@@ -51,6 +52,7 @@ public class AbilityChoiceHolder : MonoBehaviour
             {
                 foreach (Ability ability in hunterAbilities.unlockedAbilities)
                 {
+                    if (ability == null) return;
                     foreach (Image slot in abilitySlots)
                     {
                         if (slot.sprite == null)

@@ -1108,7 +1108,7 @@ PrefabInstance:
     - target: {fileID: 6462168243992836490, guid: 690c15dab3c9bd844af1ee03d584e08d, type: 3}
       propertyPath: ability
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 30d4fdfee06368748a0946dd947a29b0, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

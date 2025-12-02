@@ -34,4 +34,4 @@ MonoBehaviour:
   cooldownText: {fileID: 0}
   stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 0
-  fireballPrefab: {fileID: 8200271671191882315, guid: 98f8deea482b0c74e8d2ed5d6250904f, type: 3}
+  fireballPrefab: {fileID: 2800000, guid: 366afa2151bde144a94667064866ccea, type: 3}

@@ -17,7 +17,7 @@ MonoBehaviour:
   description: Heals the player for a small amount of HP
   cooldownTime: 3
   activeTime: 5
-  remainingActiveTime: 0
+  remainingActiveTime: 1.1005715
   manaCost: 0
   abilityPointCost: 2
   currentCooldownTime: 0

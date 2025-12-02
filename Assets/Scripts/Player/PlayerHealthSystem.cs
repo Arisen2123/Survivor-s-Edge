@@ -3,6 +3,8 @@ using IDamageable = InterfaceDamageable.IDamageable;
 
 public class PlayerHealthSystem : MonoBehaviour, IDamageable
 {
+    public int shieldHealth = 0;
+    
     [SerializeField] private PlayerResource PlayerHealth;
     private AttackEffects effects;
 
@@ -13,18 +15,31 @@ public class PlayerHealthSystem : MonoBehaviour, IDamageable
 
     public void TakeHit(AttackStats.AttackData attack)
     {
-        PlayerHealth.value -= attack.damage;
-        
-        if (attack.effects != AttackStats.AttackEffectType.None)
+        if (shieldHealth - attack.damage > 0)
         {
-            effects.ApplyEffect(attack.effects);
+            shieldHealth -= attack.damage;
         }
-        if (PlayerHealth.value <= 0)
-            Die();
+        else if (shieldHealth > 0)
+        {
+            PlayerHealth.value -= attack.damage - shieldHealth;
+            GameObject.Find("Barrier(Clone)").GetComponent<Animator>().SetTrigger("collapse");
+        }
+        else
+        {
+            PlayerHealth.value -= attack.damage;
+        
+            if (attack.effects != AttackStats.AttackEffectType.None)
+            {
+                effects.ApplyEffect(attack.effects);
+            }
+            if (PlayerHealth.value <= 0)
+                Die();
+        }
     }
 
     private void Die()
     {
         Debug.Log("smierc");
+        GetComponent<Animator>().SetTrigger("isDead");
     }
 }
