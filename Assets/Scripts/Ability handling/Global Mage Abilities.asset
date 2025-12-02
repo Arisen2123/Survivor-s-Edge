@@ -12,9 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a31c5bf9add73b4e95965d8ebe36c62, type: 3}
   m_Name: Global Mage Abilities
   m_EditorClassIdentifier: Assembly-CSharp::UnlockedAbilities
-  unlockedAbilities:
-  - {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
-  - {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}
-  - {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
-  - {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
-  - {fileID: 11400000, guid: 30d4fdfee06368748a0946dd947a29b0, type: 2}
+  unlockedAbilities: []

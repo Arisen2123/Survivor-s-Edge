@@ -119,7 +119,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 7548742475732107364, guid: 2728faeff32318346824f02c898fdeb2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -197,7 +197,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   ability: {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}
-  speed: 3
+  speed: 8
   turnGain: 2
   detectionRange: 8
   searchInterval: 0.1
@@ -214,5 +214,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99c508b8f62e6554abc43f04786f4b0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::basicMagicalDamage
-  baseDamage: 10
+  baseDamage: 20
   effects: 2

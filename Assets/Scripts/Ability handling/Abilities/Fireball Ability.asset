@@ -20,12 +20,12 @@ MonoBehaviour:
   remainingActiveTime: 0
   manaCost: 26
   abilityPointCost: 2
-  currentCooldownTime: -0.0013158976
+  currentCooldownTime: -0.0010716389
   useAbilityAction:
-    m_Name: Spell Slot 2
+    m_Name: Spell Slot 3
     m_Type: 1
     m_ExpectedControlType: 
-    m_Id: b831ac6a-a16d-4fb5-b3ea-f9736e3a0c9d
+    m_Id: df6ceb03-46e6-4ee6-bd6a-78068b9f8f17
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -34,4 +34,4 @@ MonoBehaviour:
   cooldownText: {fileID: 0}
   stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 0
-  fireballPrefab: {fileID: 2800000, guid: 366afa2151bde144a94667064866ccea, type: 3}
+  fireballPrefab: {fileID: 8200271671191882315, guid: 98f8deea482b0c74e8d2ed5d6250904f, type: 3}

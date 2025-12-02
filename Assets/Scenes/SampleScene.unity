@@ -1000,7 +1000,7 @@ MonoBehaviour:
   HunterAbilities:
   - {fileID: 11400000, guid: d968f374a8439814ebd86fcc197012ae, type: 2}
   - {fileID: 11400000, guid: 1e71df444a232c247ba4ab5e0fe42d0f, type: 2}
-  - {fileID: 11400000, guid: 88bde04a608c14f44b2e5e885b828cd4, type: 2}
+  - {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
   MageAbilities:
   - {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
   - {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}
@@ -8629,8 +8629,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityHolder
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  ability1: {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
-  ability2: {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
+  ability1: {fileID: 0}
+  ability2: {fileID: 0}
   ability3: {fileID: 0}
   ability4: {fileID: 0}
   ability5: {fileID: 0}
