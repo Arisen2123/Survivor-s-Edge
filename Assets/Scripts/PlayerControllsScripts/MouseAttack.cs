@@ -57,7 +57,6 @@ public class MouseAttack : MonoBehaviour
         {
             anim.SetBool("isAttack", true);
             anim.SetTrigger("AttackSide");
-            //Debug.Log(animAttack.x < 0);
             if (animAttack.x < 0)
                 SR.flipX = false;
             else
