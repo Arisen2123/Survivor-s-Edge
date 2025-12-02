@@ -9834,8 +9834,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityHolder
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  ability1: {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
-  ability2: {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
+  ability1: {fileID: 0}
+  ability2: {fileID: 0}
   ability3: {fileID: 0}
   ability4: {fileID: 0}
   ability5: {fileID: 0}
