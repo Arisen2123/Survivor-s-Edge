@@ -92,10 +92,7 @@ public class Movement : MonoBehaviour
             //transform.localScale = new Vector3(1, 1, 1);
             GetComponent<SpriteRenderer>().flipX = false;
         }
-        else
-        {
-            GetComponent<SpriteRenderer>().flipX = false;
-        }
+        
 
         anim.SetFloat("moveY",moveValue.y);
     }
