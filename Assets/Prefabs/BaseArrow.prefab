@@ -105,9 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7daa6d8159e8ddd408301a66f9cb57e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowProjectile
-  speed: 2
-  target: {x: 0, y: 0, z: 0}
-  start: {x: 0, y: 0, z: 0}
+  speed: 8
+  direction: {x: 0, y: 0, z: 0}
 --- !u!70 &6527055658794837502
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

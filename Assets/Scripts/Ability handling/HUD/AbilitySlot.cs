@@ -25,9 +25,9 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
         {
             if (image.gameObject.name == "NoManaMask")
             {
-                if (abilityHolder.m_abilities[slotNumber - 1] == null) return;
+                if (abilityHolder.m_abilities.abilities[slotNumber - 1] == null) return;
                 
-                if (player.playerMana.value < abilityHolder.m_abilities[slotNumber - 1].manaCost)
+                if (player.playerMana.value < abilityHolder.m_abilities.abilities[slotNumber - 1].manaCost)
                 {
                     image.gameObject.SetActive(true);
                 }
@@ -49,12 +49,12 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
             {
                 if (i == slotNumber)
                 {
-                    if (!abilityHolder.m_abilities.Contains(newAbility))
+                    if (!abilityHolder.m_abilities.abilities.Contains(newAbility))
                     {
                         newAbility.useAbilityAction = actions.FindAction($"Spell Slot {i}");
                         if (newAbility.useAbilityAction != null) newAbility.useAbilityAction.Enable();
                         newAbility.currentCooldownTime = 0;
-                        abilityHolder.m_abilities[i-1] = newAbility;
+                        abilityHolder.m_abilities.abilities[i-1] = newAbility;
                     }
                     abilityHolder.Start();
                     gameObject.GetComponent<ShowTooltip>().RefreshReferences();

@@ -26,11 +26,6 @@ public class ShowTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (TooltipManager.Instance == null) return;
         
         TooltipManager.Instance?.ShowTooltip(ability);
-        if (GetComponent<AbilitySlot>() != null)
-        {
-            Debug.Log(slotNumber + " " + abilityHolder.m_abilities[slotNumber - 1].name);
-            //
-        }
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -51,8 +46,12 @@ public class ShowTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             abilityHolder = GetComponent<AbilitySlot>().abilityHolder;
             slotNumber = GetComponent<AbilitySlot>().slotNumber;
             
-            ability = abilityHolder.m_abilities[slotNumber - 1];
+            ability = abilityHolder.m_abilities.abilities[slotNumber - 1];
             // ability = GetComponent<AbilitySlot>().newAbility;
+        }
+        else if (GetComponent<UnlockSlot>() != null)
+        {
+            ability = GetComponent<UnlockSlot>().ability;
         }
     }
 }

@@ -8,22 +8,23 @@ using UnityEngine.Rendering;
 
 public class UpgradeManager : MonoBehaviour
 {
-
+    public PlayerExperience playerExperience;
     [SerializeField] private List<Transform> Panels;
     [SerializeField] private BaseStatistic BaseStatistic;
     [SerializeField] private BaseStatistic CurrentStatistics;
-    [SerializeField] private int PunktyDoswiadczenia;
     [SerializeField] private GameObject StatsUpgadeUI;
     private List<int> StartStats = Enumerable.Repeat(0, 5).ToList();
     private List<Toggle> CheckboxStat;
     private TMP_Text PercentStats;
     [SerializeField] private TMP_Text AvailablePoint;
+    // private int PunktyDoswiadczenia;
     private string json;
     private string path;
     PlayerStats stats = new PlayerStats();
     
     void Start()
     {
+        // PunktyDoswiadczenia = ;
         path = Application.persistentDataPath + $"/{CurrentStatistics.characterStats.ToString()}.json";
         Debug.Log(path);
         if (!File.Exists(path))
@@ -68,7 +69,7 @@ public class UpgradeManager : MonoBehaviour
             PercentStats.text = (StartStats[j]).ToString();
             j++;
         }
-        AvailablePoint.text = PunktyDoswiadczenia > 8 ? (13-stats.MaxPoint).ToString() : PunktyDoswiadczenia.ToString();
+        AvailablePoint.text = playerExperience.abilityPoints > 8 ? (13-stats.MaxPoint).ToString() : playerExperience.abilityPoints.ToString();
     }
     
     public void PlusStat(int PanelElement)
@@ -102,7 +103,7 @@ public class UpgradeManager : MonoBehaviour
                 CurrentStatistics.BasePen++;
                 break;
         }
-        PunktyDoswiadczenia--;
+        playerExperience.abilityPoints--;
         AvailablePoint.text = (int.Parse(AvailablePoint.text)-1).ToString();
         stats.MaxPoint++;
     }
@@ -137,7 +138,7 @@ public class UpgradeManager : MonoBehaviour
                 CurrentStatistics.BasePen--;
                 break;
         }
-        PunktyDoswiadczenia++;
+        playerExperience.abilityPoints++;
         AvailablePoint.text = (int.Parse(AvailablePoint.text)+1).ToString();
         stats.MaxPoint--;
     }
@@ -155,7 +156,7 @@ public class UpgradeManager : MonoBehaviour
             json = File.ReadAllText(path);
             stats = JsonUtility.FromJson<PlayerStats>(json);
         }
-        PunktyDoswiadczenia += stats.MaxPoint - 5;
+        playerExperience.abilityPoints += stats.MaxPoint - 5;
         File.Delete(path);
         StartStats = null;
         StartStats = Enumerable.Repeat(0, 5).ToList();

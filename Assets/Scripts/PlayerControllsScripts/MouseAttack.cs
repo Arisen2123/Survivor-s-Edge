@@ -2,14 +2,16 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class MouseAttack : MonoBehaviour
 {
     [SerializeField] private Transform EnemyPointer;
     private Vector3 target;
-    public float attackRange = 1.5f;
+    public float attackRange;
     private Transform enemyTarget;
     public LayerMask enemyLayer;
+    public LayerMask wallLayer;
     public Animator anim;
     public float coolDownAttack;
     private float cooldownTimer = Mathf.Infinity;
@@ -28,21 +30,22 @@ public class MouseAttack : MonoBehaviour
             Vector3 worldPosition = Camera.main.ScreenToWorldPoint(mousePosition);
             worldPosition.z = 0f;
             
-            Collider2D hit = Physics2D.OverlapPoint(worldPosition, enemyLayer);
-            if (hit != null)
-            {
-                Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, attackRange, enemyLayer);
+            Collider2D[] hits = Physics2D.OverlapPointAll(worldPosition, enemyLayer);
 
-                foreach (Collider2D enemy in enemiesInRange)
+            foreach (Collider2D hit in hits)
+            {
+                if (hit != null && hit.isTrigger == false)
                 {
-                    if (enemy.gameObject == hit.gameObject)
+                    float distance = Vector2.Distance(transform.position, hit.transform.position);
+                
+                    if (distance <= attackRange && HasLineOfSight(transform.position, worldPosition))
                     {
                         Attack(worldPosition);
                         EnemyPointer.transform.position = worldPosition;
-                        break;
                     }
                 }
             }
+            
         }
         cooldownTimer += Time.deltaTime;
     }
@@ -54,7 +57,6 @@ public class MouseAttack : MonoBehaviour
         {
             anim.SetBool("isAttack", true);
             anim.SetTrigger("AttackSide");
-            //Debug.Log(animAttack.x < 0);
             if (animAttack.x < 0)
                 SR.flipX = false;
             else
@@ -76,5 +78,11 @@ public class MouseAttack : MonoBehaviour
         }
         cooldownTimer = 0;
     }
+    
+    private bool HasLineOfSight(Vector2 start, Vector2 end)
+    {
+        RaycastHit2D hit = Physics2D.Linecast(start, end, wallLayer);
+        return hit.collider == null;
     }
+}
 

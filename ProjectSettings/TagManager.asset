@@ -50,6 +50,9 @@ TagManager:
   - name: walls
     uniqueID: 3501500791
     locked: 0
+  - name: masters
+    uniqueID: 436390117
+    locked: 0
   - name: player
     uniqueID: 3119250701
     locked: 0

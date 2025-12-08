@@ -19,28 +19,17 @@ public class ResourceLevel : MonoBehaviour
     
     public Image experienceMask;
     public TextMeshProUGUI experienceText;
-
-    float maxHealth;
-    float maxMana;
-    float maxExperience;
-    void Start()
-    {
-        maxHealth = Health.maxValue;
-        maxMana = Mana.maxValue;
-        maxExperience = Experience.maxValue;
-    }
+    
     void Update()
     {
         if (character != null)
         {
-            
+            healthMask.fillAmount = Health.value / Health.maxValue;
+            healthText.text = (int)Health.value + " / " + Health.maxValue;
+            manaMask.fillAmount = Mana.value / Mana.maxValue;
+            manaText.text = (int)Mana.value + " / " + Mana.maxValue;
+            experienceMask.fillAmount = (float)Experience.value / Experience.maxValue;
+            experienceText.text = Experience.value + " / " + Experience.maxValue;
         }
-        healthMask.fillAmount = Health.value / maxHealth;
-        healthText.text = (int)Health.value + " / " + Health.maxValue;
-        manaMask.fillAmount = Mana.value / maxMana;
-        manaText.text = (int)Mana.value + " / " + Mana.maxValue;
-        experienceMask.fillAmount = Experience.value / maxExperience;
-        experienceText.text = Experience.value + " / " + Experience.maxValue;
-        
     }
 }

@@ -8,10 +8,11 @@ public class  GlobalAbilities : ScriptableObject
 {
     public List<Ability> unlockedAbilities = new();
     
-    public List<Ability> lockedAbilities = new();
-    
     public void UnlockAbility(Ability ability)
     {
-        unlockedAbilities.Add(ability);
+        if (!unlockedAbilities.Contains(ability))
+        {
+            unlockedAbilities.Add(ability);
+        }
     }
 }

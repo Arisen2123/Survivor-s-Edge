@@ -7,10 +7,6 @@ public sealed class UnlockBasicAbilities : MonoBehaviour
 {
     public GlobalAbilities mageAbilities;
     public GlobalAbilities hunterAbilities;
-    // public Ability basicAbility1;
-    // public Ability basicAbility2;
-    // public Ability basicAbility3;
-    // public Ability basicAbility4;
     public List<Ability> HunterAbilities = new List<Ability>();
     public List<Ability> MageAbilities = new List<Ability>();
 
@@ -42,29 +38,5 @@ public sealed class UnlockBasicAbilities : MonoBehaviour
                 }
             }
         }
-        
-        // if (basicAbility1 != null && abilities.unlockedAbilities.Contains(basicAbility1) == false)
-        // {
-        //     basicAbility1.currentCooldownTime = 0;
-        //     abilities.UnlockAbility(basicAbility1);
-        // }
-        //
-        // if (basicAbility2 != null && abilities.unlockedAbilities.Contains(basicAbility2) == false)
-        // {
-        //     basicAbility2.currentCooldownTime = 0;
-        //     abilities.UnlockAbility(basicAbility2);
-        // }
-        //
-        // if (basicAbility3 != null && abilities.unlockedAbilities.Contains(basicAbility3) == false)
-        // {
-        //     basicAbility3.currentCooldownTime = 0;
-        //     abilities.UnlockAbility(basicAbility3);
-        // }
-        //
-        // if (basicAbility4 != null && abilities.unlockedAbilities.Contains(basicAbility4) == false)
-        // {
-        //     basicAbility4.currentCooldownTime = 0;
-        //     abilities.UnlockAbility(basicAbility4);
-        // }
     }
 }

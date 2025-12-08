@@ -13,8 +13,7 @@ public class MainMenu : MonoBehaviour
 
     public InputActionAsset actions;
 
-    // private string singleplayerSceneName = "SingleplayerScene";
-    private string singleplayerSceneName = "SampleScene";
+    private string singleplayerSceneName = "StartingLocation";
     
     private string m_ControlScheme;
 

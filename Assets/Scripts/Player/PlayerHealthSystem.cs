@@ -1,0 +1,46 @@
+using UnityEngine;
+using IDamageable = InterfaceDamageable.IDamageable;
+
+public class PlayerHealthSystem : MonoBehaviour, IDamageable
+{
+    public int shieldHealth = 0;
+    
+    [SerializeField] private PlayerResource PlayerHealth;
+    private AttackEffects effects;
+
+    private void Awake()
+    {
+        effects = GetComponent<AttackEffects>();
+    }
+
+    public void TakeHit(AttackStats.AttackData attack)
+    {
+        if (shieldHealth - attack.damage > 0)
+        {
+            shieldHealth -= attack.damage;
+        }
+        else if (shieldHealth > 0)
+        {
+            PlayerHealth.value -= attack.damage - shieldHealth;
+            GameObject.Find("Barrier(Clone)").GetComponent<Animator>().SetTrigger("collapse");
+        }
+        else
+        {
+            PlayerHealth.value -= attack.damage;
+        
+            if (attack.effects != AttackStats.AttackEffectType.None)
+            {
+                effects.ApplyEffect(attack.effects);
+            }
+            if (PlayerHealth.value <= 0)
+                Die();
+        }
+    }
+
+    private void Die()
+    {
+        //Debug.Log("smierc");
+        Debug.Log("smierc");
+        GetComponent<Animator>().SetTrigger("isDead");
+    }
+}
