@@ -1083,6 +1083,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   - {fileID: 11400000, guid: 24f7729adc8a44746a35295f6ba05d93, type: 2}
   - {fileID: 11400000, guid: 61a13b1f1701c9a44be01a0dfc15df1a, type: 2}
+  - {fileID: 11400000, guid: cea3d4a37fff6dc4685aabd4502170dd, type: 2}
 --- !u!1 &66118568
 GameObject:
   m_ObjectHideFlags: 0
@@ -8629,13 +8630,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityHolder
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  ability1: {fileID: 0}
-  ability2: {fileID: 0}
-  ability3: {fileID: 0}
-  ability4: {fileID: 0}
-  ability5: {fileID: 0}
-  ability6: {fileID: 0}
-  m_abilities: []
+  m_abilities: {fileID: 11400000, guid: cea3d4a37fff6dc4685aabd4502170dd, type: 2}
 --- !u!114 &734051603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10748,13 +10743,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityHolder
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  ability1: {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
-  ability2: {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
-  ability3: {fileID: 0}
-  ability4: {fileID: 0}
-  ability5: {fileID: 0}
-  ability6: {fileID: 0}
-  m_abilities: []
+  m_abilities: {fileID: 11400000, guid: cea3d4a37fff6dc4685aabd4502170dd, type: 2}
 --- !u!114 &917595770
 MonoBehaviour:
   m_ObjectHideFlags: 0

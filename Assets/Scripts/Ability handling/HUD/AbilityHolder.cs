@@ -15,21 +15,14 @@ public class AbilityHolder : MonoBehaviour
     private TMP_Text m_SpellCooldownText;
     
     private Image m_SpellIcon;
-    
-    public Ability ability1;
-    public Ability ability2;
-    public Ability ability3;
-    public Ability ability4;
-    public Ability ability5;
-    public Ability ability6;
-    public List<Ability> m_abilities;
+
+    public HUDAbilities m_abilities;
 
     void Awake()
     {
-        m_abilities = new List<Ability> {ability1, ability2, ability3, ability4, ability5, ability6};
         
         int abilityCounter = 0;
-        foreach (Ability ability in m_abilities)
+        foreach (Ability ability in m_abilities.abilities)
         {
             abilityCounter++;
             if (ability == null) continue;
@@ -48,7 +41,7 @@ public class AbilityHolder : MonoBehaviour
         
         m_HUDRoot = m_Player.ResourceLevel.transform;
         if (m_HUDRoot == null) return;
-        foreach (var ability in m_abilities)
+        foreach (var ability in m_abilities.abilities)
         {
             abilityCounter++;
             // if (ability == null) continue;
@@ -91,7 +84,7 @@ public class AbilityHolder : MonoBehaviour
     
     void Update()
     {
-        foreach (var ability in m_abilities)
+        foreach (var ability in m_abilities.abilities)
         {
             if (ability == null) continue;
             switch (ability.state)
