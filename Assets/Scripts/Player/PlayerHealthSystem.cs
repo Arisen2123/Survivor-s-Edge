@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using IDamageable = InterfaceDamageable.IDamageable;
 
 public class PlayerHealthSystem : MonoBehaviour, IDamageable
@@ -6,6 +7,7 @@ public class PlayerHealthSystem : MonoBehaviour, IDamageable
     public int shieldHealth = 0;
     
     [SerializeField] private PlayerResource PlayerHealth;
+    [SerializeField] private PlayerResource PlayerMana;
     private AttackEffects effects;
 
     private void Awake()
@@ -39,8 +41,13 @@ public class PlayerHealthSystem : MonoBehaviour, IDamageable
 
     private void Die()
     {
-        //Debug.Log("smierc");
-        Debug.Log("smierc");
         GetComponent<Animator>().SetTrigger("isDead");
+    }
+
+    private void ResetAfterDeath()
+    {
+        PlayerHealth.value = PlayerHealth.baseMaxValue;
+        PlayerMana.value = PlayerMana.baseMaxValue;
+        SceneManager.LoadScene("StartingLocation");
     }
 }

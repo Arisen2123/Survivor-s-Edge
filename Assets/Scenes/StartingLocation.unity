@@ -283,6 +283,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 24f7729adc8a44746a35295f6ba05d93, type: 2}
   - {fileID: 11400000, guid: 61a13b1f1701c9a44be01a0dfc15df1a, type: 2}
   - {fileID: 11400000, guid: cea3d4a37fff6dc4685aabd4502170dd, type: 2}
+  - {fileID: 11400000, guid: c5de842f1e9032140bdeedfe1c173c81, type: 2}
 --- !u!114 &22600330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8107,6 +8108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthSystem
   shieldHealth: 0
   PlayerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  PlayerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
 --- !u!114 &550427896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9772,6 +9774,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthSystem
   shieldHealth: 0
   PlayerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  PlayerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
 --- !u!114 &725028413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9829,7 +9832,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityHolder
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_abilities: {fileID: 11400000, guid: cea3d4a37fff6dc4685aabd4502170dd, type: 2}
+  m_abilities: {fileID: 11400000, guid: c5de842f1e9032140bdeedfe1c173c81, type: 2}
 --- !u!114 &725028416
 MonoBehaviour:
   m_ObjectHideFlags: 0
