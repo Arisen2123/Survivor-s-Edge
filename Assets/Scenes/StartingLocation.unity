@@ -261,6 +261,8 @@ MonoBehaviour:
   pauseMenuObj: {fileID: 470364089}
   pauseOptionsObj: {fileID: 470364092}
   pauseControlsObj: {fileID: 470364091}
+  pauseSettingsObj: {fileID: 0}
+  pauseGameOptionsObj: {fileID: 0}
   confirmUnsavedObj: {fileID: 470364093}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &22600329
@@ -8087,6 +8089,7 @@ GameObject:
   - component: {fileID: 550427897}
   - component: {fileID: 550427896}
   - component: {fileID: 550427895}
+  - component: {fileID: 550427910}
   m_Layer: 10
   m_Name: Player
   m_TagString: Mage
@@ -8467,6 +8470,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &550427910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 550427894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0272870945fde724dbc9e85d43874bb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
+  manaRegenRate: 1.2
+  healthRegenRate: 0.3
+  playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+  regenerationCooldown: 0
 --- !u!1 &591385168
 GameObject:
   m_ObjectHideFlags: 0
@@ -9738,6 +9758,7 @@ GameObject:
   - component: {fileID: 725028414}
   - component: {fileID: 725028413}
   - component: {fileID: 725028412}
+  - component: {fileID: 725028426}
   m_Layer: 10
   m_Name: Player
   m_TagString: Hunter
@@ -10118,6 +10139,23 @@ MonoBehaviour:
   ResourceLevel: {fileID: 0}
   HUDPrefab: {fileID: 117406867767000513, guid: 56a9e7ea66a68204a98453b625f699ca, type: 3}
   inputActionAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &725028426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 725028410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0272870945fde724dbc9e85d43874bb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
+  manaRegenRate: 0.6
+  healthRegenRate: 0.3
+  playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+  regenerationCooldown: 0
 --- !u!1 &739817753
 GameObject:
   m_ObjectHideFlags: 0
