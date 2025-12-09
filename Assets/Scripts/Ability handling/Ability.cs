@@ -36,6 +36,11 @@ public class Ability : ScriptableObject
     
     public virtual void Deactivate(GameObject parent) {}
 
+    public void RefundMana(GameObject parent)
+    {
+        parent.GetComponent<Player>().playerMana.value += manaCost;
+    }
+
     public void SetIcon(Image slotRoot, string componentName = "Spell Icon")
     {
         if (icon == null) return;
