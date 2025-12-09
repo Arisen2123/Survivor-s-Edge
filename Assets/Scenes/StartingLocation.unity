@@ -8486,7 +8486,7 @@ MonoBehaviour:
   healthRegenRate: 0.3
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
-  regenerationCooldown: 0
+  regenerationCooldown: 1
 --- !u!1 &591385168
 GameObject:
   m_ObjectHideFlags: 0
@@ -10155,7 +10155,7 @@ MonoBehaviour:
   healthRegenRate: 0.3
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
-  regenerationCooldown: 0
+  regenerationCooldown: 1
 --- !u!1 &739817753
 GameObject:
   m_ObjectHideFlags: 0
