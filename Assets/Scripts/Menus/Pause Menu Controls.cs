@@ -12,10 +12,12 @@ public class PauseMenuControls : MonoBehaviour
     public InputAction pauseActionPlayer;
     public InputAction pauseActionPlayerMouse;
     
-    public GameObject pauseMenuObj;
-    public GameObject pauseOptionsObj;
-    public GameObject pauseControlsObj;
-    public GameObject confirmUnsavedObj;
+    [SerializeField] private GameObject pauseMenuObj;
+    [SerializeField] private GameObject pauseOptionsObj;
+    [SerializeField] private GameObject pauseControlsObj;
+    [SerializeField] private GameObject pauseSettingsObj;
+    [SerializeField] private GameObject pauseGameOptionsObj;
+    [SerializeField] private GameObject confirmUnsavedObj;
     
     public InputActionAsset actions;
     
@@ -27,20 +29,6 @@ public class PauseMenuControls : MonoBehaviour
         actions.FindActionMap("UI").Enable();
         actions.FindActionMap("Player").Enable();
     }
-
-
-    public void PauseControls()
-    {
-        pauseOptionsObj.SetActive(false);
-        pauseControlsObj.SetActive(true);
-    }
-
-    public void PauseMenuReturn()
-    {
-        pauseControlsObj.SetActive(false);
-        pauseOptionsObj.SetActive(true);
-    }
-
     public void ExitGame()
     {
         Application.Quit();
@@ -51,9 +39,6 @@ public class PauseMenuControls : MonoBehaviour
         var rebinds = actions.SaveBindingOverridesAsJson();
         PlayerPrefs.SetString("rebinds", rebinds);
         PlayerPrefs.Save();
-        // confirmUnsavedObj.SetActive(false);
-        // pauseControlsObj.SetActive(false);
-        // pauseOptionsObj.SetActive(true);
     }
 
     public void CheckControls()
@@ -79,10 +64,6 @@ public class PauseMenuControls : MonoBehaviour
         {
             actions.LoadBindingOverridesFromJson(rebinds);
         }
-        // confirmUnsavedObj.SetActive(false);
-        //
-        // pauseControlsObj.SetActive(false);
-        // pauseOptionsObj.SetActive(true);
     }
     
     private void Awake()
@@ -107,16 +88,25 @@ public class PauseMenuControls : MonoBehaviour
             {
                 confirmUnsavedObj.SetActive(true);
             }
+            else if (pauseSettingsObj.activeSelf)
+            {
+                pauseSettingsObj.SetActive(false);
+                pauseOptionsObj.SetActive(true);
+            }
             else if (pauseControlsObj.activeSelf)
             {
                 pauseControlsObj.SetActive(false);
-                pauseOptionsObj.SetActive(true);
+                pauseSettingsObj.SetActive(true);
+            }
+            else if (pauseGameOptionsObj.activeSelf)
+            {
+                pauseGameOptionsObj.SetActive(false);
+                pauseSettingsObj.SetActive(true);
             }
             else
             {
                 PauseResume();
                 pauseOptionsObj.SetActive(true);
-                pauseControlsObj.SetActive(false);
             }
         }
         
