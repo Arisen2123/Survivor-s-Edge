@@ -56,8 +56,8 @@ public class MeleeEnemyFSM : MonoBehaviour
             case EnemyState.Attack:
                 Attack();
                 break;
-            case EnemyState.chasePlayer:
-                chasePlayer();
+            case EnemyState.ChasePlayer:
+                ChasePlayer();
                 break;
         }
     }
@@ -66,7 +66,7 @@ public class MeleeEnemyFSM : MonoBehaviour
         Patrol,
         PlayerInRange,
         Attack,
-        chasePlayer
+        ChasePlayer
     }
 
     private void Patrol()
@@ -167,10 +167,10 @@ public class MeleeEnemyFSM : MonoBehaviour
         }
     }
 
-    public void chasePlayer()
+    public void ChasePlayer()
     {
         //if (currentState != EnemyState.Patrol) return;
-        Collider2D player = Physics2D.OverlapCircle(transform.position, 6f, playerLayer);
+        Collider2D player = Physics2D.OverlapCircle(transform.position, 8f, playerLayer);
         if (player != null)
         {
             agent.SetDestination(player.transform.position);

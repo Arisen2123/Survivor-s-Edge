@@ -3,48 +3,36 @@ using UnityEngine.InputSystem;
 
 public class CustomCursor : MonoBehaviour
 {
-    [Header("Textures")]
-    public Texture2D defaultCursor;
-    public Texture2D attackCursor;
-    public Texture2D outOfBoundsCursor;
+    [Header("Cursor Textures")] 
+    public Texture2D cursorGround; 
+    public Texture2D cursorEnemy; 
+    public Texture2D cursorDisable; 
     
-    [Header("Detection Layers")]
-    public LayerMask enemyLayer;
-    public LayerMask interactableLayer;
-    
-    private Texture2D currentCursor;
-
-    void Start()
-    {
-        Cursor.SetCursor(defaultCursor, Vector2.zero, CursorMode.Auto);
-    }
 
     void LateUpdate()
     {
-        Vector3 mousePos = Mouse.current.position.ReadValue();
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(new Vector3(mousePos.x, mousePos.y, 10f));
+        Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
+        Vector3 mousePos = Camera.main.ScreenToWorldPoint(mouseScreenPos);
         
-        Collider2D enemyHit = Physics2D.OverlapPoint(worldPos, enemyLayer);
-        if (enemyHit != null && enemyHit.isTrigger == false)
+        Collider2D hit = Physics2D.OverlapPoint(mousePos);
+        if (hit is not null)
         {
-            SetCursor(attackCursor);
-            return;
+            switch (hit.gameObject.layer)
+            {
+                case 6:
+                    Cursor.SetCursor(cursorGround, new Vector2(20, 5), CursorMode.Auto); 
+                    break;
+                case 7: 
+                    Cursor.SetCursor(cursorEnemy, new Vector2(0, 0), CursorMode.Auto); 
+                    break;
+                default:
+                    Cursor.SetCursor(cursorDisable, new Vector2(20, 5), CursorMode.Auto); 
+                    break;
+            }
         }
-        
-        SetCursor(defaultCursor);
-    }
-    
-    private void SetCursor(Texture2D cursor)
-    {
-        if (currentCursor != cursor)
+        else
         {
-            currentCursor = cursor;
-            Cursor.SetCursor(cursor, Vector2.zero, CursorMode.Auto);
+            Cursor.SetCursor(cursorDisable, new Vector2(20, 5), CursorMode.Auto);
         }
-    }
-    
-    public void ResetCursor()
-    {
-        SetCursor(defaultCursor);
     }
 }

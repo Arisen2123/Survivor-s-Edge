@@ -7,6 +7,7 @@ TagManager:
   - Hunter
   - Mage
   - Enemy
+  - Ground
   layers:
   - Default
   - TransparentFX

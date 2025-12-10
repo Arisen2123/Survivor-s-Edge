@@ -899,6 +899,7 @@ GameObject:
   - component: {fileID: 63495625}
   - component: {fileID: 63495626}
   - component: {fileID: 63495627}
+  - component: {fileID: 63495628}
   m_Layer: 0
   m_Name: Controller
   m_TagString: Untagged
@@ -1084,6 +1085,21 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 24f7729adc8a44746a35295f6ba05d93, type: 2}
   - {fileID: 11400000, guid: 61a13b1f1701c9a44be01a0dfc15df1a, type: 2}
   - {fileID: 11400000, guid: cea3d4a37fff6dc4685aabd4502170dd, type: 2}
+--- !u!114 &63495628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63495617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd3bffed8729d9d4aa95425b7ac66f39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomCursor
+  cursorGround: {fileID: 2800000, guid: 51cb6ee928f89b64691ef4dfd57c03e9, type: 3}
+  cursorEnemy: {fileID: 2800000, guid: ce683041f000c7c48b73e8fbda566384, type: 3}
+  cursorDisable: {fileID: 2800000, guid: a9ae0267b06e7b24d90f188a4370cce3, type: 3}
 --- !u!1 &66118568
 GameObject:
   m_ObjectHideFlags: 0
@@ -14277,7 +14293,7 @@ GameObject:
   - component: {fileID: 1319726858}
   m_Layer: 6
   m_Name: ground
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
