@@ -1,14 +1,19 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class AttackEffects : MonoBehaviour
 {
     private EnemyHealth health;
+    public NavMeshAgent agent;
     private bool isBurning = false;
+    private bool isSlow = false;
+    private float baseMovementSpeed;
     [SerializeField] private BaseStatistic CurrentStatisticsHero;
     private void Awake()
     {
         health = GetComponent<EnemyHealth>();
+        baseMovementSpeed = agent.speed;
     }
 
     public void ApplyEffect(AttackStats.AttackEffectType effect)
@@ -16,7 +21,7 @@ public class AttackEffects : MonoBehaviour
         switch (effect)
         {
             case AttackStats.AttackEffectType.Ice:
-                Debug.Log("przeciwnik stoi");
+                StartCoroutine(IceSlow());
                 break;
             case AttackStats.AttackEffectType.Fire:
                 StartCoroutine(Burn());
@@ -36,7 +41,20 @@ public class AttackEffects : MonoBehaviour
         }
         isBurning = false;
     }
-    
+
+    IEnumerator IceSlow()
+    {
+        if (isSlow) yield break;
+        isSlow = true;
+        agent.speed *= (0.7f - (float)CurrentStatisticsHero.baseInt/10);
+        for (int i = 0; i < 3; i++)
+        {
+            yield return new WaitForSeconds(1f);
+        }
+        agent.speed = baseMovementSpeed;
+        isSlow = false;
+    }
+
     public AttackStats.AttackData FireDamage()
     {
         return new AttackStats.AttackData()

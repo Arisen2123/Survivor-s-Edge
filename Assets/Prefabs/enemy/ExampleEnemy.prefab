@@ -232,6 +232,7 @@ MonoBehaviour:
   AttackCollider: {fileID: 3323588453724318936}
   playerTrack: {fileID: 0}
   coolDownAttack: 2
+  meleeEnemyMovementSpeed: 1.8
 --- !u!60 &7137263062624177645
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -309,6 +310,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 554b6c6232c46fb49a18f60cad7e31a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackEffects
+  agent: {fileID: 176798770727442952}
   CurrentStatisticsHero: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &1658194196489986483
 MonoBehaviour:

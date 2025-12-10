@@ -22,6 +22,7 @@ public class MeleeEnemyFSM : MonoBehaviour
     private float distance;
     private bool isAttacking = false;
     private bool inAttackAnim = false;
+    public float meleeEnemyMovementSpeed = 1.8f;
 
     private void GenPatrol()
     {
@@ -41,6 +42,7 @@ public class MeleeEnemyFSM : MonoBehaviour
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         currentState = EnemyState.Patrol;
+        agent.speed = meleeEnemyMovementSpeed;
     }
     
     void Update()

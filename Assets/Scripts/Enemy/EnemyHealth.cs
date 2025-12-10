@@ -27,8 +27,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         currentHealth -= attack.damage;
         HpBar.fillAmount = currentHealth / maxHealth;
-        Debug.Log(currentHealth / maxHealth);
-        Debug.Log($"{gameObject.name} otrzymał {attack.damage} dmg. HP: {currentHealth}");
+        //Debug.Log(currentHealth / maxHealth);
+        //Debug.Log($"{gameObject.name} otrzymał {attack.damage} dmg. HP: {currentHealth}");
         
         if (attack.effects != AttackStats.AttackEffectType.None)
         {
