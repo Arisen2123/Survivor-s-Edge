@@ -893,7 +893,6 @@ GameObject:
   - component: {fileID: 63495619}
   - component: {fileID: 63495621}
   - component: {fileID: 63495620}
-  - component: {fileID: 63495622}
   - component: {fileID: 63495623}
   - component: {fileID: 63495624}
   - component: {fileID: 63495625}
@@ -985,28 +984,6 @@ MonoBehaviour:
   pauseGameOptionsObj: {fileID: 656150997}
   confirmUnsavedObj: {fileID: 405862442}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
---- !u!114 &63495622
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 63495617}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e59de393c043ff243b7021534e19338b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnlockBasicAbilities
-  mageAbilities: {fileID: 11400000, guid: 24f7729adc8a44746a35295f6ba05d93, type: 2}
-  hunterAbilities: {fileID: 11400000, guid: 61a13b1f1701c9a44be01a0dfc15df1a, type: 2}
-  HunterAbilities:
-  - {fileID: 11400000, guid: d968f374a8439814ebd86fcc197012ae, type: 2}
-  - {fileID: 11400000, guid: 1e71df444a232c247ba4ab5e0fe42d0f, type: 2}
-  - {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
-  MageAbilities:
-  - {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
-  - {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}
-  - {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
 --- !u!114 &63495623
 MonoBehaviour:
   m_ObjectHideFlags: 0
