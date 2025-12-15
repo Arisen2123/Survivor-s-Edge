@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Player Mana
   m_EditorClassIdentifier: Assembly-CSharp::PlayerResource
   value: 100
-  maxValue: 110
+  maxValue: 100
   baseMaxValue: 100

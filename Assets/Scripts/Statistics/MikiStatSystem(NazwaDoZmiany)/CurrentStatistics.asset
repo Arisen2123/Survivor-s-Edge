@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BaseStatistic
   characterStats: 0
   baseVit: 1
-  baseStr: 2
-  baseDex: 5
-  baseInt: 3
-  BasePen: 0
+  baseStr: 1
+  baseDex: 1
+  baseInt: 1
+  BasePen: 1

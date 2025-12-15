@@ -5,7 +5,7 @@ using UnityEngine;
 public class SaveAllToFile : MonoBehaviour
 {
     public List<ScriptableObject> objectsToSave;
-
+    private SaveDataWrapper runtimeData = new SaveDataWrapper();
     private string path;
 
     void Awake()
@@ -21,9 +21,8 @@ public class SaveAllToFile : MonoBehaviour
 
     public void SaveAll()
     {
-        if (objectsToSave == null || objectsToSave.Count == 0) return;
+        if (objectsToSave == null || objectsToSave.Count == 0 && runtimeData.entries.Count == 0) return;
 
-        // Create wrapper to hold all serialized objects
         SaveDataWrapper wrapper = new SaveDataWrapper();
         
         foreach (ScriptableObject so in objectsToSave)
@@ -31,19 +30,20 @@ public class SaveAllToFile : MonoBehaviour
             if (so != null)
             {
                 string jsonData = JsonUtility.ToJson(so, true);
-                
-                // Create entry with name and data
                 SaveDataEntry entry = new SaveDataEntry
                 {
                     objectName = so.name,
                     jsonData = jsonData
                 };
-                
                 wrapper.entries.Add(entry);
             }
         }
         
-        // Serialize wrapper and save to file
+        foreach (var runtimeEntry in runtimeData.entries)
+        {
+            wrapper.entries.Add(runtimeEntry);
+        }
+        
         string finalJson = JsonUtility.ToJson(wrapper, true);
         File.WriteAllText(path, finalJson);
         
@@ -52,13 +52,14 @@ public class SaveAllToFile : MonoBehaviour
     
     public void LoadAll()
     {
+        runtimeData.entries.Clear();
+        
         if (!File.Exists(path))
         {
             Debug.LogWarning($"Save file not found at {path}");
             return;
         }
     
-        // Read and deserialize the wrapper
         string fileContent = File.ReadAllText(path);
         SaveDataWrapper wrapper = JsonUtility.FromJson<SaveDataWrapper>(fileContent);
     
@@ -68,7 +69,6 @@ public class SaveAllToFile : MonoBehaviour
             return;
         }
     
-        // Load each object by matching names
         foreach (SaveDataEntry entry in wrapper.entries)
         {
             ScriptableObject targetObject = objectsToSave.Find(so => so.name == entry.objectName);
@@ -79,11 +79,48 @@ public class SaveAllToFile : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning($"Could not find object named '{entry.objectName}' to load data into");
+                runtimeData.entries.Add(entry);
             }
         }
     
         Debug.Log($"Loaded {wrapper.entries.Count} objects from {path}");
+    }
+
+    public void SaveSpecificData<T>(string dataName, T data)
+    {
+        string jsonData = JsonUtility.ToJson(data, true);
+        
+        var existingEntry = runtimeData.entries.Find(e => e.objectName == dataName);
+        if (existingEntry != null)
+        {
+            existingEntry.jsonData = jsonData;
+        }
+        else
+        {
+            runtimeData.entries.Add(new SaveDataEntry
+            {
+                objectName = dataName,
+                jsonData = jsonData
+            });
+        }
+        
+        SaveAll();
+    }
+    
+    public T LoadSpecificData<T>(string dataName) where T : new()
+    {
+        var entry = runtimeData.entries.Find(e => e.objectName == dataName);
+        if (entry != null)
+        {
+            return JsonUtility.FromJson<T>(entry.jsonData);
+        }
+        return default(T);
+    }
+    
+    public void DeleteSpecificData(string dataName)
+    {
+        runtimeData.entries.RemoveAll(e => e.objectName == dataName);
+        SaveAll();
     }
 }
 

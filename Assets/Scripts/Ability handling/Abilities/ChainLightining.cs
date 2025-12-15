@@ -17,7 +17,7 @@ public class ChainLightining : Ability
 
     public override void Activate(GameObject parent)
     {
-        
+        RefundMana(parent);
         parent.GetComponent<MonoBehaviour>().StartCoroutine(ChainLightningRoutine(parent.transform));
     }
     
