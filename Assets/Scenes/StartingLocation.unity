@@ -14759,7 +14759,7 @@ GameObject:
   - component: {fileID: 1149589547}
   - component: {fileID: 1149589548}
   - component: {fileID: 1149589549}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: TriggerHandler
   m_TagString: Untagged
   m_Icon: {fileID: 0}

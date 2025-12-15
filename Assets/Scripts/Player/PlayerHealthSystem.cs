@@ -6,11 +6,11 @@ public class PlayerHealthSystem : MonoBehaviour, IDamageable
     public int shieldHealth = 0;
     
     [SerializeField] private PlayerResource PlayerHealth;
-    private AttackEffects effects;
+    private PlayerGetEffect effects;
 
     private void Awake()
     {
-        effects = GetComponent<AttackEffects>();
+        effects = GetComponent<PlayerGetEffect>();
     }
 
     public void TakeHit(AttackStats.AttackData attack)

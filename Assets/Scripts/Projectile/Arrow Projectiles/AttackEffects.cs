@@ -1,10 +1,12 @@
 using System.Collections;
 using UnityEngine;
+using IDamageable = InterfaceDamageable.IDamageable;
 using UnityEngine.AI;
 
 public class AttackEffects : MonoBehaviour
 {
-    private EnemyHealth health;
+    //private EnemyHealth health;
+    private IDamageable health;
     public NavMeshAgent agent;
     private bool isBurning = false;
     private bool isSlow = false;
@@ -12,8 +14,12 @@ public class AttackEffects : MonoBehaviour
     [SerializeField] private BaseStatistic CurrentStatisticsHero;
     private void Awake()
     {
-        health = GetComponent<EnemyHealth>();
-        baseMovementSpeed = agent.speed;
+        //health = GetComponent<EnemyHealth>();
+        health = GetComponent<IDamageable>();
+        if (TryGetComponent(out agent))
+        {
+            baseMovementSpeed = agent.speed;
+        }
     }
 
     public void ApplyEffect(AttackStats.AttackEffectType effect)
@@ -44,7 +50,7 @@ public class AttackEffects : MonoBehaviour
 
     IEnumerator IceSlow()
     {
-        if (isSlow) yield break;
+        if (isSlow || agent is null) yield break;
         isSlow = true;
         agent.speed *= (0.7f - (float)CurrentStatisticsHero.baseInt/10);
         for (int i = 0; i < 3; i++)
