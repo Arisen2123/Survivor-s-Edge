@@ -982,6 +982,8 @@ MonoBehaviour:
   pauseMenuObj: {fileID: 2085662141}
   pauseOptionsObj: {fileID: 536303980}
   pauseControlsObj: {fileID: 1531231484}
+  pauseSettingsObj: {fileID: 0}
+  pauseGameOptionsObj: {fileID: 0}
   confirmUnsavedObj: {fileID: 405862442}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &63495622
@@ -8759,6 +8761,7 @@ GameObject:
   - component: {fileID: 734051606}
   - component: {fileID: 734051607}
   - component: {fileID: 734051608}
+  - component: {fileID: 734051609}
   m_Layer: 10
   m_Name: Player
   m_TagString: Hunter
@@ -9138,6 +9141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthSystem
   shieldHealth: 0
   PlayerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  PlayerMana: {fileID: 0}
 --- !u!114 &734051608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9152,6 +9156,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGetEffect
   agent: {fileID: 734051597}
   CurrentStatisticsHero: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+--- !u!114 &734051609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 734051590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0272870945fde724dbc9e85d43874bb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
+  manaRegenRate: 1
+  healthRegenRate: 1
+  playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+  regenerationCooldown: 5
 --- !u!1 &734148983 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 197473834146650534, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
@@ -11231,6 +11252,7 @@ GameObject:
   - component: {fileID: 917595781}
   - component: {fileID: 917595782}
   - component: {fileID: 917595783}
+  - component: {fileID: 917595784}
   m_Layer: 10
   m_Name: Player
   m_TagString: Mage
@@ -11610,6 +11632,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthSystem
   shieldHealth: 0
   PlayerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  PlayerMana: {fileID: 0}
 --- !u!114 &917595783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11624,6 +11647,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGetEffect
   agent: {fileID: 917595777}
   CurrentStatisticsHero: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+--- !u!114 &917595784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 917595767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0272870945fde724dbc9e85d43874bb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
+  manaRegenRate: 0
+  healthRegenRate: 0
+  playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
+  playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+  regenerationCooldown: 0
 --- !u!1 &935339773
 GameObject:
   m_ObjectHideFlags: 0

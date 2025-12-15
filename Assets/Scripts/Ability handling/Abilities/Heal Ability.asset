@@ -18,7 +18,7 @@ MonoBehaviour:
   cooldownTime: 3
   activeTime: 0
   remainingActiveTime: 0
-  manaCost: 0
+  manaCost: 10
   abilityPointCost: 2
   currentCooldownTime: -0.0013463157
   useAbilityAction:

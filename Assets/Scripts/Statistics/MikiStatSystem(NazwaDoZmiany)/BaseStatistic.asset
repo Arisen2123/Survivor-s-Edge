@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 902da0dc98378e648a891f65796d903a, type: 3}
   m_Name: BaseStatistic
   m_EditorClassIdentifier: Assembly-CSharp::BaseStatistic
-  characterStats: 0
+  characterStats: 1
   baseVit: 1
   baseStr: 1
   baseDex: 1

@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 88a2093b89fc577429396050e85c6570, type: 3}
-  m_Name: HUDAbilities
+  m_Name: Hunter HUD Abilities
   m_EditorClassIdentifier: Assembly-CSharp::HUDAbilities
   abilities:
-  - {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}

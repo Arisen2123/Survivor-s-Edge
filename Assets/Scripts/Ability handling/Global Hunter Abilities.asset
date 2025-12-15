@@ -12,7 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a31c5bf9add73b4e95965d8ebe36c62, type: 3}
   m_Name: Global Hunter Abilities
   m_EditorClassIdentifier: Assembly-CSharp::GlobalAbilities
-  unlockedAbilities:
-  - {fileID: 11400000, guid: d968f374a8439814ebd86fcc197012ae, type: 2}
-  - {fileID: 11400000, guid: 1e71df444a232c247ba4ab5e0fe42d0f, type: 2}
-  - {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
+  unlockedAbilities: []
