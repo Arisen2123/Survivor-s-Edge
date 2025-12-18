@@ -15,7 +15,8 @@ public class AttackStats : MonoBehaviour
     {
         None,
         Ice,
-        Fire
+        Fire,
+        Poison
     }
     public enum DamageType
     {

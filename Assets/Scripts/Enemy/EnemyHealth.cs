@@ -22,12 +22,12 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (fsm != null && fsm.currentState == MeleeEnemyFSM.EnemyState.Patrol)
         {
             fsm.agent.ResetPath();
-            fsm.currentState = MeleeEnemyFSM.EnemyState.chasePlayer;
+            fsm.currentState = MeleeEnemyFSM.EnemyState.ChasePlayer;
         }
 
         currentHealth -= attack.damage;
         HpBar.fillAmount = currentHealth / maxHealth;
-        Debug.Log(currentHealth / maxHealth);
+        //Debug.Log(currentHealth / maxHealth);
         //Debug.Log($"{gameObject.name} otrzymał {attack.damage} dmg. HP: {currentHealth}");
         
         if (attack.effects != AttackStats.AttackEffectType.None)
@@ -40,6 +40,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     private void Die()
     {
+        GetComponent<MeleeEnemyFSM>().enabled = false;
         GetComponent<Animator>().SetTrigger("isDead");
     }
 }
