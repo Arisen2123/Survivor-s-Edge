@@ -67,10 +67,10 @@ public class UpgradeManager : MonoBehaviour
         int availablePoints = playerExperience.abilityPoints;
         int remainingSlots = 13 - usedPoints;
         
-        int displayPoints = Mathf.Min(availablePoints, remainingSlots);
-        displayPoints = Mathf.Max(0, displayPoints);
-        
-        AvailablePoint.text = displayPoints.ToString();
+        //int displayPoints = Mathf.Min(availablePoints, remainingSlots);
+        //displayPoints = Mathf.Max(0, displayPoints);
+        //AvailablePoint.text = displayPoints.ToString();
+        AvailablePoint.text = availablePoints > 8 ? remainingSlots.ToString() : availablePoints.ToString();
     }
 
     private void InitializeStats()
@@ -248,10 +248,8 @@ public class UpgradeManager : MonoBehaviour
         if (!isInitialized || playerExperience == null) return;
     
         int bonusPoints = stats.bonusVit + stats.bonusStr + stats.bonusDex + stats.bonusInt + stats.bonusPen;
-        if (bonusPoints > 0)
-        {
-            playerExperience.abilityPoints += bonusPoints;
-        }
+
+        playerExperience.abilityPoints += bonusPoints;
     
         foreach (var panel in Panels)
         {
