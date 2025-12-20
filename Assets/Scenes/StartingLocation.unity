@@ -4504,7 +4504,8 @@ GameObject:
   m_Component:
   - component: {fileID: 273783542}
   - component: {fileID: 273783541}
-  - component: {fileID: 273783543}
+  - component: {fileID: 273783544}
+  - component: {fileID: 273783545}
   m_Layer: 0
   m_Name: Teleporter
   m_TagString: Untagged
@@ -4573,7 +4574,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &273783543
+--- !u!114 &273783544
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4582,10 +4583,43 @@ MonoBehaviour:
   m_GameObject: {fileID: 273783540}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0852e24d6e5ca2348a7fdd0240b14b7c, type: 3}
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StartRaid
-  gameScene: SampleScene
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 3385209327
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &273783545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273783540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93866915ad2415d4aba5de8ad9b91ad6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RaidReadyZone
+  ShowTopMostFoldoutHeaderGroup: 1
+  raidSceneName: SampleScene
+  countdownDuration: 20
+  TimeRemaining:
+    m_InternalValue: 0
+  ReadyCount:
+    m_InternalValue: 0
+  TotalPlayers:
+    m_InternalValue: 0
 --- !u!1001 &305394267
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4852,111 +4886,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1884063000585805656, guid: 93b48971b7856e34095393705a4cd080, type: 3}
   m_PrefabInstance: {fileID: 314080159}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &323849569
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 323849572}
-  - component: {fileID: 323849571}
-  - component: {fileID: 323849570}
-  m_Layer: 0
-  m_Name: Network
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &323849570
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323849569}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6960e84d07fb87f47956e7a81d71c4e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Transports.UTP.UnityTransport
-  m_ProtocolType: 0
-  m_UseWebSockets: 0
-  m_UseEncryption: 0
-  m_MaxPacketQueueSize: 128
-  m_MaxPayloadSize: 6144
-  m_HeartbeatTimeoutMS: 500
-  m_ConnectTimeoutMS: 1000
-  m_MaxConnectAttempts: 60
-  m_DisconnectTimeoutMS: 30000
-  ConnectionData:
-    Address: 127.0.0.1
-    Port: 7777
-    ServerListenAddress: 127.0.0.1
-  DebugSimulator:
-    PacketDelayMS: 0
-    PacketJitterMS: 0
-    PacketDropRate: 0
---- !u!114 &323849571
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323849569}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 593a2fe42fa9d37498c96f9a383b6521, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkManager
-  NetworkManagerExpanded: 0
-  NetworkConfig:
-    ProtocolVersion: 0
-    NetworkTransport: {fileID: 323849570}
-    PlayerPrefab: {fileID: 3427841515097531402, guid: 6f618b34c65c98d4195bd4cc4edd69d1, type: 3}
-    Prefabs:
-      NetworkPrefabsLists:
-      - {fileID: 11400000, guid: 12a697230427d0b49b04034957f3e100, type: 2}
-    TickRate: 30
-    ClientConnectionBufferTimeout: 10
-    ConnectionApproval: 0
-    ConnectionData: 
-    EnableTimeResync: 0
-    TimeResyncInterval: 30
-    EnsureNetworkVariableLengthSafety: 0
-    EnableSceneManagement: 1
-    ForceSamePrefabs: 1
-    RecycleNetworkIds: 1
-    NetworkIdRecycleDelay: 120
-    RpcHashSize: 0
-    LoadSceneTimeOut: 120
-    SpawnTimeout: 10
-    EnableNetworkLogs: 1
-    NetworkTopology: 0
-    UseCMBService: 0
-    AutoSpawnPlayerPrefabClientSide: 1
-    NetworkMessageMetrics: 1
-    NetworkProfilingMetrics: 1
-    OldPrefabList: []
-  RunInBackground: 1
-  LogLevel: 0
---- !u!4 &323849572
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323849569}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 948.3821, y: 515.3488, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &332864818
 GameObject:
   m_ObjectHideFlags: 0
@@ -6266,19 +6195,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 13481058}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 809205511}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 334096486}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 404838608}
     m_RemovedComponents: []
@@ -8548,19 +8477,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 13481058}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 809205511}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 334096486}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 404838608}
     m_RemovedComponents: []
@@ -14666,19 +14595,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 13481058}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 809205511}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 334096486}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 404838608}
     m_RemovedComponents: []
@@ -29070,4 +28999,3 @@ SceneRoots:
   - {fileID: 1227981096}
   - {fileID: 1259140297}
   - {fileID: 273783542}
-  - {fileID: 323849572}
