@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -13,6 +14,11 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
     private Player player;
 
     void Awake()
+    {
+        
+    }
+
+    private void OnEnable()
     {
         player = GameObject.Find("Player").GetComponent<Player>();
         abilityHolder = GameObject.Find("Player").GetComponent<AbilityHolder>();

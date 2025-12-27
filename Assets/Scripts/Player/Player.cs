@@ -1,4 +1,5 @@
 using System;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -12,40 +13,47 @@ public class Player : MonoBehaviour
 
     public ResourceLevel HUDPrefab;
     
-    
-    public InputActionAsset inputActionAsset;
-    private void OnEnable()
-    {
-        inputActionAsset.FindActionMap("Player").Enable();
-    }
-
-    private void OnDisable()
-    {
-        inputActionAsset.FindActionMap("Player").Disable();
-    }
-
     void Awake()
     {
+        var netObj = GetComponent<NetworkObject>();
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
         if (String.IsNullOrEmpty(PlayerPrefs.GetString("ControlScheme")))
         {
             Debug.LogError("Control scheme not found, setting default.");
             PlayerPrefs.SetString("ControlScheme", "Keyboard");
             return;
         }
+
+        if (ngoRunning)
+        {
+            string m_MouseControlled = PlayerPrefs.GetString("ControlScheme");
+            // if (m_MouseControlled == "Mouse")
+            // {
+            //     GetComponent<Movement>().enabled = false;
+            //     GetComponent<PlayerMouseControll>().enabled = true;
+            //     GetComponent<NavMeshAgent>().enabled = true;
+            // }
+            // else if (m_MouseControlled == "Keyboard")
+            // {
+            //     GetComponent<Movement>().enabled = true;
+            //     GetComponent<PlayerMouseControll>().enabled = false;
+            //     GetComponent<NavMeshAgent>().enabled = false;
+            // }
+            if (NetworkManager.Singleton.IsServer)
+            {
+                GetComponent<Movement>().enabled = true;
+                GetComponent<PlayerMouseControll>().enabled = false;
+                GetComponent<NavMeshAgent>().enabled = false;
+            }
+            
+            if (!netObj.IsOwner)
+            {
+                // GetComponent<PlayerMouseControll>().enabled = true;
+            }
+        }
         
-        string m_MouseControlled = PlayerPrefs.GetString("ControlScheme");
-        if (m_MouseControlled == "Mouse")
-        {
-            GetComponent<Movement>().enabled = false;
-            GetComponent<PlayerMouseControll>().enabled = true;
-            GetComponent<NavMeshAgent>().enabled = true;
-        }
-        else if (m_MouseControlled == "Keyboard")
-        {
-            GetComponent<Movement>().enabled = true;
-            GetComponent<PlayerMouseControll>().enabled = false;
-            GetComponent<NavMeshAgent>().enabled = false;
-        }
+        
         
         if (String.IsNullOrEmpty(PlayerPrefs.GetString("AttackScheme")))
         {

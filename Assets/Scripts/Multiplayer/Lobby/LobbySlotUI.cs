@@ -47,8 +47,6 @@ public sealed class LobbySlotUI : MonoBehaviour
         if (NetworkManager.Singleton == null) return;
         if (_boundClientId != NetworkManager.Singleton.LocalClientId) return;
         if (LobbyState.Instance == null) return;
-        
-        Debug.Log($"Dropdown changed locally: {_boundClientId} -> {value}");
 
         LobbyState.Instance.SubmitClassServerRpc((byte)value);
     }

@@ -84,16 +84,13 @@ public sealed class LobbyState : NetworkBehaviour
 
     private void UpdateNickname(ulong clientId, FixedString32Bytes nickname)
     {
-        Debug.Log($"UpdateNickname from {clientId} -> {nickname}");
         for (int i = 0; i < Players.Count; i++)
         {
             if (Players[i].ClientId != clientId) continue;
             
             var p = Players[i];
             p.Nickname = nickname;
-            Debug.Log($"ServerNickname for {clientId} -> {p.Nickname}");
             Players[i] = p;
-            Debug.Log($"ServerNickname for {clientId} -> {Players[i].Nickname} after change");
             return;
         }
     }
@@ -107,6 +104,7 @@ public sealed class LobbyState : NetworkBehaviour
             var p = Players[i];
             p.ClassId = classId;
             Players[i] = p;
+            Debug.Log($"[LobbyState] Player updated class {Players[i].ClassId}");
             return;
         }
         

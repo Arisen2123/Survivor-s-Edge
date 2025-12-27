@@ -8647,6 +8647,7 @@ GameObject:
   - component: {fileID: 1165041834}
   - component: {fileID: 1165041836}
   - component: {fileID: 1165041837}
+  - component: {fileID: 1165041838}
   m_Layer: 0
   m_Name: NetworkControl
   m_TagString: Untagged
@@ -8751,6 +8752,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e72f0970bbbb4544eb63f3950df1bc4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyState
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &1165041838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165041829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83f14c9d10148a7439d9e81fb3a8f4a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LobbySelectionManager
   ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &1173024792
 GameObject:
@@ -12263,7 +12277,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 1633676054}
-    PlayerPrefab: {fileID: 3427841515097531402, guid: 6f618b34c65c98d4195bd4cc4edd69d1, type: 3}
+    PlayerPrefab: {fileID: 0}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: 12a697230427d0b49b04034957f3e100, type: 2}

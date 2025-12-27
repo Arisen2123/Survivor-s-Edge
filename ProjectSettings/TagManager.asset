@@ -8,6 +8,7 @@ TagManager:
   - Mage
   - Enemy
   - Ground
+  - PlayerSpawn
   layers:
   - Default
   - TransparentFX

@@ -5418,7 +5418,13 @@ public struct LobbyPlayerData : INetworkSerializable, IEquatable<LobbyPlayerData
     public FixedString32Bytes Nickname;
     public byte ClassId;
 
-    public bool Equals(LobbyPlayerData other) => ClientId == other.ClientId;
+    public bool Equals(LobbyPlayerData other)
+        => ClientId == other.ClientId
+           && Nickname.Equals(other.Nickname)
+           && ClassId == other.ClassId;
+    
+    public override int GetHashCode()
+        => System.HashCode.Combine(ClientId, Nickname.GetHashCode(), ClassId);
 
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
     {
@@ -5471,11 +5477,6 @@ public class LobbySelectionManager : NetworkBehaviour
         var sender = rpcParams.Receive.SenderClientId;
         _selectedClass[sender] = (ClassId)classId;
     }
-
-    // public override void OnClientDisconnect(ulong clientId)
-    // {
-    //     if (IsServer) _selectedClass.Remove(clientId);
-    // }
 }
 
 
@@ -5537,8 +5538,6 @@ public sealed class LobbySlotUI : MonoBehaviour
         if (NetworkManager.Singleton == null) return;
         if (_boundClientId != NetworkManager.Singleton.LocalClientId) return;
         if (LobbyState.Instance == null) return;
-        
-        Debug.Log($"Dropdown changed locally: {_boundClientId} -> {value}");
 
         LobbyState.Instance.SubmitClassServerRpc((byte)value);
     }
@@ -5637,16 +5636,13 @@ public sealed class LobbyState : NetworkBehaviour
 
     private void UpdateNickname(ulong clientId, FixedString32Bytes nickname)
     {
-        Debug.Log($"UpdateNickname from {clientId} -> {nickname}");
         for (int i = 0; i < Players.Count; i++)
         {
             if (Players[i].ClientId != clientId) continue;
             
             var p = Players[i];
             p.Nickname = nickname;
-            Debug.Log($"ServerNickname for {clientId} -> {p.Nickname}");
             Players[i] = p;
-            Debug.Log($"ServerNickname for {clientId} -> {Players[i].Nickname} after change");
             return;
         }
     }
@@ -5660,6 +5656,7 @@ public sealed class LobbyState : NetworkBehaviour
             var p = Players[i];
             p.ClassId = classId;
             Players[i] = p;
+            Debug.Log($"[LobbyState] Player updated class {Players[i].ClassId}");
             return;
         }
         
@@ -5701,6 +5698,8 @@ public sealed class LobbyUIController : MonoBehaviour
 
     [Header("Nickname input (from EnterIP panel)")]
     [SerializeField] private TMP_InputField nicknameInput; // your "Nickname input"
+    
+    [SerializeField] private TMP_InputField hostNicknameInput;
 
     private void OnEnable()
     {
@@ -5795,9 +5794,22 @@ public sealed class LobbyUIController : MonoBehaviour
         if (NetworkManager.Singleton == null) return;
         if (!NetworkManager.Singleton.IsClient) return;
 
-        var nick = nicknameInput != null && !string.IsNullOrWhiteSpace(nicknameInput.text)
-            ? nicknameInput.text.Trim()
-            : "Player";
+        string nick;
+        // var nick = nicknameInput != null && !string.IsNullOrWhiteSpace(nicknameInput.text)
+        //     ? nicknameInput.text.Trim()
+        //     : "Player";
+        if (nicknameInput != null && !string.IsNullOrWhiteSpace(nicknameInput.text))
+        {
+            nick = nicknameInput.text.Trim();
+        }
+        else if (hostNicknameInput != null && !string.IsNullOrWhiteSpace(hostNicknameInput.text))
+        {
+            nick = hostNicknameInput.text.Trim();
+        }
+        else
+        {
+            nick = "Player";
+        }
 
         // FixedString32Bytes max is 32 bytes; keep it short
         if (nick.Length > 16) nick = nick.Substring(0, 16);
@@ -5910,11 +5922,29 @@ public class NetworkFlowController : NetworkBehaviour
     [SerializeField] private string spawnPointTag = "PlayerSpawn";
 
     private bool _spawningScheduled;
+    private bool _hasTriggered = false;
 
     private void Start()
     {
         if (NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)
+        {
+            Debug.Log("start log");
             NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnLoadEventCompleted;
+            _hasTriggered = true;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (!_hasTriggered)
+        {
+            if (NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)
+            {
+                Debug.Log("fixed log");
+                NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnLoadEventCompleted;
+                _hasTriggered = true;
+            }
+        }
     }
 
     private void OnDestroy()
@@ -5926,8 +5956,11 @@ public class NetworkFlowController : NetworkBehaviour
     public void HostStartLobby()
     {
         if (!NetworkManager.Singleton.IsHost) return;
+        
         NetworkManager.Singleton.SceneManager.LoadScene(startingLocationScene, LoadSceneMode.Single);
+        
     }
+
 
     private void OnLoadEventCompleted(string sceneName, LoadSceneMode mode,
         List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
@@ -5942,43 +5975,96 @@ public class NetworkFlowController : NetworkBehaviour
         SpawnAllPlayersInStartingLocation();
     }
 
+    // private void SpawnAllPlayersInStartingLocation()
+    // {
+    //     // In NGO, one PlayerObject per client. If you already have one, consider despawning first.
+    //     var clientIds = NetworkManager.Singleton.ConnectedClientsIds;
+    //
+    //     var spawnPoints = GameObject.FindGameObjectsWithTag(spawnPointTag);
+    //     int spawnIndex = 0;
+    //
+    //     foreach (var clientId in clientIds)
+    //     {
+    //         // If already has a player object, skip.
+    //         var existing = NetworkManager.Singleton.SpawnManager.GetPlayerNetworkObject(clientId);
+    //         if (existing != null)
+    //         {
+    //             // Optional: move to spawn point
+    //             var rb = existing.GetComponent<Rigidbody2D>();
+    //             if (rb != null && spawnPoints.Length > spawnIndex)
+    //                 rb.position = spawnPoints[spawnIndex].transform.position;
+    //             continue;
+    //         }
+    //
+    //         var classId = LobbySelectionManager.ClassId.Mage;
+    //         if (LobbySelectionManager.Instance != null &&
+    //             LobbySelectionManager.Instance.TryGetSelectedClass(clientId, out var selected))
+    //         {
+    //             classId = selected;
+    //         }
+    //
+    //         var prefab = GetPrefab(classId);
+    //         var spawnPos = spawnPoints.Length > 0 ? spawnPoints[spawnIndex % spawnPoints.Length].transform.position : Vector3.zero;
+    //         spawnIndex++;
+    //
+    //         var player = Instantiate(prefab, Vector3.zero, Quaternion.identity);
+    //         player.SpawnAsPlayerObject(clientId, destroyWithScene: true);
+    //     }
+    // }
+    
     private void SpawnAllPlayersInStartingLocation()
     {
-        // In NGO, one PlayerObject per client. If you already have one, consider despawning first.
         var clientIds = NetworkManager.Singleton.ConnectedClientsIds;
+        var spawnPoints = GameObject.FindGameObjectsWithTag("PlayerSpawn");
+        Debug.Log($"[{OwnerClientId}] Spawning {clientIds.Count} players");
 
-        var spawnPoints = GameObject.FindGameObjectsWithTag(spawnPointTag);
         int spawnIndex = 0;
-
         foreach (var clientId in clientIds)
         {
-            // If already has a player object, skip.
-            var existing = NetworkManager.Singleton.SpawnManager.GetPlayerNetworkObject(clientId);
-            if (existing != null) continue;
+            if (NetworkManager.Singleton.SpawnManager.GetPlayerNetworkObject(clientId) != null) continue;
 
-            var classId = LobbySelectionManager.ClassId.Mage;
-            if (LobbySelectionManager.Instance != null &&
-                LobbySelectionManager.Instance.TryGetSelectedClass(clientId, out var selected))
+            byte classId = 0; // Default Mage
+            if (LobbyState.Instance?.Players != null)
             {
-                classId = selected;
+                foreach (var p in LobbyState.Instance.Players)
+                {
+                    if (p.ClientId == clientId) { classId = p.ClassId; break; }
+                }
             }
 
-            var prefab = GetPrefab(classId);
-            var spawnPos = spawnPoints.Length > 0 ? spawnPoints[spawnIndex % spawnPoints.Length].transform.position : Vector3.zero;
-            spawnIndex++;
+            var prefab = classId switch
+            {
+                0 => magePlayerPrefab,
+                1 => hunterPlayerPrefab,
+                _ => magePlayerPrefab
+            };
+            if (prefab == null)
+            {
+                Debug.LogError($"No prefab for classId={classId} client={clientId}");
+                continue;
+            }
 
-            var player = Instantiate(prefab, spawnPos, Quaternion.identity);
-            player.SpawnAsPlayerObject(clientId, destroyWithScene: true);
+            var spawnPos = spawnPoints.Length > 0 
+                ? spawnPoints[spawnIndex++ % spawnPoints.Length].transform.position 
+                : Vector3.zero;
+
+            var playerObj = Instantiate(prefab, spawnPos, Quaternion.identity);
+            playerObj.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+            // Debug.Log($"Spawned {clientId} ({(LobbyPlayerData.ClassId)classId}) at {spawnPos}");
         }
     }
 
+
     private NetworkObject GetPrefab(LobbySelectionManager.ClassId classId)
     {
-        return classId switch
+        Debug.Log($"[LobbyState] GetPrefab called for class {classId}");
+        switch (classId)
         {
-            LobbySelectionManager.ClassId.Hunter => hunterPlayerPrefab,
-            _ => magePlayerPrefab
-        };
+            case LobbySelectionManager.ClassId.Hunter:
+                return hunterPlayerPrefab;
+            default:
+                return magePlayerPrefab;
+        }
     }
 }
 ```
@@ -6006,7 +6092,34 @@ public class PersistentNetworkRoot : MonoBehaviour
 fileFormatVersion: 2
 guid: 87b60edc77e35274eb108677dd594fb5```
 
-./Multiplayer/PlayerNetStats.cs:
+./Multiplayer/Player/InputAssetControll.cs:
+```
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class InputAssetControll : NetworkBehaviour
+{
+    public InputActionAsset inputActions;
+    
+    public override void OnNetworkSpawn()
+    {
+        if (inputActions == null) return;
+        
+        inputActions = Instantiate(inputActions);
+
+        if (IsOwner) inputActions.FindActionMap("Player", true).Enable();
+        else inputActions.FindActionMap("Player", true).Disable();
+    }
+}
+```
+
+./Multiplayer/Player/InputAssetControll.cs.meta:
+```
+fileFormatVersion: 2
+guid: 44bfa47bf3dae6a4d85b4d7cd062ac72```
+
+./Multiplayer/Player/PlayerNetStats.cs:
 ```
 using Unity.Netcode;
 using UnityEngine;
@@ -6052,10 +6165,100 @@ public class PlayerNetStats : NetworkBehaviour
 }
 ```
 
-./Multiplayer/PlayerNetStats.cs.meta:
+./Multiplayer/Player/PlayerNetStats.cs.meta:
 ```
 fileFormatVersion: 2
 guid: 095ea058a6ed380498112e31b9a62c86```
+
+./Multiplayer/Player/ServerMovementInput.cs:
+```
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody2D))]
+public sealed class ServerMovementInput : NetworkBehaviour
+{
+    private Movement movement;
+    [SerializeField] private InputActionAsset inputActions;
+    [SerializeField] private float moveSpeed = 3f;
+
+    private InputAction _move;
+    private Rigidbody2D _rb;
+
+    private Vector2 _serverMoveInput;
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody2D>();
+        movement = GetComponent<Movement>();
+        if (inputActions != null) _move = inputActions.FindAction("Move");
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        if (IsOwner && _move != null) _move.Enable();
+        if (!IsOwner && _move != null) _move.Disable();
+        
+        // if (!IsOwner) { enabled = false; return; } // don’t touch input for non-owners [file:149]
+        //
+        // var actionsInstance = Instantiate(inputActions);
+        // var move = actionsInstance.FindAction("Move", true);
+        // move.Enable();
+    }
+
+    private void Update()
+    {
+        if (!IsOwner) return;
+        if (movement != null && !movement.enabled) return;
+        if (_move == null) return;
+
+        var v = _move.ReadValue<Vector2>();
+        // SubmitMoveServerRpc(v);
+        if (IsServer)
+        {
+            // Host: apply directly (bypasses RPC overhead)
+            movement.ServerSetMoveInput(v);
+        }
+        else
+        {
+            // Client: RPC to server
+            SubmitMoveServerRpc(v);
+        }
+    }
+
+    [ServerRpc]
+    private void SubmitMoveServerRpc(Vector2 move)
+    {
+        // store on the Movement motor (server-side)
+        if (movement != null)
+            movement.ServerSetMoveInput(move);
+    }
+    
+    
+
+    private void FixedUpdate()
+    {
+        if (!IsServer) return;
+    }
+}```
+
+./Multiplayer/Player/ServerMovementInput.cs.meta:
+```
+fileFormatVersion: 2
+guid: 5cddfa40ecdd92d4794f53459ffea439```
+
+./Multiplayer/Player.meta:
+```
+fileFormatVersion: 2
+guid: 3c8eea168ff93e64aa88f656599e476f
+folderAsset: yes
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+```
 
 ./Multiplayer/RaidReadyZone.cs:
 ```
@@ -6180,62 +6383,6 @@ public sealed class RaidReadyZone : NetworkBehaviour
 fileFormatVersion: 2
 guid: 93866915ad2415d4aba5de8ad9b91ad6```
 
-./Multiplayer/ServerMovementInput.cs:
-```
-using Unity.Netcode;
-using UnityEngine;
-using UnityEngine.InputSystem;
-
-[RequireComponent(typeof(Rigidbody2D))]
-public sealed class ServerMovementInput : NetworkBehaviour
-{
-    [SerializeField] private InputActionAsset inputActions;
-    [SerializeField] private float moveSpeed = 3f;
-
-    private InputAction _move;
-    private Rigidbody2D _rb;
-
-    private Vector2 _serverMoveInput;
-
-    private void Awake()
-    {
-        _rb = GetComponent<Rigidbody2D>();
-        if (inputActions != null) _move = inputActions.FindAction("Move");
-    }
-
-    public override void OnNetworkSpawn()
-    {
-        if (IsOwner && _move != null) _move.Enable();
-        if (!IsOwner && _move != null) _move.Disable();
-    }
-
-    private void Update()
-    {
-        if (!IsOwner) return;
-        if (_move == null) return;
-
-        var v = _move.ReadValue<Vector2>();
-        SubmitMoveServerRpc(v);
-    }
-
-    [ServerRpc]
-    private void SubmitMoveServerRpc(Vector2 move)
-    {
-        _serverMoveInput = Vector2.ClampMagnitude(move, 1f);
-    }
-
-    private void FixedUpdate()
-    {
-        if (!IsServer) return;
-        _rb.linearVelocity = _serverMoveInput * moveSpeed;
-    }
-}```
-
-./Multiplayer/ServerMovementInput.cs.meta:
-```
-fileFormatVersion: 2
-guid: 5cddfa40ecdd92d4794f53459ffea439```
-
 ./Multiplayer.meta:
 ```
 fileFormatVersion: 2
@@ -6324,18 +6471,6 @@ public class Player : MonoBehaviour
 
     public ResourceLevel HUDPrefab;
     
-    
-    public InputActionAsset inputActionAsset;
-    private void OnEnable()
-    {
-        inputActionAsset.FindActionMap("Player").Enable();
-    }
-
-    private void OnDisable()
-    {
-        inputActionAsset.FindActionMap("Player").Disable();
-    }
-
     void Awake()
     {
         if (String.IsNullOrEmpty(PlayerPrefs.GetString("ControlScheme")))
@@ -6767,17 +6902,25 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Mathematics;
+using Unity.Netcode;
 
-
+[RequireComponent(typeof(NetworkObject))]
 public class Movement : MonoBehaviour
 {
     public InputActionAsset inputActions;
     public InputAction moveAction;
+    private SpriteRenderer sr;
 
     [SerializeField] public float basicMovespeed = 3.0f;
     public Animator anim;
     [HideInInspector] public float currentMovespeed;
     [HideInInspector] public float dashSpeed;
+    
+    [Header("Multiplayer")]
+    private NetworkObject netObj;
+    private Vector2 serverMoveInput;
+    private bool NetActive => netObj != null && netObj.IsSpawned;
+    private bool IsNetServer => NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer;
     
     Rigidbody2D m_rb;
 
@@ -6792,6 +6935,8 @@ public class Movement : MonoBehaviour
 
     private void Awake()
     {
+        netObj = GetComponent<NetworkObject>();
+        
         if (inputActions == null) return;
         
         moveAction = inputActions.FindAction("Move");
@@ -6801,6 +6946,8 @@ public class Movement : MonoBehaviour
         
         m_rb = GetComponent<Rigidbody2D>();
         currentMovespeed = basicMovespeed;
+
+        sr = GetComponent<SpriteRenderer>();
     }
 
     void Update()
@@ -6822,7 +6969,28 @@ public class Movement : MonoBehaviour
     
     private void FixedUpdate()
     {
-        Vector2 moveValue = moveAction.ReadValue<Vector2>();
+        Vector2 moveValue;
+        if (!NetActive)
+        {
+            moveValue = moveAction.ReadValue<Vector2>();
+            
+            switch (state)
+            {
+                case State.Normal:
+                    AnimationControll(moveValue);
+                    m_rb.linearVelocity = moveValue.normalized * currentMovespeed;
+                    break;
+                case State.Dashing:
+                    AnimationControll(moveValue);
+                    m_rb.linearVelocity = moveValue.normalized * dashSpeed;
+                    break;
+            }
+        }
+        
+        if (!IsNetServer) return;
+        
+        moveValue = serverMoveInput;
+        
         switch (state)
         {
             case State.Normal:
@@ -6833,7 +7001,8 @@ public class Movement : MonoBehaviour
                 AnimationControll(moveValue);
                 m_rb.linearVelocity = moveValue.normalized * dashSpeed;
                 break;
-    }
+        }
+        
     }
 
     private void AnimationControll(Vector2 moveValue)
@@ -6849,17 +7018,20 @@ public class Movement : MonoBehaviour
         anim.SetFloat("moveX", math.abs(moveValue.x));
         if (moveValue.x > 0)
         {
-            //transform.localScale = new Vector3(-1, 1, 1);
-            GetComponent<SpriteRenderer>().flipX = true;
+            sr.flipX = true;
         }
         else if (moveValue.x < 0)
         {
-            //transform.localScale = new Vector3(1, 1, 1);
-            GetComponent<SpriteRenderer>().flipX = false;
+            sr.flipX = false;
         }
         
 
         anim.SetFloat("moveY",moveValue.y);
+    }
+    
+    public void ServerSetMoveInput(Vector2 v)   // add
+    {
+        serverMoveInput = Vector2.ClampMagnitude(v, 1f);
     }
     
 }
