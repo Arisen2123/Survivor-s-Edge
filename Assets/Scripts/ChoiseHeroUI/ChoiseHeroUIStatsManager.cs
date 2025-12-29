@@ -35,7 +35,7 @@ public class ChoiseHeroUIStatsManager : MonoBehaviour
         if (!File.Exists(path))
         {
             DisplayStats(BaseStatistic.baseVit, BaseStatistic.baseStr, BaseStatistic.baseDex, 
-                        BaseStatistic.baseInt, BaseStatistic.BasePen, 1);
+                        BaseStatistic.baseInt, BaseStatistic.BaseCrit, 1);
         }
         else
         {
@@ -70,20 +70,20 @@ public class ChoiseHeroUIStatsManager : MonoBehaviour
                         BaseStatistic.baseStr + stats.bonusStr,
                         BaseStatistic.baseDex + stats.bonusDex,
                         BaseStatistic.baseInt + stats.bonusInt,
-                        BaseStatistic.BasePen + stats.bonusPen,
+                        BaseStatistic.BaseCrit + stats.bonusCrit,
                         playerLevel
                     );
                 }
                 else
                 {
                     DisplayStats(BaseStatistic.baseVit, BaseStatistic.baseStr, BaseStatistic.baseDex, 
-                                BaseStatistic.baseInt, BaseStatistic.BasePen, playerLevel);
+                                BaseStatistic.baseInt, BaseStatistic.BaseCrit, playerLevel);
                 }
             }
             else
             {
                 DisplayStats(BaseStatistic.baseVit, BaseStatistic.baseStr, BaseStatistic.baseDex, 
-                            BaseStatistic.baseInt, BaseStatistic.BasePen, 1);
+                            BaseStatistic.baseInt, BaseStatistic.BaseCrit, 1);
             }
         }
     }
@@ -94,13 +94,13 @@ public class ChoiseHeroUIStatsManager : MonoBehaviour
         GetStatsClass(className);
     }
 
-    private void DisplayStats(int vit, int str, int dex, int intel, int pen, int level)
+    private void DisplayStats(int vit, int str, int dex, int intel, int crit, int level)
     {
         Vit.text = $"Vitality {vit}";
         Str.text = $"Strenght {str}";
         Dex.text = $"Dexterity {dex}";
         Int.text = $"Inteligent {intel}";
-        Pen.text = $"Penetration {pen}";
+        Pen.text = $"Critical chance {crit}";
         
         if (Level != null)
         {

@@ -87,7 +87,7 @@ public class UpgradeManager : MonoBehaviour
             stats.bonusStr = 0;
             stats.bonusDex = 0;
             stats.bonusInt = 0;
-            stats.bonusPen = 0;
+            stats.bonusCrit = 0;
             stats.MaxPoint = 5;
         }
         
@@ -95,13 +95,13 @@ public class UpgradeManager : MonoBehaviour
         StartStats[1] = BaseStatistic.baseStr + stats.bonusStr;
         StartStats[2] = BaseStatistic.baseDex + stats.bonusDex;
         StartStats[3] = BaseStatistic.baseInt + stats.bonusInt;
-        StartStats[4] = BaseStatistic.BasePen + stats.bonusPen;
+        StartStats[4] = BaseStatistic.BaseCrit + stats.bonusCrit;
     
         CurrentStatistics.baseVit = BaseStatistic.baseVit + stats.bonusVit;
         CurrentStatistics.baseStr = BaseStatistic.baseStr + stats.bonusStr;
         CurrentStatistics.baseDex = BaseStatistic.baseDex + stats.bonusDex;
         CurrentStatistics.baseInt = BaseStatistic.baseInt + stats.bonusInt;
-        CurrentStatistics.BasePen = BaseStatistic.BasePen + stats.bonusPen;
+        CurrentStatistics.BaseCrit = BaseStatistic.BaseCrit + stats.bonusCrit;
     
         UpdateUI();
         isInitialized = true;
@@ -174,8 +174,8 @@ public class UpgradeManager : MonoBehaviour
                 StartStats[3]++;
                 break;
             case 4:
-                stats.bonusPen++;
-                CurrentStatistics.BasePen++;
+                stats.bonusCrit++;
+                CurrentStatistics.BaseCrit++;
                 StartStats[4]++;
                 break;
         }
@@ -223,8 +223,8 @@ public class UpgradeManager : MonoBehaviour
                 StartStats[3]--;
                 break;
             case 4:
-                stats.bonusPen--;
-                CurrentStatistics.BasePen--;
+                stats.bonusCrit--;
+                CurrentStatistics.BaseCrit--;
                 StartStats[4]--;
                 break;
         }
@@ -247,7 +247,7 @@ public class UpgradeManager : MonoBehaviour
     {
         if (!isInitialized || playerExperience == null) return;
     
-        int bonusPoints = stats.bonusVit + stats.bonusStr + stats.bonusDex + stats.bonusInt + stats.bonusPen;
+        int bonusPoints = stats.bonusVit + stats.bonusStr + stats.bonusDex + stats.bonusInt + stats.bonusCrit;
 
         playerExperience.abilityPoints += bonusPoints;
     
@@ -276,6 +276,6 @@ public class PlayerStats
     public int bonusStr = 0;
     public int bonusDex = 0;
     public int bonusInt = 0;
-    public int bonusPen = 0;
+    public int bonusCrit = 0;
     public int MaxPoint = 5;
 }

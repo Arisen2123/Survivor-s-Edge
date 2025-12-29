@@ -46,6 +46,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: MiniMapBackground
+    uniqueID: 429513731
+    locked: 0
   - name: ground
     uniqueID: 2437765695
     locked: 0

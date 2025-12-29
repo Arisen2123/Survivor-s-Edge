@@ -16,7 +16,7 @@ public class CurrentStatsManager : MonoBehaviour
             CurrentStatistics.baseStr = BaseStatistic.baseStr;
             CurrentStatistics.baseDex = BaseStatistic.baseDex;
             CurrentStatistics.baseInt = BaseStatistic.baseInt;
-            CurrentStatistics.BasePen = BaseStatistic.BasePen;
+            CurrentStatistics.BaseCrit = BaseStatistic.BaseCrit;
         }
         else
         {
@@ -26,7 +26,7 @@ public class CurrentStatsManager : MonoBehaviour
             CurrentStatistics.baseStr = stats.bonusStr;
             CurrentStatistics.baseDex = stats.bonusDex;
             CurrentStatistics.baseInt = stats.bonusInt;
-            CurrentStatistics.BasePen = stats.bonusPen;
+            CurrentStatistics.BaseCrit = stats.bonusCrit;
         }
     }
 }

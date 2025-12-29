@@ -33,5 +33,4 @@ public class ArrowProjectile : MonoBehaviour
         boxCollider.enabled = true;
         //direction = direction.normalized;
     }
-    
 }

@@ -6,6 +6,7 @@ public class BaseArrowDamage : MonoBehaviour
     private int enemyLayer = 7;
     [SerializeField] private BaseStatistic CurrentStatistics;
     public int baseDamage = 10;
+    public float critMultiplier = 1.5f;
     public AttackStats.AttackEffectType effects;
     public AttackStats.DamageType DamageTypeScale;
     
@@ -17,7 +18,7 @@ public class BaseArrowDamage : MonoBehaviour
     {
         return new AttackStats.AttackData()
         {
-            damage = baseDamage + (baseDamage * (DamageTypeScale == AttackStats.DamageType.Inteligent ? CurrentStatistics.baseInt : CurrentStatistics.baseDex)/5),
+            damage = DamageCalculation(),
             effects = effects,
             DamageTypeScale = DamageTypeScale
         };
@@ -28,10 +29,36 @@ public class BaseArrowDamage : MonoBehaviour
         if (other.gameObject.layer == enemyLayer)
         {
             IDamageable enemy = other.gameObject.GetComponent<IDamageable>();
-            enemy.TakeHit(ArrowDamage());
+            var damageData = ArrowDamage();
+            if (isCriticalHit())
+                damageData.damage = (int)(baseDamage * critMultiplier);
+            enemy.TakeHit(damageData);
+            Debug.Log(damageData.damage);
         }
         gameObject.SetActive(false);
         boxCollider.enabled = false;
-        //Debug.Log(other.gameObject.layer);
+    }
+
+    private int DamageCalculation()
+    {
+        int damageScale;
+        switch (DamageTypeScale)
+        {
+            case AttackStats.DamageType.Inteligent:
+                damageScale = CurrentStatistics.baseInt;
+                break;
+            case AttackStats.DamageType.Dexterity:
+                damageScale = CurrentStatistics.baseDex;
+                break;
+            default:
+                damageScale = 1;
+                break;
+        }
+        return baseDamage + (baseDamage * damageScale)/5;
+    }
+
+    private bool isCriticalHit()
+    {
+        return Random.value*10 <= CurrentStatistics.BaseCrit;
     }
 }
