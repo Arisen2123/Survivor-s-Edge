@@ -1,6 +1,7 @@
 using UnityEngine;
 using IDamageable = InterfaceDamageable.IDamageable;
 using UnityEngine.UI;
+using System.Collections;
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
     public float maxHealth = 100f;
@@ -8,6 +9,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     private AttackEffects effects;
     private MeleeEnemyFSM fsm;
     public Image HpBar;
+    private SpriteRenderer SR;
 
     private void Awake()
     {
@@ -15,6 +17,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         HpBar.fillAmount = currentHealth/maxHealth;
         effects = GetComponent<AttackEffects>();
         fsm = GetComponent<MeleeEnemyFSM>();
+        SR = GetComponent<SpriteRenderer>();
     }
 
     public void TakeHit(AttackStats.AttackData attack)
@@ -34,10 +37,18 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         {
             effects.ApplyEffect(attack.effects);
         }
+
+        StartCoroutine(DamageColor());
         if (currentHealth <= 0)
             Die();
     }
 
+    private IEnumerator DamageColor()
+    {
+        SR.color = new Color32(255, 100, 100, 255);
+        yield return new WaitForSeconds(0.5f);
+        SR.color = Color.white;
+    }
     private void Die()
     {
         GetComponent<MeleeEnemyFSM>().enabled = false;
