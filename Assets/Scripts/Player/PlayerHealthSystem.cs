@@ -8,11 +8,11 @@ public class PlayerHealthSystem : MonoBehaviour, IDamageable
     
     [SerializeField] private PlayerResource PlayerHealth;
     [SerializeField] private PlayerResource PlayerMana;
-    private AttackEffects effects;
+    private PlayerGetEffect effects;
 
     private void Awake()
     {
-        effects = GetComponent<AttackEffects>();
+        effects = GetComponent<PlayerGetEffect>();
     }
 
     public void TakeHit(AttackStats.AttackData attack)

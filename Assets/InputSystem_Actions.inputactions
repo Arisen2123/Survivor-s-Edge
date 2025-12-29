@@ -176,6 +176,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "MiniMap",
+                    "type": "Button",
+                    "id": "2a10a889-40f3-4d5a-b5aa-b3a9c19a25b2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "FullMap",
+                    "type": "Button",
+                    "id": "62c187d0-e381-420a-b415-9429a6c88c2c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -486,6 +504,28 @@
                     "action": "StatsUpgrade",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b5eeca4f-dd75-4434-9708-5c6b1b518a20",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "MiniMap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "76c7d731-3da5-4542-9ba7-d8a7efb33df0",
+                    "path": "<Keyboard>/m",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "FullMap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -578,6 +618,15 @@
                     "name": "AbilityChoice",
                     "type": "Button",
                     "id": "11c58969-2e73-4ba6-a1b5-f2933b963265",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "FullMap",
+                    "type": "Button",
+                    "id": "b1e3bbd2-2239-4593-af7c-6ee8a7411734",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -791,6 +840,28 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "AbilityChoice",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c0b4a4c6-a0c5-4192-8290-873a3e9c87fd",
+                    "path": "<Keyboard>/m",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "FullMap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "13cc2d13-a94f-4286-b849-1937b2a75578",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "FullMap",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

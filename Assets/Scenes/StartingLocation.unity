@@ -14800,7 +14800,7 @@ GameObject:
   - component: {fileID: 1149589547}
   - component: {fileID: 1149589548}
   - component: {fileID: 1149589549}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: TriggerHandler
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16553,7 +16553,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1272513889}
   - component: {fileID: 1272513888}
-  - component: {fileID: 1272513887}
   m_Layer: 0
   m_Name: statUpgradeManager
   m_TagString: Untagged
@@ -16561,20 +16560,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1272513887
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1272513886}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ea872bb0495c5348b66b9b04a48cbe4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CurrentStatsManager
-  CurrentStatistics: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
-  BaseStatistic: {fileID: 11400000, guid: 7c36e11077f0b4f4ca56b8476b6d9907, type: 2}
 --- !u!114 &1272513888
 MonoBehaviour:
   m_ObjectHideFlags: 0

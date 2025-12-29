@@ -26,7 +26,7 @@ public class MagicalProjectile : MonoBehaviour
         gameObject.GetComponent<Animator>().SetTrigger("Hit");
         transform.position = other.contacts[0].point;
         moving = false;
-        // Debug.Log("Trafienie przeciwnika");
+        //Debug.Log("Trafienie przeciwnika");
     }
 
     public void DestroyMagicalProjectile()

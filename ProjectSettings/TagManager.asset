@@ -7,6 +7,8 @@ TagManager:
   - Hunter
   - Mage
   - Enemy
+  - Ground
+  - MinimapCamera
   layers:
   - Default
   - TransparentFX
@@ -19,8 +21,8 @@ TagManager:
   - Walls
   - HunterArrow
   - Player
-  - 
-  - 
+  - EnemyArrow
+  - MapIcon
   - 
   - 
   - 
@@ -44,6 +46,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: MiniMapBackground
+    uniqueID: 429513731
+    locked: 0
   - name: ground
     uniqueID: 2437765695
     locked: 0
@@ -55,6 +60,9 @@ TagManager:
     locked: 0
   - name: player
     uniqueID: 3119250701
+    locked: 0
+  - name: fogOfWar
+    uniqueID: 4043335049
     locked: 0
   m_RenderingLayers:
   - Default
