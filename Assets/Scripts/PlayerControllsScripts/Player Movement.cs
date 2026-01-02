@@ -105,32 +105,48 @@ public class Movement : MonoBehaviour
 
     private void AnimationControll(Vector2 moveValue)
     {
-        if (moveValue.x == 0 && moveValue.y == 0)
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
+        if (ngoRunning)
         {
-            anim.SetBool("isMoving", false);
+            Vector2 dir = moveValue.normalized;
+            anim.SetBool("isMoving", moveValue.sqrMagnitude > 0.0001f);
+
+            if (moveValue.sqrMagnitude > 0.0001f) {
+                anim.SetFloat("moveX", dir.x);
+                anim.SetFloat("moveY", dir.y);
+            } 
         }
         else
         {
-            anim.SetBool("isMoving", true);
-        }
-        anim.SetFloat("moveX", math.abs(moveValue.x));
-        if (moveValue.x > 0)
-        {
-            var x = transform.localScale;
-            x.x = -1;
-            transform.localScale = x;
-            // sr.flipX = true;
-        }
-        else if (moveValue.x < 0)
-        {
-            var x = transform.localScale;
-            x.x = 1;
-            transform.localScale = x;
-            // sr.flipX = false;
-        }
+            if (moveValue.x == 0 && moveValue.y == 0)
+            {
+                anim.SetBool("isMoving", false);
+            }
+            else
+            {
+                anim.SetBool("isMoving", true);
+            }
+            anim.SetFloat("moveX", math.abs(moveValue.x));
+            if (moveValue.x > 0)
+            {
+                var x = transform.localScale;
+                x.x = -1;
+                transform.localScale = x;
+                // sr.flipX = true;
+            }
+            else if (moveValue.x < 0)
+            {
+                var x = transform.localScale;
+                x.x = 1;
+                transform.localScale = x;
+                // sr.flipX = false;
+            }
         
 
-        anim.SetFloat("moveY",moveValue.y);
+            anim.SetFloat("moveY",moveValue.y);
+        }
+        
     }
     
     public void ServerSetMoveInput(Vector2 v)   // add

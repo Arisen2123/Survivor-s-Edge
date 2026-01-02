@@ -268,7 +268,7 @@ SpriteRenderer:
   m_SortingLayerID: -1175716595
   m_SortingLayer: 4
   m_SortingOrder: 0
-  m_Sprite: {fileID: 2847894867104497665, guid: fb8850ffd27ea01418c370460241cb40, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -276,7 +276,7 @@ SpriteRenderer:
   m_Size: {x: 0.9375, y: 1.1875}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &4677753935471718633
@@ -311,7 +311,7 @@ Animator:
   m_GameObject: {fileID: 3427841515097531402}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c5f590790af16174dac2b67f0b743076, type: 2}
+  m_Controller: {fileID: 9100000, guid: 630e72ae31d9ce0469768b53ba09f4de, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -361,49 +361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
   ShowTopMostFoldoutHeaderGroup: 1
-  TransitionStateInfoList:
-  - IsCrossFadeExit: 0
-    Layer: 0
-    OriginatingState: 750168085
-    DestinationState: 1170120738
-    TransitionDuration: 0.25
-    TriggerNameHash: 1276664872
-    TransitionIndex: 3
-  - IsCrossFadeExit: 0
-    Layer: 0
-    OriginatingState: -1681226658
-    DestinationState: 85378384
-    TransitionDuration: 0.25
-    TriggerNameHash: 1276664872
-    TransitionIndex: 3
-  - IsCrossFadeExit: 0
-    Layer: 0
-    OriginatingState: -1531703344
-    DestinationState: 979914462
-    TransitionDuration: 0.25
-    TriggerNameHash: 1276664872
-    TransitionIndex: 3
-  - IsCrossFadeExit: 0
-    Layer: 0
-    OriginatingState: 1386569995
-    DestinationState: 1170120738
-    TransitionDuration: 0.25
-    TriggerNameHash: 1276664872
-    TransitionIndex: 1
-  - IsCrossFadeExit: 0
-    Layer: 0
-    OriginatingState: -1840434168
-    DestinationState: 979914462
-    TransitionDuration: 0.25
-    TriggerNameHash: 1276664872
-    TransitionIndex: 1
-  - IsCrossFadeExit: 0
-    Layer: 0
-    OriginatingState: -1389117562
-    DestinationState: 85378384
-    TransitionDuration: 0.25
-    TriggerNameHash: 1276664872
-    TransitionIndex: 1
+  TransitionStateInfoList: []
   m_Animator: {fileID: 6334788961733962030}
 --- !u!114 &5335405751345194899
 MonoBehaviour:

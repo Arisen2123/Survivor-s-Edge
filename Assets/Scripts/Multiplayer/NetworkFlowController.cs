@@ -69,42 +69,6 @@ public class NetworkFlowController : NetworkBehaviour
         SpawnAllPlayersInStartingLocation();
     }
 
-    // private void SpawnAllPlayersInStartingLocation()
-    // {
-    //     // In NGO, one PlayerObject per client. If you already have one, consider despawning first.
-    //     var clientIds = NetworkManager.Singleton.ConnectedClientsIds;
-    //
-    //     var spawnPoints = GameObject.FindGameObjectsWithTag(spawnPointTag);
-    //     int spawnIndex = 0;
-    //
-    //     foreach (var clientId in clientIds)
-    //     {
-    //         // If already has a player object, skip.
-    //         var existing = NetworkManager.Singleton.SpawnManager.GetPlayerNetworkObject(clientId);
-    //         if (existing != null)
-    //         {
-    //             // Optional: move to spawn point
-    //             var rb = existing.GetComponent<Rigidbody2D>();
-    //             if (rb != null && spawnPoints.Length > spawnIndex)
-    //                 rb.position = spawnPoints[spawnIndex].transform.position;
-    //             continue;
-    //         }
-    //
-    //         var classId = LobbySelectionManager.ClassId.Mage;
-    //         if (LobbySelectionManager.Instance != null &&
-    //             LobbySelectionManager.Instance.TryGetSelectedClass(clientId, out var selected))
-    //         {
-    //             classId = selected;
-    //         }
-    //
-    //         var prefab = GetPrefab(classId);
-    //         var spawnPos = spawnPoints.Length > 0 ? spawnPoints[spawnIndex % spawnPoints.Length].transform.position : Vector3.zero;
-    //         spawnIndex++;
-    //
-    //         var player = Instantiate(prefab, Vector3.zero, Quaternion.identity);
-    //         player.SpawnAsPlayerObject(clientId, destroyWithScene: true);
-    //     }
-    // }
     
     private void SpawnAllPlayersInStartingLocation()
     {
@@ -144,6 +108,7 @@ public class NetworkFlowController : NetworkBehaviour
 
             var playerObj = Instantiate(prefab, spawnPos, Quaternion.identity);
             playerObj.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+            playerObj.name = $"Player {clientId}";
             // Debug.Log($"Spawned {clientId} ({(LobbyPlayerData.ClassId)classId}) at {spawnPos}");
         }
     }
