@@ -76,11 +76,11 @@ public class Movement : MonoBehaviour
             switch (state)
             {
                 case State.Normal:
-                    AnimationControll(moveValue);
+                    AnimationControll(moveValue, false);
                     m_rb.linearVelocity = moveValue.normalized * currentMovespeed;
                     break;
                 case State.Dashing:
-                    AnimationControll(moveValue);
+                    AnimationControll(moveValue, false);
                     m_rb.linearVelocity = moveValue.normalized * dashSpeed;
                     break;
             }
@@ -92,21 +92,19 @@ public class Movement : MonoBehaviour
             switch (state)
             {
                 case State.Normal:
-                    AnimationControll(moveValue);
+                    AnimationControll(moveValue, true);
                     m_rb.linearVelocity = moveValue.normalized * currentMovespeed;
                     break;
                 case State.Dashing:
-                    AnimationControll(moveValue);
+                    AnimationControll(moveValue, true);
                     m_rb.linearVelocity = moveValue.normalized * dashSpeed;
                     break;
             }
         }
     }
 
-    private void AnimationControll(Vector2 moveValue)
+    private void AnimationControll(Vector2 moveValue, bool ngoRunning)
     {
-        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
-        
         if (ngoRunning)
         {
             Vector2 dir = moveValue.normalized;
@@ -127,26 +125,24 @@ public class Movement : MonoBehaviour
             {
                 anim.SetBool("isMoving", true);
             }
+            
             anim.SetFloat("moveX", math.abs(moveValue.x));
             if (moveValue.x > 0)
             {
-                var x = transform.localScale;
-                x.x = -1;
-                transform.localScale = x;
-                // sr.flipX = true;
+                // var x = transform.localScale;
+                // x.x = -1;
+                // transform.localScale = x;
+                sr.flipX = true;
             }
             else if (moveValue.x < 0)
             {
-                var x = transform.localScale;
-                x.x = 1;
-                transform.localScale = x;
-                // sr.flipX = false;
+                // var x = transform.localScale;
+                // x.x = 1;
+                // transform.localScale = x;
+                sr.flipX = false;
             }
-        
-
             anim.SetFloat("moveY",moveValue.y);
         }
-        
     }
     
     public void ServerSetMoveInput(Vector2 v)   // add

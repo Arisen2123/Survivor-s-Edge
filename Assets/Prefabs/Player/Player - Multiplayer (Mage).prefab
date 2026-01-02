@@ -31,6 +31,7 @@ GameObject:
   - component: {fileID: -2759895441848920648}
   - component: {fileID: 4339870894544385123}
   - component: {fileID: 7058005658268413357}
+  - component: {fileID: 3695713953931365017}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -580,3 +581,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InputAssetControll
   ShowTopMostFoldoutHeaderGroup: 1
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &3695713953931365017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0400d80451e67049998266663a54d80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraBinder
+  ShowTopMostFoldoutHeaderGroup: 1
+  cinemachineCam: {fileID: 0}

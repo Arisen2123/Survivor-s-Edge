@@ -31,6 +31,7 @@ GameObject:
   - component: {fileID: 5160836322883393943}
   - component: {fileID: 4638003426169220347}
   - component: {fileID: -7886038100967832763}
+  - component: {fileID: 344450441348169875}
   m_Layer: 10
   m_Name: Player - Multiplayer (Hunter)
   m_TagString: Hunter
@@ -580,3 +581,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InputAssetControll
   ShowTopMostFoldoutHeaderGroup: 1
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &344450441348169875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0400d80451e67049998266663a54d80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraBinder
+  ShowTopMostFoldoutHeaderGroup: 1
+  cinemachineCam: {fileID: 0}

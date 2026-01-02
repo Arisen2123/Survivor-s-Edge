@@ -900,6 +900,7 @@ GameObject:
   - component: {fileID: 63495626}
   - component: {fileID: 63495627}
   - component: {fileID: 63495628}
+  - component: {fileID: 63495629}
   m_Layer: 0
   m_Name: Controller
   m_TagString: Untagged
@@ -1102,6 +1103,19 @@ MonoBehaviour:
   cursorGround: {fileID: 2800000, guid: 51cb6ee928f89b64691ef4dfd57c03e9, type: 3}
   cursorEnemy: {fileID: 2800000, guid: ce683041f000c7c48b73e8fbda566384, type: 3}
   cursorDisable: {fileID: 2800000, guid: a9ae0267b06e7b24d90f188a4370cce3, type: 3}
+--- !u!114 &63495629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63495617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecacb0b83ff01634b845daacf6b65d53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InstantinateSingleplayer
+  playerPrefab: {fileID: 3284303903221935434, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
 --- !u!1 &66118568
 GameObject:
   m_ObjectHideFlags: 0

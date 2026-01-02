@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -52,7 +53,6 @@ public class NetworkFlowController : NetworkBehaviour
         if (!NetworkManager.Singleton.IsHost) return;
         
         NetworkManager.Singleton.SceneManager.LoadScene(startingLocationScene, LoadSceneMode.Single);
-        
     }
 
 
