@@ -4552,6 +4552,7 @@ GameObject:
   - component: {fileID: 273783541}
   - component: {fileID: 273783544}
   - component: {fileID: 273783545}
+  - component: {fileID: 273783546}
   m_Layer: 0
   m_Name: Teleporter
   m_TagString: Untagged
@@ -4666,6 +4667,19 @@ MonoBehaviour:
     m_InternalValue: 0
   TotalPlayers:
     m_InternalValue: 0
+--- !u!114 &273783546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273783540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0852e24d6e5ca2348a7fdd0240b14b7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartRaid
+  gameScene: SampleScene
 --- !u!1001 &305394267
 PrefabInstance:
   m_ObjectHideFlags: 0
