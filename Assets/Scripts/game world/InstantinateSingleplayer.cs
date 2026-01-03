@@ -6,8 +6,8 @@ using UnityEngine.AI;
 
 public class InstantinateSingleplayer : MonoBehaviour
 {
-    public GameObject hunterPrefab;
-    public GameObject magePrefab;
+    public GameObject hunter;
+    public GameObject mage;
     private string controlScheme;
     void Awake()
     {
@@ -20,13 +20,17 @@ public class InstantinateSingleplayer : MonoBehaviour
             string className = PlayerPrefs.GetString("CurrentClass");
             if (className == "Hunter")
             {
-                player = Instantiate(hunterPrefab);
-                player.name = "Player";
+                // player = Instantiate(hunter);
+                // player.name = "Player";
+                hunter.SetActive(true);
+                player = hunter;
             }
             else
             {
-                player = Instantiate(magePrefab);
-                player.name = "Player";
+                // player = Instantiate(mage);
+                // player.name = "Player";
+                mage.SetActive(true);
+                player = mage;
             }
             
             if (PlayerPrefs.GetString("ControlScheme") == String.Empty ||
@@ -52,12 +56,7 @@ public class InstantinateSingleplayer : MonoBehaviour
                     player.GetComponent<NavMeshAgent>().enabled = true;
                 }
             }
+            FindFirstObjectByType<CinemachineCamera>().Target.TrackingTarget = player.transform;
         }
-        else
-        {
-            player = GameObject.Find("Player *");
-        }
-        
-        FindFirstObjectByType<CinemachineCamera>().Target.TrackingTarget = player.transform;
     }
 }

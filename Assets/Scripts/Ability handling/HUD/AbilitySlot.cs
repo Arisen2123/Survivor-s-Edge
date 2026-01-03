@@ -20,13 +20,20 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
 
     private void OnEnable()
     {
-        player = GameObject.Find("Player").GetComponent<Player>();
-        abilityHolder = GameObject.Find("Player").GetComponent<AbilityHolder>();
+        player = GameObject.Find("Player *").GetComponent<Player>();
+        abilityHolder = GameObject.Find("Player *").GetComponent<AbilityHolder>();
         slotNumber = int.Parse(gameObject.name.Split(" ")[2]);
     }
 
     void Update()
     {
+        if (player == null)
+        {
+            player = GameObject.Find("Player *").GetComponent<Player>();
+            abilityHolder = GameObject.Find("Player *").GetComponent<AbilityHolder>();
+            slotNumber = int.Parse(gameObject.name.Split(" ")[2]);
+        }
+        
         foreach (Image image in GetComponentsInChildren<Image>(true))
         {
             if (image.gameObject.name == "NoManaMask")

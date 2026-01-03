@@ -8648,6 +8648,7 @@ GameObject:
   - component: {fileID: 1165041836}
   - component: {fileID: 1165041837}
   - component: {fileID: 1165041838}
+  - component: {fileID: 1165041839}
   m_Layer: 0
   m_Name: NetworkControl
   m_TagString: Untagged
@@ -8765,6 +8766,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83f14c9d10148a7439d9e81fb3a8f4a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbySelectionManager
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &1165041839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165041829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 417d247ee6c8df24b8b1aa36d4b2f5b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PositionResetter
   ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &1173024792
 GameObject:

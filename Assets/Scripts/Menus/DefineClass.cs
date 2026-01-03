@@ -34,14 +34,12 @@ public class DefineClass : MonoBehaviour
                 hunter.SetActive(true);
                 mage.SetActive(false);
                 CurrentStatistics.characterStats = BaseStatistic.CharacterStats.Hunter;
-                // cinemachine.Target.TrackingTarget = hunter.transform;
                 break;
             case "Mage":
                 if (mage == null) break;
                 mage.SetActive(true);
                 hunter.SetActive(false);
                 CurrentStatistics.characterStats = BaseStatistic.CharacterStats.Mage;
-                // cinemachine.Target.TrackingTarget = mage.transform;
                 break;
             default:
                 hunter.SetActive(false);

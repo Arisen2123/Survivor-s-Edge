@@ -1581,6 +1581,7 @@ MonoImporter:
 
 ./Ability handling/HUD/AbilitySlot.cs:
 ```
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -1597,13 +1598,25 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
 
     void Awake()
     {
-        player = GameObject.Find("Player").GetComponent<Player>();
-        abilityHolder = GameObject.Find("Player").GetComponent<AbilityHolder>();
+        
+    }
+
+    private void OnEnable()
+    {
+        player = GameObject.Find("Player *").GetComponent<Player>();
+        abilityHolder = GameObject.Find("Player *").GetComponent<AbilityHolder>();
         slotNumber = int.Parse(gameObject.name.Split(" ")[2]);
     }
 
     void Update()
     {
+        if (player == null)
+        {
+            player = GameObject.Find("Player *").GetComponent<Player>();
+            abilityHolder = GameObject.Find("Player *").GetComponent<AbilityHolder>();
+            slotNumber = int.Parse(gameObject.name.Split(" ")[2]);
+        }
+        
         foreach (Image image in GetComponentsInChildren<Image>(true))
         {
             if (image.gameObject.name == "NoManaMask")
@@ -1798,8 +1811,12 @@ public class ShowTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         {
             abilityHolder = GetComponent<AbilitySlot>().abilityHolder;
             slotNumber = GetComponent<AbilitySlot>().slotNumber;
+            if (abilityHolder == null || slotNumber == null) return;
             
-            ability = abilityHolder.m_abilities.abilities[slotNumber - 1];
+            if (abilityHolder.m_abilities.abilities[slotNumber - 1] != null)
+            {
+                ability = abilityHolder.m_abilities.abilities[slotNumber - 1];
+            }
             // ability = GetComponent<AbilitySlot>().newAbility;
         }
         else if (GetComponent<UnlockSlot>() != null)
@@ -2217,7 +2234,7 @@ public class ChoiseHeroUIStatsManager : MonoBehaviour
         if (!File.Exists(path))
         {
             DisplayStats(BaseStatistic.baseVit, BaseStatistic.baseStr, BaseStatistic.baseDex, 
-                        BaseStatistic.baseInt, BaseStatistic.BasePen, 1);
+                        BaseStatistic.baseInt, BaseStatistic.BaseCrit, 1);
         }
         else
         {
@@ -2252,20 +2269,20 @@ public class ChoiseHeroUIStatsManager : MonoBehaviour
                         BaseStatistic.baseStr + stats.bonusStr,
                         BaseStatistic.baseDex + stats.bonusDex,
                         BaseStatistic.baseInt + stats.bonusInt,
-                        BaseStatistic.BasePen + stats.bonusPen,
+                        BaseStatistic.BaseCrit + stats.bonusCrit,
                         playerLevel
                     );
                 }
                 else
                 {
                     DisplayStats(BaseStatistic.baseVit, BaseStatistic.baseStr, BaseStatistic.baseDex, 
-                                BaseStatistic.baseInt, BaseStatistic.BasePen, playerLevel);
+                                BaseStatistic.baseInt, BaseStatistic.BaseCrit, playerLevel);
                 }
             }
             else
             {
                 DisplayStats(BaseStatistic.baseVit, BaseStatistic.baseStr, BaseStatistic.baseDex, 
-                            BaseStatistic.baseInt, BaseStatistic.BasePen, 1);
+                            BaseStatistic.baseInt, BaseStatistic.BaseCrit, 1);
             }
         }
     }
@@ -2276,13 +2293,13 @@ public class ChoiseHeroUIStatsManager : MonoBehaviour
         GetStatsClass(className);
     }
 
-    private void DisplayStats(int vit, int str, int dex, int intel, int pen, int level)
+    private void DisplayStats(int vit, int str, int dex, int intel, int crit, int level)
     {
         Vit.text = $"Vitality {vit}";
         Str.text = $"Strenght {str}";
         Dex.text = $"Dexterity {dex}";
         Int.text = $"Inteligent {intel}";
-        Pen.text = $"Penetration {pen}";
+        Pen.text = $"Critical chance {crit}";
         
         if (Level != null)
         {
@@ -2398,6 +2415,7 @@ guid: d20355b9ff3bdf444851f5c0cc7ba3f7```
 using UnityEngine;
 using IDamageable = InterfaceDamageable.IDamageable;
 using UnityEngine.UI;
+using System.Collections;
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
     public float maxHealth = 100f;
@@ -2405,6 +2423,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     private AttackEffects effects;
     private MeleeEnemyFSM fsm;
     public Image HpBar;
+    private SpriteRenderer SR;
 
     private void Awake()
     {
@@ -2412,6 +2431,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         HpBar.fillAmount = currentHealth/maxHealth;
         effects = GetComponent<AttackEffects>();
         fsm = GetComponent<MeleeEnemyFSM>();
+        SR = GetComponent<SpriteRenderer>();
     }
 
     public void TakeHit(AttackStats.AttackData attack)
@@ -2431,10 +2451,18 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         {
             effects.ApplyEffect(attack.effects);
         }
+
+        StartCoroutine(DamageColor());
         if (currentHealth <= 0)
             Die();
     }
 
+    private IEnumerator DamageColor()
+    {
+        SR.color = new Color32(255, 100, 100, 255);
+        yield return new WaitForSeconds(0.5f);
+        SR.color = Color.white;
+    }
     private void Die()
     {
         GetComponent<MeleeEnemyFSM>().enabled = false;
@@ -2448,36 +2476,114 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 fileFormatVersion: 2
 guid: 1b684f0a5a8159c4e9ea7be02cdfb0b4```
 
+./Enemy/EnemyProjectiles.cs:
+```
+using UnityEngine;
+
+public class EnemyProjectiles : MonoBehaviour
+{
+    public float speed = 2f;
+    private Vector3 target;
+    private Vector3 start;
+    private CapsuleCollider2D boxCollider;
+    public Vector3 direction;
+
+    private void Awake()
+    {
+        boxCollider = GetComponent<CapsuleCollider2D>();
+    }
+    
+    void Update()
+    {
+        //transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+        transform.position += direction * speed * Time.deltaTime;
+    }
+
+    public void SetDirection(Vector3 _target, Vector3 _start)
+    {
+        target = _target;
+        transform.position = _start;
+        direction = target - transform.position;
+        float angleRadians = Mathf.Atan2(direction.y, direction.x);
+        float angleDegrees = angleRadians * Mathf.Rad2Deg;
+        transform.eulerAngles = new Vector3(0, 0, angleDegrees);
+        direction = direction.normalized;
+        gameObject.SetActive(true);
+        boxCollider.enabled = true;
+    }
+}
+```
+
+./Enemy/EnemyProjectiles.cs.meta:
+```
+fileFormatVersion: 2
+guid: 9d2cedc253d37ca4aaf941f4941843f6```
+
+./Enemy/MageEnemyAttack.cs:
+```
+using UnityEngine;
+
+public class MageEnemyAttack : MonoBehaviour
+{
+    [SerializeField] private GameObject[] projectiles;
+
+    public void PoisonMagicProjectile()
+    {
+        Vector3 target = GetComponent<MageEnemyFSM>().playerPosition();
+        projectiles[GetPoisonProjectile()].GetComponent<EnemyProjectiles>().SetDirection(target, transform.position);
+    }
+    private int GetPoisonProjectile()
+    {
+        for (int i = 0; i < projectiles.Length; i++)
+        {
+            if (!projectiles[i].activeInHierarchy)
+                return i;
+        }
+        return 0;
+    }
+}
+```
+
+./Enemy/MageEnemyAttack.cs.meta:
+```
+fileFormatVersion: 2
+guid: 56df1d357bb67c3479c4ff41a5b86e0d```
+
 ./Enemy/MageEnemyFSM.cs:
 ```
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using UnityEngine.UIElements;
 
 public class MageEnemyFSM : MonoBehaviour
 {
+    public int expWorth;
     public EnemyState currentState;
+    public EnemyState previousState;
     public NavMeshAgent agent;
     public Animator anim;
-    public Vector3[] losowePunkty;
     public LayerMask playerLayer;
-    public LayerMask obstacleLayer;
+    public LayerMask WallsLayer;
     public Transform playerTrack;
     public float coolDownAttack;
-    private int currentPoint = 0;
-    private bool canAttack = true;
+    private float cooldownTimer = Mathf.Infinity;
+    public float cooldownWaitPatrol;
+    private float cooldownWaitPatrolTimer = Mathf.Infinity;
+    //private bool canAttack = true;
     private float distance;
     private bool isAttacking = false;
-    private int AnimIdleNumber = 0;
-    public float patrolWaitTime = 5f;
-    private bool isWaiting = false;
-    private Coroutine patrolCoroutine;
+    private int currentPoint = 0;
+    public Vector3[] losowePunkty;
+    public LayerMask groundLayer;
+    private float cooldownTeleportTimer = Mathf.Infinity;
+    public float cooldownTeleport;
     
 
     void Start()
     {
-        losowePunkty = GetComponent<PatrolPoint>().GetPatrolPoints(2);
+        losowePunkty = GetComponent<PatrolPoint>().GetPatrolPoints(5);
         anim = GetComponent<Animator>();
         agent = GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
@@ -2492,77 +2598,148 @@ public class MageEnemyFSM : MonoBehaviour
             case EnemyState.Patrol:
                 Patrol();
                 break;
-            case EnemyState.PlayerInRange:
-                PlayerInRange();
-                break;
             case EnemyState.Attack:
                 Attack();
                 break;
         }
+        cooldownTimer += Time.deltaTime;
+        cooldownWaitPatrolTimer += Time.deltaTime;
+        cooldownTeleportTimer += Time.deltaTime;
     }
     public enum EnemyState
     {
         Patrol,
-        PlayerInRange,
         Attack,
     }
 
     private void Patrol()
     { 
-        Collider2D player = Physics2D.OverlapCircle(transform.position, 5f, playerLayer);
-        if (player != null)
+        if (PlayerInRange())
         {
-            StopCoroutine(patrolCoroutine);
-            playerTrack = player.transform;
-            agent.ResetPath();
+            currentState = EnemyState.Attack;
+        }
+
+        if (previousState != EnemyState.Patrol)
+        {
+            cooldownWaitPatrolTimer = cooldownWaitPatrol/2;
+            previousState = EnemyState.Patrol;
+        }
+        bool DestinationPatrolPoint = !agent.pathPending && agent.remainingDistance <= 0.2f;
+        if (DestinationPatrolPoint)
+        {
             anim.SetBool("StopIdle", false);
-            currentState = EnemyState.PlayerInRange;
+            if (cooldownWaitPatrolTimer >= cooldownWaitPatrol)
+            {
+                anim.SetBool("StopIdle", true);
+                agent.SetDestination(losowePunkty[currentPoint % losowePunkty.Length]);
+                EnemyAnimController(losowePunkty[currentPoint % losowePunkty.Length]);
+                currentPoint ++;
+                cooldownWaitPatrolTimer = 0;
+            }
         }
         else
         {
-            if (!isWaiting) patrolCoroutine = StartCoroutine(WaitAndGoNext());
+            anim.SetBool("StopIdle", true);
         }
     }
     
-    private IEnumerator WaitAndGoNext()
-    {
-        if (currentState != EnemyState.Patrol)
-            yield break;
-        isWaiting = true;
-        anim.SetBool("StopIdle", false);
-        yield return new WaitForSeconds(patrolWaitTime);
-        agent.SetDestination(losowePunkty[currentPoint % losowePunkty.Length]);
-        EnemyAnimController(losowePunkty[currentPoint % losowePunkty.Length]);
-        anim.SetBool("StopIdle", true);
-        currentPoint ++;
-        isWaiting = false;
-    }
-
-    private void PlayerInRange()
+    private bool PlayerInRange()
     {
         Collider2D player = Physics2D.OverlapCircle(transform.position, 5f, playerLayer);
-        if (player == null)
+        if (player is null)
         {
-            currentState = EnemyState.Patrol;
-            return;
+            return false;
         }
         playerTrack = player.transform;
         float distance = (playerTrack.position - transform.position).magnitude;
         Vector2 direction = (playerTrack.position - transform.position).normalized;
-        int combinedMask = playerLayer | obstacleLayer;
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, distance, combinedMask);
-        if (hit.collider != null && hit.collider.transform == playerTrack)
+        
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, distance, WallsLayer);
+        Debug.DrawRay(transform.position, direction * distance, Color.red);
+        if (hit.collider is not null)
         {
-            if (distance <= 5f)
-            {
-                Debug.Log("atak - gracz widoczny");
-            }
-            return;
+            return false;
         }
-        Debug.Log("przeszkoda");
-        currentState = EnemyState.Patrol;
+        if (distance <= 5f)
+        { 
+            return true;
+        }
+        return false;
     }
 
+    private void Attack()
+    {
+        if (PlayerInRange())
+        {
+            anim.SetBool("StopIdle", false);
+            agent.ResetPath();
+            if (!isAttacking && cooldownTimer > coolDownAttack)
+            {
+                //Debug.Log("Attack");
+                isAttacking = true;
+                cooldownTimer = 0;
+                anim.SetBool("AttackEnd", false);
+                AttackPos(playerTrack.position);
+                anim.SetTrigger("AttackAnim");
+            }
+            Collider2D playerTooClose = Physics2D.OverlapCircle(transform.position, 2.5f, playerLayer);
+            if (playerTooClose is not null  && cooldownTeleportTimer >= cooldownTeleport)
+            {
+                Vector2 tpPoint = teleportPoint();
+                while (!Physics2D.OverlapPoint(tpPoint, groundLayer))
+                {
+                    tpPoint = teleportPoint();
+                }
+                transform.position = new Vector3(tpPoint.x, tpPoint.y, 0) + playerTrack.position;
+                cooldownTeleportTimer = 0;
+            }
+        }
+        else
+        {
+            currentState = EnemyState.Patrol;
+            previousState = EnemyState.Attack;
+        }
+    }
+
+    public void AttackEndEnemy()
+    {
+        //Debug.Log("koniec ataku");
+        anim.SetBool("AttackEnd", true);
+        anim.ResetTrigger("AttackAnim");
+        anim.SetFloat("AttackHorizontal", 0);
+        anim.SetFloat("AttackVertical", 0);
+        isAttacking = false;
+    }
+    
+    private void AttackPos(Vector3 target)
+    {
+        Vector2 animAttack = (target - transform.position).normalized;
+        if (math.abs(animAttack.x) > math.abs(animAttack.y))
+        {
+            anim.SetFloat("AttackVertical", 0);
+            if (animAttack.x > 0)
+            {
+                anim.SetFloat("AttackHorizontal", 1);
+            }
+            else
+            {
+                anim.SetFloat("AttackHorizontal", -1);
+            }
+        }
+        else
+        {
+            anim.SetFloat("AttackHorizontal", 0);
+            if (animAttack.y > 0)
+            {
+                anim.SetFloat("AttackVertical", 1);
+            }
+            else
+            {
+                anim.SetFloat("VerticalMove", -1);
+            }
+        }
+    }
+    
     private void EnemyAnimController(Vector3 DestinationPoint)
     {
         Vector2 animMovement = (DestinationPoint - transform.position).normalized;
@@ -2592,39 +2769,32 @@ public class MageEnemyFSM : MonoBehaviour
         }
     }
 
-    private void Attack()
+    private Vector2 teleportPoint()
     {
-        if (!isAttacking)
-        {
-            Debug.Log("Attack");
-            isAttacking = true;
-            anim.SetBool("AttackEnd", false);
-            anim.SetTrigger("AttackAnim");
-        }
+        float minRadius = 2.5f;
+        float maxRadius = 4.5f;
+        Vector2 randomDir = UnityEngine.Random.insideUnitCircle.normalized;
+        float randomDistance = Mathf.Sqrt(UnityEngine.Random.Range(minRadius * minRadius, maxRadius * maxRadius));
+        return randomDir * randomDistance;
+        
     }
 
-    public void AttackEndEnemy()
+    public Vector3 playerPosition()
     {
-        //Debug.Log("koniec ataku");
-        anim.SetBool("AttackEnd", true);
-        anim.ResetTrigger("AttackAnim");
-        anim.SetFloat("AttackHorizontal", 0);
-        anim.SetFloat("AttackVertical", 0);
-        isAttacking = false;
-        currentState = EnemyState.PlayerInRange;
+        return playerTrack.position;
     }
 
-    IEnumerator AttackCooldown()
+    private void EnemyDisable()
     {
-        canAttack = false;
-        yield return new WaitForSeconds(coolDownAttack);
-        canAttack = true;
+        GameObject.Find("Player").GetComponent<Player>().addExperience(expWorth);
+        Destroy(gameObject);
     }
-    
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.black;
         Gizmos.DrawWireSphere(transform.position, 5f);
+        Gizmos.color = Color.darkBlue;
+        Gizmos.DrawWireSphere(transform.position, 2.5f);
     }
 }
 ```
@@ -2633,6 +2803,62 @@ public class MageEnemyFSM : MonoBehaviour
 ```
 fileFormatVersion: 2
 guid: 651a1f3aabea3df409dd2f31f4436250```
+
+./Enemy/MageEnemyHealt.cs:
+```
+using UnityEngine;
+using IDamageable = InterfaceDamageable.IDamageable;
+using UnityEngine.UI;
+using System.Collections;
+
+public class MageEnemyHealt : MonoBehaviour, IDamageable
+{
+    public float maxHealth = 50f;
+    public float currentHealth;
+    private AttackEffects effects;
+    public Image HpBar;
+    private SpriteRenderer SR;
+
+    private void Awake()
+    {
+        currentHealth = maxHealth;
+        HpBar.fillAmount = currentHealth/maxHealth;
+        effects = GetComponent<AttackEffects>();
+        SR = GetComponent<SpriteRenderer>();
+    }
+
+    public void TakeHit(AttackStats.AttackData attack)
+    {
+        currentHealth -= attack.damage;
+        HpBar.fillAmount = currentHealth / maxHealth;
+        
+        if (attack.effects != AttackStats.AttackEffectType.None)
+        {
+            effects.ApplyEffect(attack.effects);
+        }
+        StartCoroutine(DamageColor());
+        if (currentHealth <= 0)
+            Die();
+    }
+
+    private IEnumerator DamageColor()
+    {
+        SR.color = new Color32(255, 100, 100, 255);
+        yield return new WaitForSeconds(0.5f);
+        SR.color = Color.white;
+    }
+    private void Die()
+    {
+        GetComponent<MageEnemyFSM>().enabled = false;
+        GetComponent<Animator>().SetTrigger("isDead");
+    }
+}
+```
+
+./Enemy/MageEnemyHealt.cs.meta:
+```
+fileFormatVersion: 2
+guid: 84c5f329142e71b4db1a12a2c1447c84```
 
 ./Enemy/MeleeEnemyAttackRange.cs:
 ```
@@ -3226,6 +3452,77 @@ public class DynamicCollider : MonoBehaviour
 fileFormatVersion: 2
 guid: 796021fc637158e41a18537e99ec406d```
 
+./game world/InstantinateSingleplayer.cs:
+```
+using System;
+using Unity.Cinemachine;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.AI;
+
+public class InstantinateSingleplayer : MonoBehaviour
+{
+    public GameObject hunter;
+    public GameObject mage;
+    private string controlScheme;
+    void Awake()
+    {
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+
+        GameObject player;
+        
+        if (!ngoRunning)
+        {
+            string className = PlayerPrefs.GetString("CurrentClass");
+            if (className == "Hunter")
+            {
+                // player = Instantiate(hunter);
+                // player.name = "Player";
+                hunter.SetActive(true);
+                player = hunter;
+            }
+            else
+            {
+                // player = Instantiate(mage);
+                // player.name = "Player";
+                mage.SetActive(true);
+                player = mage;
+            }
+            
+            if (PlayerPrefs.GetString("ControlScheme") == String.Empty ||
+                PlayerPrefs.GetString("ControlScheme") == null) return;
+        
+            controlScheme = PlayerPrefs.GetString("ControlScheme");
+            
+            if (controlScheme == "Keyboard")
+            {
+                if (player != null)
+                {
+                    player.GetComponent<Movement>().enabled = true;
+                    player.GetComponent<PlayerMouseControll>().enabled = false;
+                    player.GetComponent<NavMeshAgent>().enabled = false;
+                }
+            }
+            else if (controlScheme == "Mouse")
+            {
+                if (player != null)
+                {
+                    player.GetComponent<Movement>().enabled = false;
+                    player.GetComponent<PlayerMouseControll>().enabled = true;
+                    player.GetComponent<NavMeshAgent>().enabled = true;
+                }
+            }
+            FindFirstObjectByType<CinemachineCamera>().Target.TrackingTarget = player.transform;
+        }
+    }
+}
+```
+
+./game world/InstantinateSingleplayer.cs.meta:
+```
+fileFormatVersion: 2
+guid: ecacb0b83ff01634b845daacf6b65d53```
+
 ./game world/ProximityTrigger.cs:
 ```
 using System;
@@ -3262,8 +3559,7 @@ guid: 87c82c7cbf6d16a4ba0717a6f9b741ba```
 
 ./game world/StartRaid.cs:
 ```
-using System;
-using Unity.VisualScripting;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -3279,11 +3575,14 @@ public class StartRaid : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log(other.gameObject.name);
-        saveManager.SaveAll();
-        SceneManager.LoadScene(gameScene);
-    }
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
+        if (!ngoRunning)
+        {
+            saveManager.SaveAll();
+            SceneManager.LoadScene(gameScene);
+        }
+    }
 }
 ```
 
@@ -3514,6 +3813,179 @@ DefaultImporter:
   assetBundleVariant: 
 ```
 
+./Map/FullMapControler.cs:
+```
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class FullMapControler : MonoBehaviour
+{
+    [SerializeField] private InputActionAsset actions;
+    private InputAction FullMapActionPlayer;
+    private InputAction FullMapActionUI;
+
+    [SerializeField] private GameObject MapUI;
+
+    void Awake()
+    {
+        FullMapActionPlayer = actions.FindAction("Player/FullMap");
+        FullMapActionUI = actions.FindAction("UI/FullMap");
+    }
+
+    void Update()
+    {
+        if (FullMapActionUI == null || FullMapActionPlayer == null) return;
+        
+        if (FullMapActionPlayer.WasPressedThisFrame())
+        {
+            actions.FindActionMap("Player").Disable();
+            actions.FindActionMap("UI").Enable();
+            MapUI.SetActive(true);
+        }
+        else if (FullMapActionUI.WasPressedThisFrame())
+        {
+            actions.FindActionMap("Player").Enable();
+            actions.FindActionMap("UI").Disable();
+            MapUI.SetActive(false);
+        }
+    }
+}
+```
+
+./Map/FullMapControler.cs.meta:
+```
+fileFormatVersion: 2
+guid: 2ba52d36dadf9784b869f45575c17299```
+
+./Map/MapMode.cs:
+```
+using UnityEngine;
+using UnityEngine.UI;
+
+public class MapMode : MonoBehaviour
+{
+    public Camera MapCamera;
+    public RenderTexture MinimapTexture;
+    public RenderTexture FullmapTexture;
+
+    public GameObject MinimapUI;
+    public Slider slider;
+    
+    private void OnEnable()
+    {
+        MapCamera.targetTexture = FullmapTexture;
+        MapCamera.GetComponent<MinimapFollow>().enabled = false;
+        MinimapUI.SetActive(false);
+        slider.minValue = 2f;
+        slider.maxValue = 40f;
+        slider.value = MapCamera.orthographicSize;
+    }
+
+    private void Update()
+    {
+        MapCamera.orthographicSize = slider.value;
+    }
+
+    private void OnDisable()
+    {
+        if (MapCamera != null)
+        {
+            MapCamera.targetTexture = MinimapTexture;
+            MapCamera.GetComponent<MinimapFollow>().enabled = true;
+            MapCamera.orthographicSize = 8f;
+            MinimapUI.SetActive(true);
+        }
+    }
+}
+```
+
+./Map/MapMode.cs.meta:
+```
+fileFormatVersion: 2
+guid: b057068a894399c41bf179052416a1cc```
+
+./Map/MiniMapControl.cs:
+```
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class MiniMapControl : MonoBehaviour
+{
+    [SerializeField] private InputActionAsset actions;
+    private InputAction abilityChoiceActionPlayer;
+
+    [SerializeField] private GameObject MiniMapCanvas;
+
+    void Awake()
+    {
+        abilityChoiceActionPlayer = actions.FindAction("MiniMap");
+    }
+
+    void Update()
+    {
+        if (abilityChoiceActionPlayer == null) return;
+        
+        if (abilityChoiceActionPlayer.WasPressedThisFrame())
+        {
+            bool isActive = !MiniMapCanvas.activeSelf;;
+            MiniMapCanvas.SetActive(isActive);
+        }
+    }
+}
+```
+
+./Map/MiniMapControl.cs.meta:
+```
+fileFormatVersion: 2
+guid: 8ffc79fc93f7d914d9ca031184518ebf```
+
+./Map/SliderScroll.cs:
+```
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.InputSystem;
+
+public class SliderScroll : MonoBehaviour
+{
+    public float scrollSpeed = 0.1f;
+    private Slider slider;
+
+    void Awake()
+    {
+        slider = GetComponent<Slider>();
+    }
+
+    void Update()
+    {
+        if (Mouse.current == null) return;
+
+        float scroll = Mouse.current.scroll.ReadValue().y;
+
+        if (scroll != 0)
+        {
+            slider.value += scroll * scrollSpeed * Time.deltaTime;
+        }
+    }
+}
+```
+
+./Map/SliderScroll.cs.meta:
+```
+fileFormatVersion: 2
+guid: a04958c37a95cf241a84b8fe50dfedc2```
+
+./Map.meta:
+```
+fileFormatVersion: 2
+guid: 352ab2e0d2ec86041a1c6bac635fb3f5
+folderAsset: yes
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+```
+
 ./Menus/AttackSchemeHandle.cs:
 ```
 using System;
@@ -3600,6 +4072,7 @@ guid: a9cd6f87c1251c54ab9cfab65af3969e```
 ```
 using System;
 using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -3616,6 +4089,10 @@ public class ControlSchemesHandle : MonoBehaviour
 
     void Awake()
     {
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
+        if (ngoRunning) return;
+        
         if (PlayerPrefs.GetString("ControlScheme") == String.Empty ||
             PlayerPrefs.GetString("ControlScheme") == null) return;
         
@@ -3642,38 +4119,44 @@ public class ControlSchemesHandle : MonoBehaviour
 
     public void ChangeCurrentControlScheme(string scheme)
     {
-        if (scheme == "Keyboard")
-        {
-            PlayerPrefs.SetString("ControlScheme", scheme);
-            text.text = scheme;
-            if (player != null)
-            {
-                player.GetComponent<Movement>().enabled = true;
-                player.GetComponent<PlayerMouseControll>().enabled = false;
-                player.GetComponent<NavMeshAgent>().enabled = false;
-            }
-            controlsKeyboard.SetActive(true);
-            controlsMouse.SetActive(false);
-            
-            ChangeColors(next,20);
-            ChangeColors(previous,255);
-        }
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        player = GameObject.Find("Player");
 
-        if (scheme == "Mouse")
+        if (!ngoRunning)
         {
-            PlayerPrefs.SetString("ControlScheme", scheme);
-            text.text = scheme;
-            if (player != null)
+            if (scheme == "Keyboard")
             {
-                player.GetComponent<Movement>().enabled = false;
-                player.GetComponent<PlayerMouseControll>().enabled = true;
-                player.GetComponent<NavMeshAgent>().enabled = true;
-            }
-            controlsKeyboard.SetActive(false);
-            controlsMouse.SetActive(true);
+                PlayerPrefs.SetString("ControlScheme", scheme);
+                text.text = scheme;
+                if (player != null)
+                {
+                    player.GetComponent<Movement>().enabled = true;
+                    player.GetComponent<PlayerMouseControll>().enabled = false;
+                    player.GetComponent<NavMeshAgent>().enabled = false;
+                }
+                controlsKeyboard.SetActive(true);
+                controlsMouse.SetActive(false);
             
-            ChangeColors(previous, 20);
-            ChangeColors(next, 255);
+                ChangeColors(next,20);
+                ChangeColors(previous,255);
+            }
+
+            if (scheme == "Mouse")
+            {
+                PlayerPrefs.SetString("ControlScheme", scheme);
+                text.text = scheme;
+                if (player != null)
+                {
+                    player.GetComponent<Movement>().enabled = false;
+                    player.GetComponent<PlayerMouseControll>().enabled = true;
+                    player.GetComponent<NavMeshAgent>().enabled = true;
+                }
+                controlsKeyboard.SetActive(false);
+                controlsMouse.SetActive(true);
+            
+                ChangeColors(previous, 20);
+                ChangeColors(next, 255);
+            }
         }
     }
 
@@ -3694,6 +4177,7 @@ guid: cd26c20bb5ec53a4c98b71db39a6fa69```
 ./Menus/DefineClass.cs:
 ```
 using Unity.Cinemachine;
+using Unity.Netcode;
 using UnityEngine;
 
 public class DefineClass : MonoBehaviour
@@ -3702,12 +4186,15 @@ public class DefineClass : MonoBehaviour
     
     [SerializeField] private GameObject hunter;
     [SerializeField] private GameObject mage;
-    // [SerializeField] private GameObject knight;
     [SerializeField] private BaseStatistic CurrentStatistics;
 
     void Awake()
     {
-        GetCurrentClass();
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        if (!ngoRunning)
+        {
+            GetCurrentClass();
+        }
     }
     public void SetCurrentClass(string className)
     {
@@ -3725,28 +4212,16 @@ public class DefineClass : MonoBehaviour
                 hunter.SetActive(true);
                 mage.SetActive(false);
                 CurrentStatistics.characterStats = BaseStatistic.CharacterStats.Hunter;
-                // knight.SetActive(false);
-                cinemachine.Target.TrackingTarget = hunter.transform;
                 break;
             case "Mage":
                 if (mage == null) break;
                 mage.SetActive(true);
                 hunter.SetActive(false);
                 CurrentStatistics.characterStats = BaseStatistic.CharacterStats.Mage;
-                // knight.SetActive(false);
-                cinemachine.Target.TrackingTarget = mage.transform;
                 break;
-            // case "Knight":
-            //     if (knight == null) break;
-            //     knight.SetActive(true);
-            //     hunter.SetActive(false);
-            //     mage.SetActive(false);
-            //     cinemachine.Target.TrackingTarget = knight.transform;
-            //     break;
             default:
                 hunter.SetActive(false);
                 mage.SetActive(true);
-                // knight.SetActive(false);
                 break;
         }
     }
@@ -5405,6 +5880,53 @@ DefaultImporter:
   assetBundleVariant: 
 ```
 
+./Multiplayer/CameraBinder.cs:
+```
+using System;
+using System.Collections.Generic;
+using Unity.Cinemachine;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class CameraBinder : NetworkBehaviour
+{
+    [SerializeField] private CinemachineCamera cinemachineCam;
+
+    public override void OnNetworkSpawn()
+    {
+        if (!IsOwner) return;
+
+        if (cinemachineCam == null)
+            cinemachineCam = FindFirstObjectByType<CinemachineCamera>();
+
+        cinemachineCam.Target.TrackingTarget = transform;
+    }
+
+    public void Update()
+    {
+        NetworkManager.SceneManager.OnLoadEventCompleted += OnLoadEventCompleted;
+    }
+
+    private void OnLoadEventCompleted(string sceneName, LoadSceneMode mode,
+        List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
+    {
+        if (!IsOwner) return;
+
+        if (cinemachineCam == null)
+            cinemachineCam = FindFirstObjectByType<CinemachineCamera>();
+
+        cinemachineCam.Target.TrackingTarget = transform;
+        transform.position = Vector3.zero;
+    }
+}
+```
+
+./Multiplayer/CameraBinder.cs.meta:
+```
+fileFormatVersion: 2
+guid: f0400d80451e67049998266663a54d80```
+
 ./Multiplayer/Lobby/LobbyPlayerData.cs:
 ```
 using System;
@@ -5905,6 +6427,7 @@ guid: f534d101c007f5c4293523b75114fbb9```
 ./Multiplayer/NetworkFlowController.cs:
 ```
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -5958,7 +6481,6 @@ public class NetworkFlowController : NetworkBehaviour
         if (!NetworkManager.Singleton.IsHost) return;
         
         NetworkManager.Singleton.SceneManager.LoadScene(startingLocationScene, LoadSceneMode.Single);
-        
     }
 
 
@@ -5975,42 +6497,6 @@ public class NetworkFlowController : NetworkBehaviour
         SpawnAllPlayersInStartingLocation();
     }
 
-    // private void SpawnAllPlayersInStartingLocation()
-    // {
-    //     // In NGO, one PlayerObject per client. If you already have one, consider despawning first.
-    //     var clientIds = NetworkManager.Singleton.ConnectedClientsIds;
-    //
-    //     var spawnPoints = GameObject.FindGameObjectsWithTag(spawnPointTag);
-    //     int spawnIndex = 0;
-    //
-    //     foreach (var clientId in clientIds)
-    //     {
-    //         // If already has a player object, skip.
-    //         var existing = NetworkManager.Singleton.SpawnManager.GetPlayerNetworkObject(clientId);
-    //         if (existing != null)
-    //         {
-    //             // Optional: move to spawn point
-    //             var rb = existing.GetComponent<Rigidbody2D>();
-    //             if (rb != null && spawnPoints.Length > spawnIndex)
-    //                 rb.position = spawnPoints[spawnIndex].transform.position;
-    //             continue;
-    //         }
-    //
-    //         var classId = LobbySelectionManager.ClassId.Mage;
-    //         if (LobbySelectionManager.Instance != null &&
-    //             LobbySelectionManager.Instance.TryGetSelectedClass(clientId, out var selected))
-    //         {
-    //             classId = selected;
-    //         }
-    //
-    //         var prefab = GetPrefab(classId);
-    //         var spawnPos = spawnPoints.Length > 0 ? spawnPoints[spawnIndex % spawnPoints.Length].transform.position : Vector3.zero;
-    //         spawnIndex++;
-    //
-    //         var player = Instantiate(prefab, Vector3.zero, Quaternion.identity);
-    //         player.SpawnAsPlayerObject(clientId, destroyWithScene: true);
-    //     }
-    // }
     
     private void SpawnAllPlayersInStartingLocation()
     {
@@ -6050,6 +6536,7 @@ public class NetworkFlowController : NetworkBehaviour
 
             var playerObj = Instantiate(prefab, spawnPos, Quaternion.identity);
             playerObj.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+            playerObj.name = $"Player {clientId}";
             // Debug.Log($"Spawned {clientId} ({(LobbyPlayerData.ClassId)classId}) at {spawnPos}");
         }
     }
@@ -6101,16 +6588,22 @@ using UnityEngine.InputSystem;
 public class InputAssetControll : NetworkBehaviour
 {
     public InputActionAsset inputActions;
-    
-    public override void OnNetworkSpawn()
-    {
-        if (inputActions == null) return;
-        
-        inputActions = Instantiate(inputActions);
-
-        if (IsOwner) inputActions.FindActionMap("Player", true).Enable();
-        else inputActions.FindActionMap("Player", true).Disable();
-    }
+    private InputAction moveAction;
+    //
+    // public override void OnNetworkSpawn()
+    // {
+    //     if (inputActions == null) return;
+    //     
+    //     inputActions = Instantiate(inputActions);
+    //
+    //     if (IsOwner) inputActions.FindActionMap("Player", true).Enable();
+    //     else inputActions.FindActionMap("Player", true).Disable();
+    //     
+    //     moveAction = inputActions.FindAction("Move");
+    //     if (moveAction == null) return;
+    //     
+    //     moveAction.Enable();
+    // }
 }
 ```
 
@@ -6188,29 +6681,32 @@ public sealed class ServerMovementInput : NetworkBehaviour
 
     private Vector2 _serverMoveInput;
 
+    private InputActionAsset actionsInstance;
+
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         movement = GetComponent<Movement>();
-        if (inputActions != null) _move = inputActions.FindAction("Move");
     }
 
     public override void OnNetworkSpawn()
     {
-        if (IsOwner && _move != null) _move.Enable();
-        if (!IsOwner && _move != null) _move.Disable();
+        if (!IsOwner)
+        {
+            enabled = false;
+            return;
+        }
         
-        // if (!IsOwner) { enabled = false; return; } // don’t touch input for non-owners [file:149]
-        //
-        // var actionsInstance = Instantiate(inputActions);
-        // var move = actionsInstance.FindAction("Move", true);
-        // move.Enable();
+        actionsInstance = Instantiate(inputActions);
+        var map = actionsInstance.FindActionMap("Player", true);
+        map.Enable();
+        _move = actionsInstance.FindAction("Move", true);
+        // _move.Enable();
     }
 
     private void Update()
     {
         if (!IsOwner) return;
-        if (movement != null && !movement.enabled) return;
         if (_move == null) return;
 
         var v = _move.ReadValue<Vector2>();
@@ -6455,9 +6951,111 @@ MonoImporter:
   assetBundleVariant: 
 ```
 
+./Player/MiniMapFogRemover.cs:
+```
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using System.Collections.Generic;
+
+public class MiniMapFogRemover : MonoBehaviour
+{
+    public Tilemap fogTilemap;
+    public int revealRadius = 3;
+
+    //public TileBase mid;
+
+    private HashSet<Vector3Int> discovered = new HashSet<Vector3Int>();
+
+    void LateUpdate()
+    {
+        fogTilemap = GameObject.Find("FogOfWar").GetComponent<Tilemap>();
+        if (fogTilemap is null) return;
+        fogRemover();
+    }
+
+    void fogRemover()
+    {
+        Vector3Int playerCell = fogTilemap.WorldToCell(transform.position);
+        
+        for (int x = -revealRadius; x <= revealRadius; x++)
+        {
+            for (int y = -revealRadius; y <= revealRadius; y++)
+            {
+                Vector3Int cell = new Vector3Int(playerCell.x + x, playerCell.y + y, 0);
+
+                int dist = Mathf.Max(Mathf.Abs(x), Mathf.Abs(y));
+                
+                if (dist < revealRadius)
+                {
+                    fogTilemap.SetTile(cell, null);
+                    discovered.Add(cell);
+                }
+                else if (!discovered.Contains(cell))
+                {
+                    fogTilemap.SetTile(cell, null);
+                }
+            }
+        }
+    }
+}
+```
+
+./Player/MiniMapFogRemover.cs.meta:
+```
+fileFormatVersion: 2
+guid: ab063fe0304c9984b8854add90263d99```
+
+./Player/MinimapFollow.cs:
+```
+using System;
+using UnityEngine;
+
+public class MinimapFollow : MonoBehaviour
+{
+    public Transform Hunter;
+    public Transform Mage;
+    private Transform player;
+
+    private void Start()
+    {
+        if (GameObject.FindGameObjectWithTag("Hunter") != null) Hunter = GameObject.FindGameObjectWithTag("Hunter").transform;
+        
+        if (GameObject.FindGameObjectWithTag("Mage") != null) Mage = GameObject.FindGameObjectWithTag("Mage").transform;
+        
+        if (Hunter is not null && Hunter.gameObject.activeInHierarchy)
+        {
+            player = Hunter;
+        }
+        else if (Mage is not null && Mage.gameObject.activeInHierarchy)
+        {
+            player = Mage;
+        }
+        else
+        {
+            Debug.LogWarning("brak gracza");
+        }
+    }
+
+    void LateUpdate()
+    {
+        transform.position = new Vector3(
+            player.position.x,
+            player.position.y,
+            transform.position.z
+        );
+    }
+}
+```
+
+./Player/MinimapFollow.cs.meta:
+```
+fileFormatVersion: 2
+guid: 32662aab0187a1e42b40ae2a48388eed```
+
 ./Player/Player.cs:
 ```
 using System;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -6473,26 +7071,45 @@ public class Player : MonoBehaviour
     
     void Awake()
     {
+        var netObj = GetComponent<NetworkObject>();
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
         if (String.IsNullOrEmpty(PlayerPrefs.GetString("ControlScheme")))
         {
             Debug.LogError("Control scheme not found, setting default.");
             PlayerPrefs.SetString("ControlScheme", "Keyboard");
             return;
         }
+
+        if (ngoRunning)
+        {
+            string m_MouseControlled = PlayerPrefs.GetString("ControlScheme");
+            // if (m_MouseControlled == "Mouse")
+            // {
+            //     GetComponent<Movement>().enabled = false;
+            //     GetComponent<PlayerMouseControll>().enabled = true;
+            //     GetComponent<NavMeshAgent>().enabled = true;
+            // }
+            // else if (m_MouseControlled == "Keyboard")
+            // {
+            //     GetComponent<Movement>().enabled = true;
+            //     GetComponent<PlayerMouseControll>().enabled = false;
+            //     GetComponent<NavMeshAgent>().enabled = false;
+            // }
+            if (NetworkManager.Singleton.IsServer)
+            {
+                GetComponent<Movement>().enabled = true;
+                GetComponent<PlayerMouseControll>().enabled = false;
+                GetComponent<NavMeshAgent>().enabled = false;
+            }
+            
+            if (!netObj.IsOwner)
+            {
+                // GetComponent<PlayerMouseControll>().enabled = true;
+            }
+        }
         
-        string m_MouseControlled = PlayerPrefs.GetString("ControlScheme");
-        if (m_MouseControlled == "Mouse")
-        {
-            GetComponent<Movement>().enabled = false;
-            GetComponent<PlayerMouseControll>().enabled = true;
-            GetComponent<NavMeshAgent>().enabled = true;
-        }
-        else if (m_MouseControlled == "Keyboard")
-        {
-            GetComponent<Movement>().enabled = true;
-            GetComponent<PlayerMouseControll>().enabled = false;
-            GetComponent<NavMeshAgent>().enabled = false;
-        }
+        
         
         if (String.IsNullOrEmpty(PlayerPrefs.GetString("AttackScheme")))
         {
@@ -6939,10 +7556,7 @@ public class Movement : MonoBehaviour
         
         if (inputActions == null) return;
         
-        moveAction = inputActions.FindAction("Move");
-        if (moveAction == null) return;
-        
-        moveAction.Enable();
+        moveAction = inputActions.FindAction("Move", true);
         
         m_rb = GetComponent<Rigidbody2D>();
         currentMovespeed = basicMovespeed;
@@ -6969,64 +7583,83 @@ public class Movement : MonoBehaviour
     
     private void FixedUpdate()
     {
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
         Vector2 moveValue;
-        if (!NetActive)
+        if (!ngoRunning)
         {
             moveValue = moveAction.ReadValue<Vector2>();
             
             switch (state)
             {
                 case State.Normal:
-                    AnimationControll(moveValue);
+                    AnimationControll(moveValue, false);
                     m_rb.linearVelocity = moveValue.normalized * currentMovespeed;
                     break;
                 case State.Dashing:
-                    AnimationControll(moveValue);
+                    AnimationControll(moveValue, false);
                     m_rb.linearVelocity = moveValue.normalized * dashSpeed;
                     break;
             }
         }
-        
-        if (!IsNetServer) return;
-        
-        moveValue = serverMoveInput;
-        
-        switch (state)
+        else
         {
-            case State.Normal:
-                AnimationControll(moveValue);
-                m_rb.linearVelocity = moveValue.normalized * currentMovespeed;
-                break;
-            case State.Dashing:
-                AnimationControll(moveValue);
-                m_rb.linearVelocity = moveValue.normalized * dashSpeed;
-                break;
+            if (!IsNetServer) return;
+            moveValue = serverMoveInput;
+            switch (state)
+            {
+                case State.Normal:
+                    AnimationControll(moveValue, true);
+                    m_rb.linearVelocity = moveValue.normalized * currentMovespeed;
+                    break;
+                case State.Dashing:
+                    AnimationControll(moveValue, true);
+                    m_rb.linearVelocity = moveValue.normalized * dashSpeed;
+                    break;
+            }
         }
-        
     }
 
-    private void AnimationControll(Vector2 moveValue)
+    private void AnimationControll(Vector2 moveValue, bool ngoRunning)
     {
-        if (moveValue.x == 0 && moveValue.y == 0)
+        if (ngoRunning)
         {
-            anim.SetBool("isMoving", false);
+            Vector2 dir = moveValue.normalized;
+            anim.SetBool("isMoving", moveValue.sqrMagnitude > 0.0001f);
+
+            if (moveValue.sqrMagnitude > 0.0001f) {
+                anim.SetFloat("moveX", dir.x);
+                anim.SetFloat("moveY", dir.y);
+            } 
         }
         else
         {
-            anim.SetBool("isMoving", true);
+            if (moveValue.x == 0 && moveValue.y == 0)
+            {
+                anim.SetBool("isMoving", false);
+            }
+            else
+            {
+                anim.SetBool("isMoving", true);
+            }
+            
+            anim.SetFloat("moveX", math.abs(moveValue.x));
+            if (moveValue.x > 0)
+            {
+                // var x = transform.localScale;
+                // x.x = -1;
+                // transform.localScale = x;
+                sr.flipX = true;
+            }
+            else if (moveValue.x < 0)
+            {
+                // var x = transform.localScale;
+                // x.x = 1;
+                // transform.localScale = x;
+                sr.flipX = false;
+            }
+            anim.SetFloat("moveY",moveValue.y);
         }
-        anim.SetFloat("moveX", math.abs(moveValue.x));
-        if (moveValue.x > 0)
-        {
-            sr.flipX = true;
-        }
-        else if (moveValue.x < 0)
-        {
-            sr.flipX = false;
-        }
-        
-
-        anim.SetFloat("moveY",moveValue.y);
     }
     
     public void ServerSetMoveInput(Vector2 v)   // add
@@ -7189,6 +7822,63 @@ DefaultImporter:
   assetBundleVariant: 
 ```
 
+./proceduralGeneration/FogGenerator.cs:
+```
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+public class FogGenerator : MonoBehaviour
+{
+    public Tilemap fogTilemap;
+    public TileBase fogTile;
+
+    public int width = 32;
+    public int height = 32;
+
+    public Vector3Int startPosition = Vector3Int.zero;
+    public Transform pointer;
+
+    void Start()
+    {
+        pointer.transform.position = startPosition;
+        GenerateFloorFast();
+    }
+
+    void GenerateFloorFast()
+    {
+        BoundsInt bounds = new BoundsInt(
+            startPosition,
+            new Vector3Int(width, height, 1)
+        );
+
+        TileBase[] tiles = new TileBase[width * height];
+
+        for (int i = 0; i < tiles.Length; i++)
+        {
+            tiles[i] = fogTile;
+        }
+
+        fogTilemap.SetTilesBlock(bounds, tiles);
+    }
+}```
+
+./proceduralGeneration/FogGenerator.cs.meta:
+```
+fileFormatVersion: 2
+guid: b8f390bf9b9221b42ace415cd86459f3```
+
+./proceduralGeneration.meta:
+```
+fileFormatVersion: 2
+guid: bc3d5a5beb943734ca0ae8c3d91498cf
+folderAsset: yes
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+```
+
 ./Projectile/Arrow Projectiles/ArrowProjectile.cs:
 ```
 using UnityEngine;
@@ -7226,7 +7916,6 @@ public class ArrowProjectile : MonoBehaviour
         boxCollider.enabled = true;
         //direction = direction.normalized;
     }
-    
 }
 ```
 
@@ -7362,6 +8051,7 @@ public class BaseArrowDamage : MonoBehaviour
     private int enemyLayer = 7;
     [SerializeField] private BaseStatistic CurrentStatistics;
     public int baseDamage = 10;
+    public float critMultiplier = 1.5f;
     public AttackStats.AttackEffectType effects;
     public AttackStats.DamageType DamageTypeScale;
     
@@ -7373,7 +8063,7 @@ public class BaseArrowDamage : MonoBehaviour
     {
         return new AttackStats.AttackData()
         {
-            damage = baseDamage + (baseDamage * (DamageTypeScale == AttackStats.DamageType.Inteligent ? CurrentStatistics.baseInt : CurrentStatistics.baseDex)/5),
+            damage = DamageCalculation(),
             effects = effects,
             DamageTypeScale = DamageTypeScale
         };
@@ -7384,11 +8074,37 @@ public class BaseArrowDamage : MonoBehaviour
         if (other.gameObject.layer == enemyLayer)
         {
             IDamageable enemy = other.gameObject.GetComponent<IDamageable>();
-            enemy.TakeHit(ArrowDamage());
+            var damageData = ArrowDamage();
+            if (isCriticalHit())
+                damageData.damage = (int)(baseDamage * critMultiplier);
+            enemy.TakeHit(damageData);
+            Debug.Log(damageData.damage);
         }
         gameObject.SetActive(false);
         boxCollider.enabled = false;
-        //Debug.Log(other.gameObject.layer);
+    }
+
+    private int DamageCalculation()
+    {
+        int damageScale;
+        switch (DamageTypeScale)
+        {
+            case AttackStats.DamageType.Inteligent:
+                damageScale = CurrentStatistics.baseInt;
+                break;
+            case AttackStats.DamageType.Dexterity:
+                damageScale = CurrentStatistics.baseDex;
+                break;
+            default:
+                damageScale = 1;
+                break;
+        }
+        return baseDamage + (baseDamage * damageScale)/5;
+    }
+
+    private bool isCriticalHit()
+    {
+        return Random.value*10 <= CurrentStatistics.BaseCrit;
     }
 }
 ```
@@ -7662,7 +8378,7 @@ public class MagicalProjectile : MonoBehaviour
         gameObject.GetComponent<Animator>().SetTrigger("Hit");
         transform.position = other.contacts[0].point;
         moving = false;
-        // Debug.Log("Trafienie przeciwnika");
+        //Debug.Log("Trafienie przeciwnika");
     }
 
     public void DestroyMagicalProjectile()
@@ -8103,7 +8819,7 @@ public class CurrentStatsManager : MonoBehaviour
             CurrentStatistics.baseStr = BaseStatistic.baseStr;
             CurrentStatistics.baseDex = BaseStatistic.baseDex;
             CurrentStatistics.baseInt = BaseStatistic.baseInt;
-            CurrentStatistics.BasePen = BaseStatistic.BasePen;
+            CurrentStatistics.BaseCrit = BaseStatistic.BaseCrit;
         }
         else
         {
@@ -8113,7 +8829,7 @@ public class CurrentStatsManager : MonoBehaviour
             CurrentStatistics.baseStr = stats.bonusStr;
             CurrentStatistics.baseDex = stats.bonusDex;
             CurrentStatistics.baseInt = stats.bonusInt;
-            CurrentStatistics.BasePen = stats.bonusPen;
+            CurrentStatistics.BaseCrit = stats.bonusCrit;
         }
     }
 }
@@ -8183,6 +8899,7 @@ NativeFormatImporter:
 ./Statistics/MikiStatSystem(NazwaDoZmiany)/BaseStatistic.cs:
 ```
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "BaseStatistic", menuName = "Scriptable Objects/BaseStatistic")]
 public class BaseStatistic : ScriptableObject
@@ -8199,7 +8916,8 @@ public class BaseStatistic : ScriptableObject
     public int baseStr = 5;
     public int baseDex = 5;
     public int baseInt = 5;
-    public int BasePen = 5;
+    [FormerlySerializedAs("BasePen")]
+    public int BaseCrit = 5;
     
 }
 ```
@@ -8449,7 +9167,7 @@ public class StatsDisplay : MonoBehaviour
     [SerializeField] private TMP_Text strText;
     [SerializeField] private TMP_Text dexText;
     [SerializeField] private TMP_Text intText;
-    [SerializeField] private TMP_Text penText;
+    [SerializeField] private TMP_Text critText;
 
     private void OnEnable()
     {
@@ -8457,7 +9175,7 @@ public class StatsDisplay : MonoBehaviour
         strText.text = $"Strength:\t   {stats.baseStr}";
         dexText.text = $"Dexterity:\t   {stats.baseDex}";
         intText.text = $"Intelligence:\t   {stats.baseInt}";
-        penText.text = $"Penetration:\t   {stats.BasePen}";
+        critText.text = $"Crit Chance:\t   {stats.BaseCrit * 10}";
     }
 }
 ```
@@ -8572,10 +9290,10 @@ public class UpgradeManager : MonoBehaviour
         int availablePoints = playerExperience.abilityPoints;
         int remainingSlots = 13 - usedPoints;
         
-        int displayPoints = Mathf.Min(availablePoints, remainingSlots);
-        displayPoints = Mathf.Max(0, displayPoints);
-        
-        AvailablePoint.text = displayPoints.ToString();
+        //int displayPoints = Mathf.Min(availablePoints, remainingSlots);
+        //displayPoints = Mathf.Max(0, displayPoints);
+        //AvailablePoint.text = displayPoints.ToString();
+        AvailablePoint.text = availablePoints > 8 ? remainingSlots.ToString() : availablePoints.ToString();
     }
 
     private void InitializeStats()
@@ -8592,7 +9310,7 @@ public class UpgradeManager : MonoBehaviour
             stats.bonusStr = 0;
             stats.bonusDex = 0;
             stats.bonusInt = 0;
-            stats.bonusPen = 0;
+            stats.bonusCrit = 0;
             stats.MaxPoint = 5;
         }
         
@@ -8600,13 +9318,13 @@ public class UpgradeManager : MonoBehaviour
         StartStats[1] = BaseStatistic.baseStr + stats.bonusStr;
         StartStats[2] = BaseStatistic.baseDex + stats.bonusDex;
         StartStats[3] = BaseStatistic.baseInt + stats.bonusInt;
-        StartStats[4] = BaseStatistic.BasePen + stats.bonusPen;
+        StartStats[4] = BaseStatistic.BaseCrit + stats.bonusCrit;
     
         CurrentStatistics.baseVit = BaseStatistic.baseVit + stats.bonusVit;
         CurrentStatistics.baseStr = BaseStatistic.baseStr + stats.bonusStr;
         CurrentStatistics.baseDex = BaseStatistic.baseDex + stats.bonusDex;
         CurrentStatistics.baseInt = BaseStatistic.baseInt + stats.bonusInt;
-        CurrentStatistics.BasePen = BaseStatistic.BasePen + stats.bonusPen;
+        CurrentStatistics.BaseCrit = BaseStatistic.BaseCrit + stats.bonusCrit;
     
         UpdateUI();
         isInitialized = true;
@@ -8679,8 +9397,8 @@ public class UpgradeManager : MonoBehaviour
                 StartStats[3]++;
                 break;
             case 4:
-                stats.bonusPen++;
-                CurrentStatistics.BasePen++;
+                stats.bonusCrit++;
+                CurrentStatistics.BaseCrit++;
                 StartStats[4]++;
                 break;
         }
@@ -8728,8 +9446,8 @@ public class UpgradeManager : MonoBehaviour
                 StartStats[3]--;
                 break;
             case 4:
-                stats.bonusPen--;
-                CurrentStatistics.BasePen--;
+                stats.bonusCrit--;
+                CurrentStatistics.BaseCrit--;
                 StartStats[4]--;
                 break;
         }
@@ -8752,11 +9470,9 @@ public class UpgradeManager : MonoBehaviour
     {
         if (!isInitialized || playerExperience == null) return;
     
-        int bonusPoints = stats.bonusVit + stats.bonusStr + stats.bonusDex + stats.bonusInt + stats.bonusPen;
-        if (bonusPoints > 0)
-        {
-            playerExperience.abilityPoints += bonusPoints;
-        }
+        int bonusPoints = stats.bonusVit + stats.bonusStr + stats.bonusDex + stats.bonusInt + stats.bonusCrit;
+
+        playerExperience.abilityPoints += bonusPoints;
     
         foreach (var panel in Panels)
         {
@@ -8783,7 +9499,7 @@ public class PlayerStats
     public int bonusStr = 0;
     public int bonusDex = 0;
     public int bonusInt = 0;
-    public int bonusPen = 0;
+    public int bonusCrit = 0;
     public int MaxPoint = 5;
 }```
 

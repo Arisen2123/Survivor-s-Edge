@@ -10,7 +10,7 @@ public class StatsDisplay : MonoBehaviour
     [SerializeField] private TMP_Text strText;
     [SerializeField] private TMP_Text dexText;
     [SerializeField] private TMP_Text intText;
-    [SerializeField] private TMP_Text penText;
+    [SerializeField] private TMP_Text critText;
 
     private void OnEnable()
     {
@@ -18,6 +18,6 @@ public class StatsDisplay : MonoBehaviour
         strText.text = $"Strength:\t   {stats.baseStr}";
         dexText.text = $"Dexterity:\t   {stats.baseDex}";
         intText.text = $"Intelligence:\t   {stats.baseInt}";
-        penText.text = $"Penetration:\t   {stats.BasePen}";
+        critText.text = $"Crit Chance:\t   {stats.BaseCrit * 10}";
     }
 }
