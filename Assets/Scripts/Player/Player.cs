@@ -52,6 +52,11 @@ public class Player : MonoBehaviour
                 // GetComponent<PlayerMouseControll>().enabled = true;
             }
         }
+        else
+        {
+            ResourceLevel = Instantiate(HUDPrefab);
+            ResourceLevel.character = this;
+        }
         
         
         
@@ -73,9 +78,6 @@ public class Player : MonoBehaviour
             GetComponent<MouseAttack>().enabled = false;
             GetComponent<AutoAttack>().enabled = true;
         }
-        
-        ResourceLevel = Instantiate(HUDPrefab);
-        ResourceLevel.character = this;
     }
 
     public void AddHealth(float amount)

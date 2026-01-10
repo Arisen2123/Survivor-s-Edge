@@ -4659,7 +4659,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaidReadyZone
   ShowTopMostFoldoutHeaderGroup: 1
-  raidSceneName: SampleScene
+  raidSceneName: MultiplayerRaid
   countdownDuration: 3
   TimeRemaining:
     m_InternalValue: 0

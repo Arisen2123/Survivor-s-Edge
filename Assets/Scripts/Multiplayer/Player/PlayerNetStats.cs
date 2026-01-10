@@ -3,21 +3,41 @@ using UnityEngine;
 
 public class PlayerNetStats : NetworkBehaviour
 {
+    [Header("HUD stats")]
     public NetworkVariable<int> Health = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<int> MaxHealth = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<int> Mana = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<int> MaxMana = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> Experience = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> MaxExperience = new(writePerm: NetworkVariableWritePermission.Server);
+    
+    [Header("Other stats")]
+    public NetworkVariable<int> Level = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> AbilityPoints = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> Strength = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> Vitality = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> Agility = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> Intelligence = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> CriticalChance = new(writePerm: NetworkVariableWritePermission.Server);
+    
+    public NetworkVariable<bool> Initialized =
+        new(writePerm: NetworkVariableWritePermission.Server);
 
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
+        
+        if (Initialized.Value) return;
+        Initialized.Value = true;
+        
+        MaxHealth.Value = 100 + (int)(Vitality.Value * 0.1f);
+        MaxMana.Value = 100 + (int)(Intelligence.Value * 0.1f);
 
-        // Set defaults (replace with your stat calc).
-        if (MaxHealth.Value <= 0) MaxHealth.Value = 100;
-        if (MaxMana.Value <= 0) MaxMana.Value = 100;
+        Health.Value = MaxHealth.Value;
+        Mana.Value = MaxMana.Value;
 
-        if (Health.Value <= 0) Health.Value = MaxHealth.Value;
-        if (Mana.Value <= 0) Mana.Value = MaxMana.Value;
+        Level.Value = 1;
+        MaxExperience.Value = 100;
     }
 
     public void ServerApplyDamage(int amount)
@@ -38,5 +58,25 @@ public class PlayerNetStats : NetworkBehaviour
         if (Mana.Value < cost) return false;
         Mana.Value -= cost;
         return true;
+    }
+    
+    public void ServerAddMana(int amount)
+    {
+        if (!IsServer) return;
+        Mana.Value = Mathf.Min(MaxMana.Value, Mana.Value + amount);
+    }
+
+    public void ServerAddXp(int amount)
+    {
+        if (!IsServer) return;
+        Experience.Value += amount;
+
+        while (Experience.Value >= MaxExperience.Value)
+        {
+            Experience.Value -= MaxExperience.Value;
+            Level.Value += 1;
+            AbilityPoints.Value += 1;
+            MaxExperience.Value = Mathf.RoundToInt(MaxExperience.Value * 1.2f);
+        }
     }
 }

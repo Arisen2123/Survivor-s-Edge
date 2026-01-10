@@ -32,6 +32,7 @@ GameObject:
   - component: {fileID: 4638003426169220347}
   - component: {fileID: -7886038100967832763}
   - component: {fileID: 344450441348169875}
+  - component: {fileID: 8054386328550660946}
   m_Layer: 10
   m_Name: Player - Multiplayer (Hunter)
   m_TagString: Hunter
@@ -429,7 +430,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  target: {fileID: 0}
   anim: {fileID: 1369466086736981531}
   SpecialArrows: []
   fireArrowsHolder: {fileID: 0}
@@ -596,6 +596,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraBinder
   ShowTopMostFoldoutHeaderGroup: 1
   cinemachineCam: {fileID: 0}
+--- !u!114 &8054386328550660946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70d7724de72d2f94aa9b95c048a7f900, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiplayerHUDSpawner
+  ShowTopMostFoldoutHeaderGroup: 1
+  hudNetPrefab: {fileID: 2843847617823489133, guid: 0a82c798fbd94704f9da3f6ac816d85d, type: 3}
 --- !u!1 &6544355497905928960
 GameObject:
   m_ObjectHideFlags: 0

@@ -41,11 +41,11 @@ public class MouseAttack : MonoBehaviour
                     if (distance <= attackRange && HasLineOfSight(transform.position, worldPosition))
                     {
                         Attack(worldPosition);
-                        EnemyPointer.transform.position = worldPosition;
+                        // EnemyPointer.transform.position = worldPosition;
+                        ProjectileControl.target = worldPosition;
                     }
                 }
             }
-            
         }
         cooldownTimer += Time.deltaTime;
     }

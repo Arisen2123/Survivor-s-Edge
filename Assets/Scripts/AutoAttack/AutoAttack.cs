@@ -38,7 +38,8 @@ public class AutoAttack : MonoBehaviour
                     target = enemy.transform.position;
                 }
             }
-            EnemyPointer.transform.position = target;
+            // EnemyPointer.transform.position = target;
+            ProjectileControl.target = target;
             if (anim.GetBool("isAttack") == false && anim.GetBool("isMoving") == false && cooldownTimer > coolDownAttack)
             {
                 AttackPos(EnemyPointer.transform.position);

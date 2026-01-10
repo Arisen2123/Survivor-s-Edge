@@ -49,7 +49,7 @@ public class ControlSchemesHandle : MonoBehaviour
     {
         bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
         player = GameObject.Find("Player");
-
+        
         if (!ngoRunning)
         {
             if (scheme == "Keyboard")
@@ -85,6 +85,11 @@ public class ControlSchemesHandle : MonoBehaviour
                 ChangeColors(previous, 20);
                 ChangeColors(next, 255);
             }
+        }
+        else
+        {
+            ChangeColors(previous, 20);
+            ChangeColors(next, 20);
         }
     }
 

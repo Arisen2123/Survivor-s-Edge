@@ -14,7 +14,7 @@ public sealed class UnlockBasicAbilities : MonoBehaviour
 
     void Awake()
     {
-        if (mageAbilities == null && hunterAbilities) return;
+        if (mageAbilities == null || hunterAbilities == null) return;
         
         currentClass = PlayerPrefs.GetString("CurrentClass");
 

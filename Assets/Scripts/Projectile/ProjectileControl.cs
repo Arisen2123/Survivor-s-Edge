@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public class ProjectileControl : MonoBehaviour
 {
     [SerializeField] private GameObject[] projectiles;
-    [SerializeField] private Transform target;
+    public static Vector3 target;
     [SerializeField] private Animator anim;
     [SerializeField] public List<GameObject> SpecialArrows;
     [SerializeField] private GameObject fireArrowsHolder;
@@ -14,17 +14,17 @@ public class ProjectileControl : MonoBehaviour
     public int SpecialArrowsNumber = 0;
     public void ArrowShoot()
     {
-        if(SpecialArrowsNumber == 0) projectiles[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target.transform.position, transform.position);
+        if(SpecialArrowsNumber == 0) projectiles[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
         else
         {
-            SpecialArrows[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target.transform.position, transform.position);
+            SpecialArrows[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
             SpecialArrowsNumber--;
         }
     }
     
     public void MagicShoot()
     {
-        projectiles[GetProjectile()].GetComponent<MagicalProjectile>().SetDirection(target.transform.position, transform.position);
+        projectiles[GetProjectile()].GetComponent<MagicalProjectile>().SetDirection(target, transform.position);
     }
 
     private int GetProjectile()

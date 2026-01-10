@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using Unity.Netcode;
 using UnityEngine;
 
 public class SaveAllToFile : MonoBehaviour
@@ -21,6 +22,10 @@ public class SaveAllToFile : MonoBehaviour
 
     public void SaveAll()
     {
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
+        if (ngoRunning) return;
+        
         if (objectsToSave == null || objectsToSave.Count == 0 && runtimeData.entries.Count == 0) return;
 
         SaveDataWrapper wrapper = new SaveDataWrapper();
@@ -52,6 +57,10 @@ public class SaveAllToFile : MonoBehaviour
     
     public void LoadAll()
     {
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
+        if (ngoRunning) return;
+        
         runtimeData.entries.Clear();
         
         if (!File.Exists(path))
@@ -88,6 +97,10 @@ public class SaveAllToFile : MonoBehaviour
 
     public void SaveSpecificData<T>(string dataName, T data)
     {
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
+        if (ngoRunning) return;
+        
         string jsonData = JsonUtility.ToJson(data, true);
         
         var existingEntry = runtimeData.entries.Find(e => e.objectName == dataName);

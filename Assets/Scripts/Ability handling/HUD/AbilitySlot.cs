@@ -20,8 +20,11 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
 
     private void OnEnable()
     {
-        player = GameObject.Find("Player *").GetComponent<Player>();
-        abilityHolder = GameObject.Find("Player *").GetComponent<AbilityHolder>();
+        var playerGO = GameObject.FindGameObjectWithTag("Hunter");
+        if (playerGO == null)  playerGO = GameObject.FindGameObjectWithTag("Mage");
+        
+        player = playerGO.GetComponent<Player>();
+        abilityHolder = playerGO.GetComponent<AbilityHolder>();
         slotNumber = int.Parse(gameObject.name.Split(" ")[2]);
     }
 
@@ -29,8 +32,10 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
     {
         if (player == null)
         {
-            player = GameObject.Find("Player *").GetComponent<Player>();
-            abilityHolder = GameObject.Find("Player *").GetComponent<AbilityHolder>();
+            var playerGO = GameObject.FindGameObjectWithTag("Hunter");
+            if (playerGO == null)  playerGO = GameObject.FindGameObjectWithTag("Mage");
+            player = playerGO.GetComponent<Player>();
+            abilityHolder = playerGO.GetComponent<AbilityHolder>();
             slotNumber = int.Parse(gameObject.name.Split(" ")[2]);
         }
         
