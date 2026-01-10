@@ -71,24 +71,35 @@ public class Homing : MonoBehaviour
 
   public void AcquireTarget()
   {
-    rb = gameObject.GetComponent<Rigidbody2D>();
+    // rb = gameObject.GetComponent<Rigidbody2D>();
+    //
+    // Collider2D[] targets = Physics2D.OverlapCircleAll(rb.position, detectionRange, enemyLayer);
+    // Transform closestTarget = null;
+    // float closestDistance = float.MaxValue;
+    //
+    // for (int i = 0; i < targets.Length; i++)
+    // {
+    //   Transform target = targets[i].transform;
+    //   if (target == transform) continue;
+    //   float sqr = ((Vector2)target.position - rb.position).sqrMagnitude;
+    //   if (sqr < closestDistance)
+    //   {
+    //     closestDistance = sqr;
+    //     closestTarget = target;
+    //   }
+    // }
+    // target = closestTarget;
     
-    Collider2D[] targets = Physics2D.OverlapCircleAll(rb.position, detectionRange, enemyLayer);
-    Transform closestTarget = null;
-    float closestDistance = float.MaxValue;
+    rb =  GetComponent<Rigidbody2D>();
 
-    for (int i = 0; i < targets.Length; i++)
+    if (HomingTargeting.TryGetClosestTarget(rb.position, detectionRange, enemyLayer, transform, out var t))
     {
-      Transform target = targets[i].transform;
-      if (target == transform) continue;
-      float sqr = ((Vector2)target.position - rb.position).sqrMagnitude;
-      if (sqr < closestDistance)
-      {
-        closestDistance = sqr;
-        closestTarget = target;
-      }
+      target = t;
     }
-    target = closestTarget;
+    else
+    {
+      target = null;
+    }
   }
 
   public bool CheckTarget()

@@ -28,9 +28,7 @@ public class ResourceLevelNet : MonoBehaviour
 
     public void TryBindLocalPlayer()
     {
-        Debug.Log("TryBindLocalPlayer");
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening) return;
-        Debug.Log("TryBindLocalPlayer has started");
 
         var localClient = NetworkManager.Singleton.LocalClient;
         if (localClient == null || localClient.PlayerObject == null)
@@ -87,7 +85,7 @@ public class ResourceLevelNet : MonoBehaviour
         RefreshMana();
         RefreshHealth();
         RefreshExperience();
-        Invoke("RefreshAll", 0f);
+        Invoke("RefreshAllDelayed", 0f);
     }
 
     private void RefreshAllDelayed()
@@ -115,8 +113,6 @@ public class ResourceLevelNet : MonoBehaviour
         int hp  = playerNetStats.Health.Value;
         int max = Mathf.Max(1, playerNetStats.MaxHealth.Value);
         
-        Debug.Log($"{hp} / {max}");
-        
         if (healthMask != null) healthMask.fillAmount = (float)hp / max;
         if (healthText != null) healthText.text = $"{hp} / {max}";
     }
@@ -127,8 +123,6 @@ public class ResourceLevelNet : MonoBehaviour
         
         int exp = playerNetStats.Experience.Value;
         int max = Mathf.Max(1, playerNetStats.MaxExperience.Value);
-        
-        Debug.Log($"{exp} / {max}");
         
         if (experienceMask != null) experienceMask.fillAmount = (float)exp / max;
         if (experienceText != null) experienceText.text = $"{exp} / {max}";

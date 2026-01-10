@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -45,13 +46,25 @@ public class ShowTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         {
             abilityHolder = GetComponent<AbilitySlot>().abilityHolder;
             slotNumber = GetComponent<AbilitySlot>().slotNumber;
-            if (abilityHolder == null || slotNumber == null) return;
             
-            if (abilityHolder.m_abilities.abilities[slotNumber - 1] != null)
+            bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+            if (ngoRunning && abilityHolder != null && abilityHolder.abilityDb != null)
+            {
+                var po = NetworkManager.Singleton.LocalClient.PlayerObject;
+                var netAbilities = po != null ? po.GetComponent<PlayerNetAbilities>() : null;
+
+                int slotIndex = slotNumber - 1;
+                int abilityId = netAbilities != null ? netAbilities.GetSlot(slotIndex) : 0;
+                ability = abilityId == 0 ? null : abilityHolder.abilityDb.GetAbility(abilityId);
+                return;
+            }
+            
+            //SP fallback
+            if (abilityHolder != null && abilityHolder.m_abilities != null &&
+                slotNumber - 1 >= 0 && slotNumber - 1 < abilityHolder.m_abilities.abilities.Count)
             {
                 ability = abilityHolder.m_abilities.abilities[slotNumber - 1];
             }
-            // ability = GetComponent<AbilitySlot>().newAbility;
         }
         else if (GetComponent<UnlockSlot>() != null)
         {

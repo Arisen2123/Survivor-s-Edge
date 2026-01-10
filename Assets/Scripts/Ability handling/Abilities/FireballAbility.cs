@@ -28,4 +28,14 @@ public class FireballAbility : Ability
         
     }
 
+    public override bool CanActivate(GameObject parent)
+    {
+        if (fireballPrefab == null) return false;
+        
+        var homing = fireballPrefab.GetComponent<Homing>();
+        if (homing == null) return false;
+
+        return HomingTargeting.TryGetClosestTarget(parent.transform.position, homing.detectionRange, homing.enemyLayer,
+            parent.transform, out _);
+    }
 }

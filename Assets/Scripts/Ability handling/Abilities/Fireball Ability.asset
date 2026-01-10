@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dedb92db3eb738043809ec4948a2176f, type: 3}
   m_Name: Fireball Ability
   m_EditorClassIdentifier: Assembly-CSharp::FireballAbility
+  abilityId: 5
   name: Fireball
   icon: {fileID: 21300000, guid: 447a3de3e3f0dc54aaa942d7c48e9f90, type: 3}
   description: Fires a fireball with a homing effect on the nearest enemy

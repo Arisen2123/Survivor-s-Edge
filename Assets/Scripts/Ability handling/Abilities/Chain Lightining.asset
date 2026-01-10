@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85dc43571fda5f448be1a505d7045e83, type: 3}
   m_Name: Chain Lightining
   m_EditorClassIdentifier: Assembly-CSharp::ChainLightining
+  abilityId: 2
   name: Chain Lightning
   icon: {fileID: 21300000, guid: d2400aac8599a624cb7fd46a605db28f, type: 3}
   description: Creates a lightning that jumps to the nearest enemy. Up to 3 targets.

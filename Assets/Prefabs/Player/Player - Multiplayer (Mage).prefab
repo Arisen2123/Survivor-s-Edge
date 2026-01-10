@@ -21,12 +21,12 @@ GameObject:
   - component: {fileID: 5206560388524673765}
   - component: {fileID: 4772272929900761821}
   - component: {fileID: 5335405751345194899}
-  - component: {fileID: 2879355510332286429}
   - component: {fileID: 6064412736805439337}
   - component: {fileID: 8065520665491913186}
   - component: {fileID: 8032288526695872146}
   - component: {fileID: 3690465964899527696}
   - component: {fileID: 1578686782473435478}
+  - component: {fileID: 5092008382641371507}
   - component: {fileID: -3750796321383962008}
   - component: {fileID: -2759895441848920648}
   - component: {fileID: 4339870894544385123}
@@ -380,20 +380,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseControll
   player: {fileID: 398947186358334107}
   anim: {fileID: 6334788961733962030}
---- !u!114 &2879355510332286429
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3427841515097531402}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52d4822d98863bc4093df61918116f4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AbilityHolder
-  inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_abilities: {fileID: 11400000, guid: cea3d4a37fff6dc4685aabd4502170dd, type: 2}
 --- !u!114 &6064412736805439337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,6 +480,10 @@ MonoBehaviour:
     m_InternalValue: 0
   MaxExperience:
     m_InternalValue: 0
+  Level:
+    m_InternalValue: 0
+  AbilityPoints:
+    m_InternalValue: 0
   Strength:
     m_InternalValue: 0
   Vitality:
@@ -504,6 +494,46 @@ MonoBehaviour:
     m_InternalValue: 0
   CriticalChance:
     m_InternalValue: 0
+  Initialized:
+    m_InternalValue: 0
+--- !u!114 &5092008382641371507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6dca23b55c3dc3469b850fb899e341b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNetAbilities
+  ShowTopMostFoldoutHeaderGroup: 1
+  Slot1:
+    m_InternalValue: 0
+  Slot2:
+    m_InternalValue: 0
+  Slot3:
+    m_InternalValue: 0
+  Slot4:
+    m_InternalValue: 0
+  Slot5:
+    m_InternalValue: 0
+  Slot6:
+    m_InternalValue: 0
+  Cooldown1:
+    m_InternalValue: 0
+  Cooldown2:
+    m_InternalValue: 0
+  Cooldown3:
+    m_InternalValue: 0
+  Cooldown4:
+    m_InternalValue: 0
+  Cooldown5:
+    m_InternalValue: 0
+  Cooldown6:
+    m_InternalValue: 0
+  abilityDb: {fileID: 11400000, guid: 8cc3e2d018396554a9e21b9c054114a9, type: 2}
 --- !u!114 &-3750796321383962008
 MonoBehaviour:
   m_ObjectHideFlags: 0

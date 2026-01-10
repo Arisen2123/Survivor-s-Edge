@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class Ability : ScriptableObject
 {
+    public int abilityId;
     public new string name;
     public Sprite icon;
     public string description;
@@ -36,6 +37,11 @@ public class Ability : ScriptableObject
     
     public virtual void Deactivate(GameObject parent) {}
 
+    public virtual bool CanActivate(GameObject parent)
+    {
+        return true;
+    }
+
     public void RefundMana(GameObject parent)
     {
         parent.GetComponent<Player>().playerMana.value += manaCost;
@@ -47,4 +53,6 @@ public class Ability : ScriptableObject
         slotRoot.sprite = icon;
         slotRoot.gameObject.SetActive(true);
     }
+    
+    
 }

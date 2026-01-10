@@ -1562,9 +1562,10 @@ GameObject:
   - component: {fileID: 5046569949372222350}
   - component: {fileID: 7427731092153098124}
   - component: {fileID: 4055186878201065588}
+  - component: {fileID: 335182967211883135}
   m_Layer: 5
   m_Name: HUD (Multiplayer)
-  m_TagString: Untagged
+  m_TagString: HUD
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1683,6 +1684,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87b60edc77e35274eb108677dd594fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PersistentNetworkRoot
+--- !u!114 &335182967211883135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2843847617823489133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52d4822d98863bc4093df61918116f4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityHolder
+  inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_abilities: {fileID: 0}
+  abilityDb: {fileID: 11400000, guid: 8cc3e2d018396554a9e21b9c054114a9, type: 2}
+  netAbilities: {fileID: 0}
+  netStats: {fileID: 0}
 --- !u!1 &2937383365580669305
 GameObject:
   m_ObjectHideFlags: 0

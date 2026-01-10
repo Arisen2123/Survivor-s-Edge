@@ -15,6 +15,12 @@ public class ChainLightining : Ability
 
     private Coroutine chainCoroutine;
 
+    public override bool CanActivate(GameObject parent)
+    {
+        Transform first = FindNearestTarget(parent.transform.position, null);
+        return first != null;
+    }
+
     public override void Activate(GameObject parent)
     {
         RefundMana(parent);

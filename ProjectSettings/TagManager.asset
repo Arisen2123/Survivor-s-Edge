@@ -10,6 +10,7 @@ TagManager:
   - Ground
   - PlayerSpawn
   - MinimapCamera
+  - HUD
   layers:
   - Default
   - TransparentFX

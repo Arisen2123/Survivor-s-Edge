@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -15,6 +16,9 @@ public class DragNDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
     public Ability ability;
     private AbilityHolder abilityHolder;
 
+    public int abilityId;
+    public AbilityDatabase db;
+
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -22,6 +26,12 @@ public class DragNDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
         originalSortingOrder  = canvas.sortingOrder;
         
         CreateDragOverlayCanvas();
+    }
+    
+    private void OnEnable()
+    {
+        if (ability != null)
+            abilityId = ability.abilityId; // assuming Ability has abilityId
     }
     
     private void CreateDragOverlayCanvas()
@@ -50,6 +60,7 @@ public class DragNDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (ability == null) return;
+        if (ability != null) abilityId = ability.abilityId;
         
         originalPosition = rectTransform.anchoredPosition;
         originalParent = transform.parent;
@@ -61,6 +72,7 @@ public class DragNDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
         
         transform.SetParent(dragOverlayCanvas.transform);
         transform.SetAsLastSibling();
+        
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -82,5 +94,6 @@ public class DragNDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
         transform.SetParent(originalParent);
         transform.SetSiblingIndex(originalSiblingIndex);
         rectTransform.anchoredPosition = originalPosition;
+        
     }
 }

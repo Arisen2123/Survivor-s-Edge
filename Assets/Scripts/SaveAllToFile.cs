@@ -11,12 +11,18 @@ public class SaveAllToFile : MonoBehaviour
 
     void Awake()
     {
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
+        if (ngoRunning) return;
         path = Application.persistentDataPath + $"/{PlayerPrefs.GetString("CurrentClass")}_save.json";
         LoadAll();
     }
 
     void OnDisable()
     {
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
+        if (ngoRunning) return;
         SaveAll();
     }
 

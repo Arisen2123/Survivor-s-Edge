@@ -32,8 +32,8 @@ public sealed class MultiplayerHUDSpawner : NetworkBehaviour
    private IEnumerator BindNextFrame()
    {
       yield return null;
-      Debug.Log("MultiplayerHUDSpawner: BindNextFrame");
-      // hudNet.GetComponent<ResuorceLevelNet>().TryBindLocalPlayer();
+      hudNet.GetComponent<ResourceLevelNet>().TryBindLocalPlayer();
       hudNet.GetComponent<ResourceLevelNet>().BindTo(GetComponent<PlayerNetStats>());
+      hudNet.GetComponent<AbilityHolder>().TryBindLocalPlayer();
    }
 }

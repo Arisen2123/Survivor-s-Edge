@@ -21,7 +21,6 @@ GameObject:
   - component: {fileID: -3655503203177016007}
   - component: {fileID: -3022752766235134681}
   - component: {fileID: 4921982456813787395}
-  - component: {fileID: 6962253197348980827}
   - component: {fileID: 1121108760472860041}
   - component: {fileID: 6465565918483371022}
   - component: {fileID: 1997257633408810430}
@@ -380,20 +379,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseControll
   player: {fileID: 392405239259720051}
   anim: {fileID: 1369466086736981531}
---- !u!114 &6962253197348980827
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5578390669929314451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52d4822d98863bc4093df61918116f4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AbilityHolder
-  inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_abilities: {fileID: 11400000, guid: c5de842f1e9032140bdeedfe1c173c81, type: 2}
 --- !u!114 &1121108760472860041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -489,6 +474,26 @@ MonoBehaviour:
   Mana:
     m_InternalValue: 0
   MaxMana:
+    m_InternalValue: 0
+  Experience:
+    m_InternalValue: 0
+  MaxExperience:
+    m_InternalValue: 0
+  Level:
+    m_InternalValue: 0
+  AbilityPoints:
+    m_InternalValue: 0
+  Strength:
+    m_InternalValue: 0
+  Vitality:
+    m_InternalValue: 0
+  Agility:
+    m_InternalValue: 0
+  Intelligence:
+    m_InternalValue: 0
+  CriticalChance:
+    m_InternalValue: 0
+  Initialized:
     m_InternalValue: 0
 --- !u!114 &-5480715465692226597
 MonoBehaviour:

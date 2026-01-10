@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0a681fe4d4a0ba428a099d9becb5a4f, type: 3}
   m_Name: Barrier Ability
   m_EditorClassIdentifier: Assembly-CSharp::BarrierAbility
+  abilityId: 1
   name: Barrier
   icon: {fileID: 3354812652992376534, guid: a99f2bbebbca9df45ab50edd6d571e9e, type: 3}
   description: Creates a shield that absorbs some damage

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9fafdf3370c8ad43920b43bb4058883, type: 3}
   m_Name: IceArrowAbility
   m_EditorClassIdentifier: Assembly-CSharp::IceArrows
+  abilityId: 7
   name: Ice Arrows
   icon: {fileID: -223853020034190254, guid: ac590987ca678554fb62470623822650, type: 3}
   description: 
