@@ -1,5 +1,6 @@
 using System.Linq;
 using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -22,7 +23,7 @@ public class Ability : ScriptableObject
     [HideInInspector] public TMP_Text cooldownText;
 
     private Image m_SpellIcon;
-    public BaseStatistic stats;
+    public BaseStatistic spStats;
     
     
     public enum AbilityState
@@ -53,6 +54,10 @@ public class Ability : ScriptableObject
         slotRoot.sprite = icon;
         slotRoot.gameObject.SetActive(true);
     }
-    
-    
+
+    public bool IsMultiplayer()
+    {
+        return NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    }
+
 }

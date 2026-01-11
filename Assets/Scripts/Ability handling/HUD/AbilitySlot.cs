@@ -167,7 +167,7 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
                 if (abilityId == 0) return;
 
                 var po = NetworkManager.Singleton.LocalClient?.PlayerObject;
-                var netAbilities = po != null ? po.GetComponent<PlayerNetAbilities>() : null;
+                netAbilities = po != null ? po.GetComponent<PlayerNetAbilities>() : null;
                 if (netAbilities == null) return;
                 
                 Debug.Log("Ability ID: " + abilityId);

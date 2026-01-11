@@ -23,8 +23,10 @@ public class PlayerNetAbilities : NetworkBehaviour
     public NetworkVariable<float> Cooldown6 = new(writePerm: NetworkVariableWritePermission.Server);
 
     
-
+    [Header("Databases")]
     [SerializeField] public AbilityDatabase abilityDb;
+    [SerializeField] private ClassAbilityCatalog mageCatalog;
+    [SerializeField] private ClassAbilityCatalog hunterCatalog;
 
     private PlayerNetStats stats;
 
@@ -51,6 +53,19 @@ public class PlayerNetAbilities : NetworkBehaviour
         {
             float cd = GetCooldown(i);
             if (cd > 0f) SetCooldown(i, Mathf.Max(0f, cd - Time.deltaTime));
+        }
+    }
+
+    private bool IsAbilitAllowedForMe(int abilityId)
+    {
+        var playerClass = GetComponent<PlayerNetClass>();
+        if (playerClass == null) return true;
+
+        switch (playerClass.ClassId.Value)
+        {
+            case 0: return mageCatalog != null && mageCatalog.Contains(abilityId);
+            case 1: return hunterCatalog != null && hunterCatalog.Contains(abilityId);
+            default: return false;
         }
     }
     
@@ -143,12 +158,15 @@ public class PlayerNetAbilities : NetworkBehaviour
                 return;
             }
 
-            var a = abilityDb.GetAbility(abilityId);
-            if (a == null)
+            var ability = abilityDb.GetAbility(abilityId);
+            if (ability == null)
             {
                 Debug.LogWarning($"[EquipSlotServerRpc] Reject: abilityId {abilityId} not found in db. slot={slotIndex}");
                 return;
             }
+            
+            Debug.Log($"is allowed: {IsAbilitAllowedForMe(abilityId)}");
+            if (!IsAbilitAllowedForMe(abilityId)) return;
         }
 
         SetSlot(slotIndex, abilityId);

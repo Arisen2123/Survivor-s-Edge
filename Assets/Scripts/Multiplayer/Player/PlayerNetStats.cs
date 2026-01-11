@@ -4,14 +4,15 @@ using UnityEngine;
 public class PlayerNetStats : NetworkBehaviour
 {
     [Header("HUD stats")]
-    public NetworkVariable<int> Health = new(writePerm: NetworkVariableWritePermission.Server);
-    public NetworkVariable<int> MaxHealth = new(writePerm: NetworkVariableWritePermission.Server);
-    public NetworkVariable<int> Mana = new(writePerm: NetworkVariableWritePermission.Server);
-    public NetworkVariable<int> MaxMana = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<float> Health = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<float> MaxHealth = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<float> Mana = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<float> MaxMana = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<int> Experience = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<int> MaxExperience = new(writePerm: NetworkVariableWritePermission.Server);
     
     [Header("Other stats")]
+    public NetworkVariable<int> Shield = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<int> Level = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<int> AbilityPoints = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<int> Strength = new(writePerm: NetworkVariableWritePermission.Server);
@@ -43,10 +44,25 @@ public class PlayerNetStats : NetworkBehaviour
     public void ServerApplyDamage(int amount)
     {
         if (!IsServer) return;
-        Health.Value = Mathf.Max(0, Health.Value - amount);
+
+        if (Shield.Value - amount > 0)
+        {
+            Shield.Value -= amount;
+        }
+        else
+        {
+            Health.Value = Mathf.Max(0, Health.Value + (Shield.Value - amount));
+        }
+        
     }
 
-    public void ServerHeal(int amount)
+    public void ServerApplyShield(int amount)
+    {
+        if (!IsServer) return;
+        Shield.Value = amount;
+    }
+
+    public void ServerHeal(float amount)
     {
         if (!IsServer) return;
         Health.Value = Mathf.Min(MaxHealth.Value, Health.Value + amount);
@@ -60,7 +76,7 @@ public class PlayerNetStats : NetworkBehaviour
         return true;
     }
     
-    public void ServerAddMana(int amount)
+    public void ServerAddMana(float amount)
     {
         if (!IsServer) return;
         Mana.Value = Mathf.Min(MaxMana.Value, Mana.Value + amount);

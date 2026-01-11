@@ -108,8 +108,9 @@ public class NetworkFlowController : NetworkBehaviour
 
             var playerObj = Instantiate(prefab, spawnPos, Quaternion.identity);
             playerObj.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+            var cls = playerObj.GetComponent<PlayerNetClass>();
+            if (cls != null) cls.ClassId.Value = classId;
             playerObj.name = $"Player {clientId}";
-            // Debug.Log($"Spawned {clientId} ({(LobbyPlayerData.ClassId)classId}) at {spawnPos}");
         }
     }
 

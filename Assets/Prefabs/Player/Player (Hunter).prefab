@@ -26,6 +26,7 @@ GameObject:
   - component: {fileID: 1877409045633531991}
   - component: {fileID: 5707674263224138787}
   - component: {fileID: 7586557379370917363}
+  - component: {fileID: 6416163952128360675}
   m_Layer: 10
   m_Name: Player (Hunter)
   m_TagString: Hunter
@@ -347,6 +348,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityHolder
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_abilities: {fileID: 11400000, guid: cea3d4a37fff6dc4685aabd4502170dd, type: 2}
+  abilityDb: {fileID: 0}
+  netAbilities: {fileID: 0}
+  netStats: {fileID: 0}
 --- !u!114 &6156816278942706192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -383,7 +387,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  target: {fileID: 0}
   anim: {fileID: 7000469275484505502}
   SpecialArrows: []
   fireArrowsHolder: {fileID: 0}
@@ -449,7 +452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1253880872
+  GlobalObjectIdHash: 1295745354
   InScenePlacedSourceGlobalObjectIdHash: 1295745354
   DeferredDespawnTick: 0
   Ownership: 1
@@ -462,6 +465,19 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &6416163952128360675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2267168727374638875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21061bcbe62381042aace35c857217d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsFacade
+  netStats: {fileID: 0}
 --- !u!1 &7789296361437351631
 GameObject:
   m_ObjectHideFlags: 0

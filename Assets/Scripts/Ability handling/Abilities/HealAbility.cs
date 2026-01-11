@@ -3,14 +3,22 @@ using UnityEngine;
 [CreateAssetMenu]
 public class HealAbility : Ability
 {
-    public float healAmount;
+    public int healAmount;
     private float intelligenceBonus;
 
     public override void Activate(GameObject parent)
     {
-        Player m_Player = parent.GetComponent<Player>();
-        intelligenceBonus = (float)stats.baseInt / 100;
-        m_Player.AddHealth(healAmount + intelligenceBonus);
+        var stats = parent.GetComponent<PlayerStatsFacade>();
+        if (IsMultiplayer())
+        {
+            intelligenceBonus = (float)stats.netStats.Intelligence.Value / 100;
+        }
+        else
+        {
+            intelligenceBonus = (float)spStats.baseInt / 100;
+        }
+        
+        stats.Heal(healAmount + intelligenceBonus);
     }
 
     public override bool CanActivate(GameObject parent)

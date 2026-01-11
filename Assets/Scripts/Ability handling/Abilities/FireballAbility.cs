@@ -23,7 +23,7 @@ public class FireballAbility : Ability
             currentCooldownTime = 0;
             state = AbilityState.ready;
             Destroy(projectile);
-            RefundMana(parent);
+            // RefundMana(parent);
         }
         
     }

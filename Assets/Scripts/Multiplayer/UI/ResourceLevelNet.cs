@@ -73,10 +73,10 @@ public class ResourceLevelNet : MonoBehaviour
         playerNetStats = stats;
     }
 
-    private void OnHealthChanged(int _, int __) => RefreshHealth();
-    private void OnMaxHealthChanged(int _, int __) => RefreshHealth();
-    private void OnManaChanged(int _, int __) => RefreshMana();
-    private void OnMaxManaChanged(int _, int __) => RefreshMana();
+    private void OnHealthChanged(float _, float __) => RefreshHealth();
+    private void OnMaxHealthChanged(float _, float __) => RefreshHealth();
+    private void OnManaChanged(float _, float __) => RefreshMana();
+    private void OnMaxManaChanged(float _, float __) => RefreshMana();
     private void OnExperienceChanged(int _, int __) => RefreshExperience();
     private void OnMaxExperienceChanged(int _, int __) => RefreshExperience();
 
@@ -99,22 +99,22 @@ public class ResourceLevelNet : MonoBehaviour
     {
         if (playerNetStats == null) return;
 
-        int mp = playerNetStats.Mana.Value;
-        int max = Mathf.Max(1, playerNetStats.MaxMana.Value);
+        float mp = playerNetStats.Mana.Value;
+        float max = Mathf.Max(1, playerNetStats.MaxMana.Value);
 
         if (manaMask != null) manaMask.fillAmount = (float)mp / max;
-        if (manaText != null) manaText.text = $"{mp} / {max}";
+        if (manaText != null) manaText.text = $"{(int)mp} / {(int)max}";
     }
 
     private void RefreshHealth()
     {
         if (playerNetStats == null) return;
         
-        int hp  = playerNetStats.Health.Value;
-        int max = Mathf.Max(1, playerNetStats.MaxHealth.Value);
+        float hp  = playerNetStats.Health.Value;
+        float max = Mathf.Max(1, playerNetStats.MaxHealth.Value);
         
-        if (healthMask != null) healthMask.fillAmount = (float)hp / max;
-        if (healthText != null) healthText.text = $"{hp} / {max}";
+        if (healthMask != null) healthMask.fillAmount = hp / max;
+        if (healthText != null) healthText.text = $"{(int)hp} / {(int)max}";
     }
 
     private void RefreshExperience()
@@ -125,7 +125,7 @@ public class ResourceLevelNet : MonoBehaviour
         int max = Mathf.Max(1, playerNetStats.MaxExperience.Value);
         
         if (experienceMask != null) experienceMask.fillAmount = (float)exp / max;
-        if (experienceText != null) experienceText.text = $"{exp} / {max}";
+        if (experienceText != null) experienceText.text = $"{(int)exp} / {(int)max}";
     }
 
 }

@@ -33,6 +33,9 @@ GameObject:
   - component: {fileID: 7058005658268413357}
   - component: {fileID: 3695713953931365017}
   - component: {fileID: 4180800962790135641}
+  - component: {fileID: 8377622801841163122}
+  - component: {fileID: 4211603120802031183}
+  - component: {fileID: 1894579148327917808}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -480,6 +483,8 @@ MonoBehaviour:
     m_InternalValue: 0
   MaxExperience:
     m_InternalValue: 0
+  Shield:
+    m_InternalValue: 0
   Level:
     m_InternalValue: 0
   AbilityPoints:
@@ -534,6 +539,8 @@ MonoBehaviour:
   Cooldown6:
     m_InternalValue: 0
   abilityDb: {fileID: 11400000, guid: 8cc3e2d018396554a9e21b9c054114a9, type: 2}
+  mageCatalog: {fileID: 11400000, guid: 38451ff9675248f43bf470a03647a1bb, type: 2}
+  hunterCatalog: {fileID: 11400000, guid: d5f2b9c42e87dc6439c33f0adc0ce544, type: 2}
 --- !u!114 &-3750796321383962008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -654,6 +661,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MultiplayerHUDSpawner
   ShowTopMostFoldoutHeaderGroup: 1
   hudNetPrefab: {fileID: 2843847617823489133, guid: 0a82c798fbd94704f9da3f6ac816d85d, type: 3}
+--- !u!114 &8377622801841163122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21061bcbe62381042aace35c857217d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsFacade
+  netStats: {fileID: 1578686782473435478}
+--- !u!114 &4211603120802031183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6588a92ecaf75344fb6241df8b4b0f9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNetClass
+  ShowTopMostFoldoutHeaderGroup: 1
+  ClassId:
+    m_InternalValue: 0
+--- !u!114 &1894579148327917808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c2003b04349f5b438dda433c3da425b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNetUnlocks
+  ShowTopMostFoldoutHeaderGroup: 1
+  abilityDb: {fileID: 11400000, guid: 8cc3e2d018396554a9e21b9c054114a9, type: 2}
 --- !u!1 &6043384645412080546
 GameObject:
   m_ObjectHideFlags: 0

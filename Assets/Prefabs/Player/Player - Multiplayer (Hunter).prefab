@@ -26,12 +26,16 @@ GameObject:
   - component: {fileID: 1997257633408810430}
   - component: {fileID: 6889099065722528320}
   - component: {fileID: -4798439068171649659}
+  - component: {fileID: -2156367068290672585}
   - component: {fileID: -5480715465692226597}
   - component: {fileID: 5160836322883393943}
   - component: {fileID: 4638003426169220347}
   - component: {fileID: -7886038100967832763}
   - component: {fileID: 344450441348169875}
   - component: {fileID: 8054386328550660946}
+  - component: {fileID: -8632576922623216686}
+  - component: {fileID: 4791796401253145831}
+  - component: {fileID: -4630103127082538020}
   m_Layer: 10
   m_Name: Player - Multiplayer (Hunter)
   m_TagString: Hunter
@@ -479,6 +483,8 @@ MonoBehaviour:
     m_InternalValue: 0
   MaxExperience:
     m_InternalValue: 0
+  Shield:
+    m_InternalValue: 0
   Level:
     m_InternalValue: 0
   AbilityPoints:
@@ -495,6 +501,46 @@ MonoBehaviour:
     m_InternalValue: 0
   Initialized:
     m_InternalValue: 0
+--- !u!114 &-2156367068290672585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6dca23b55c3dc3469b850fb899e341b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNetAbilities
+  ShowTopMostFoldoutHeaderGroup: 1
+  Slot1:
+    m_InternalValue: 0
+  Slot2:
+    m_InternalValue: 0
+  Slot3:
+    m_InternalValue: 0
+  Slot4:
+    m_InternalValue: 0
+  Slot5:
+    m_InternalValue: 0
+  Slot6:
+    m_InternalValue: 0
+  Cooldown1:
+    m_InternalValue: 0
+  Cooldown2:
+    m_InternalValue: 0
+  Cooldown3:
+    m_InternalValue: 0
+  Cooldown4:
+    m_InternalValue: 0
+  Cooldown5:
+    m_InternalValue: 0
+  Cooldown6:
+    m_InternalValue: 0
+  abilityDb: {fileID: 11400000, guid: 8cc3e2d018396554a9e21b9c054114a9, type: 2}
+  mageCatalog: {fileID: 11400000, guid: 38451ff9675248f43bf470a03647a1bb, type: 2}
+  hunterCatalog: {fileID: 11400000, guid: d5f2b9c42e87dc6439c33f0adc0ce544, type: 2}
 --- !u!114 &-5480715465692226597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -615,6 +661,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MultiplayerHUDSpawner
   ShowTopMostFoldoutHeaderGroup: 1
   hudNetPrefab: {fileID: 2843847617823489133, guid: 0a82c798fbd94704f9da3f6ac816d85d, type: 3}
+--- !u!114 &-8632576922623216686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21061bcbe62381042aace35c857217d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsFacade
+  netStats: {fileID: -4798439068171649659}
+--- !u!114 &4791796401253145831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6588a92ecaf75344fb6241df8b4b0f9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNetClass
+  ShowTopMostFoldoutHeaderGroup: 1
+  ClassId:
+    m_InternalValue: 0
+--- !u!114 &-4630103127082538020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c2003b04349f5b438dda433c3da425b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNetUnlocks
+  ShowTopMostFoldoutHeaderGroup: 1
+  abilityDb: {fileID: 11400000, guid: 8cc3e2d018396554a9e21b9c054114a9, type: 2}
 --- !u!1 &6544355497905928960
 GameObject:
   m_ObjectHideFlags: 0
