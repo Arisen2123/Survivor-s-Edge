@@ -182,7 +182,7 @@ public class MageEnemyFSM : MonoBehaviour
             }
             else
             {
-                anim.SetFloat("VerticalMove", -1);
+                anim.SetFloat("AttackVertical", -1);
             }
         }
     }
