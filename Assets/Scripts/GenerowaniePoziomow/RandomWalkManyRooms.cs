@@ -4,7 +4,7 @@ using UnityEngine.Tilemaps;
 
 public class RandomWalkManyRooms : MonoBehaviour
 {
-    public levelCreator.GridEnum[,] gridHandler;
+    public RoomsLevelGenerator.GridEnum[,] gridHandler;
     public List<WalkerObject> Walkers;
     public Tilemap tileMap;
     public Tile Floor;
@@ -21,21 +21,21 @@ public class RandomWalkManyRooms : MonoBehaviour
     public void InitializeRoom()
     {
         TileCount = 0;
-        gridHandler = levelCreator.gridHandler;
+        gridHandler = RoomsLevelGenerator.gridHandler;
         Walkers = new List<WalkerObject>();
         for (int i = MapMinX; i <= MapMaxX; i++)
         {
             for (int j = MapMinY; j <= MapMaxY; j++)
             {
-                levelCreator.pesymisticRoomArea[i, j] = levelCreator.GridEnum.FLOOR;
+                RoomsLevelGenerator.pesymisticRoomArea[i, j] = RoomsLevelGenerator.GridEnum.FLOOR;
             }
         }
         Vector3Int roomCenter = new Vector3Int((MapMaxX + MapMinX) / 2, (MapMaxY + MapMinY) / 2, 0);
         WalkerObject curWalker = new WalkerObject(new Vector2(roomCenter.x, roomCenter.y), GetDirection());
-        gridHandler[roomCenter.x, roomCenter.y] = levelCreator.GridEnum.FLOOR;
+        gridHandler[roomCenter.x, roomCenter.y] = RoomsLevelGenerator.GridEnum.FLOOR;
         tileMap.SetTile(roomCenter, Floor);
         
-        levelCreator.RoomsCenter.Add(roomCenter);
+        RoomsLevelGenerator.RoomsCenter.Add(roomCenter);
         
         Walkers.Add(curWalker);
         TileCount++;
@@ -72,20 +72,20 @@ public class RandomWalkManyRooms : MonoBehaviour
                 WalkerObject curWalker = Walkers[i];
                 Vector3Int curPos = new Vector3Int((int)curWalker.Position.x, (int)curWalker.Position.y, 0);
 
-                if (gridHandler[curPos.x, curPos.y] != levelCreator.GridEnum.FLOOR)
+                if (gridHandler[curPos.x, curPos.y] != RoomsLevelGenerator.GridEnum.FLOOR)
                 {
                     tileMap.SetTile(curPos, Floor);
                     TileCount++;
-                    gridHandler[curPos.x, curPos.y] = levelCreator.GridEnum.FLOOR;
+                    gridHandler[curPos.x, curPos.y] = RoomsLevelGenerator.GridEnum.FLOOR;
                 }
                 curPos += Vector3Int.up;
                 if (curPos.y < MapMaxY)
                 {
-                    if (gridHandler[curPos.x, curPos.y] != levelCreator.GridEnum.FLOOR)
+                    if (gridHandler[curPos.x, curPos.y] != RoomsLevelGenerator.GridEnum.FLOOR)
                     {
                         tileMap.SetTile(curPos, Floor);
                         TileCount++;
-                        gridHandler[curPos.x, curPos.y] = levelCreator.GridEnum.FLOOR;   
+                        gridHandler[curPos.x, curPos.y] = RoomsLevelGenerator.GridEnum.FLOOR;   
                     }
                 }
             }

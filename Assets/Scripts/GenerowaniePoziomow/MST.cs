@@ -7,9 +7,9 @@ public class MST : MonoBehaviour
     private static void CreateAllConnect()
     {
         allPossibleEdges.Clear();
-        foreach (var i in levelCreator.RoomsCenter)
+        foreach (var i in RoomsLevelGenerator.RoomsCenter)
         {
-            foreach (var j in levelCreator.RoomsCenter)
+            foreach (var j in RoomsLevelGenerator.RoomsCenter)
             {
                 if (i != j)
                 {
@@ -30,10 +30,10 @@ public class MST : MonoBehaviour
     public static void Init()
     {
         CreateAllConnect();
-        List<RoomDist> KruskalsMst = KruskalsMST(levelCreator.RoomsCenter.Count, allPossibleEdges);
+        List<RoomDist> KruskalsMst = KruskalsMST(RoomsLevelGenerator.RoomsCenter.Count, allPossibleEdges);
         foreach (var x in KruskalsMst)
         {
-            Debug.Log($"room1: {x.room1}, room2: {x.room2}, dist: {x.distance}");
+            //Debug.Log($"room1: {x.room1}, room2: {x.room2}, dist: {x.distance}");
             CreateCorridor.CreateCorridorRooms(x.room1, x.room2);
         }
     }
@@ -43,7 +43,7 @@ public class MST : MonoBehaviour
         List<RoomDist> mst = new List<RoomDist>();
         Dictionary<Vector3, int> vectorToId = new Dictionary<Vector3, int>();
         for (int i = 0; i < V; i++) {
-            vectorToId[levelCreator.RoomsCenter[i]] = i;
+            vectorToId[RoomsLevelGenerator.RoomsCenter[i]] = i;
         }
         
         foreach (var e in edges)
@@ -66,8 +66,6 @@ public class RoomDist
     public Vector3Int room1;
     public Vector3Int room2;
     public float distance;
-
-    // Konstruktor dla ułatwienia tworzenia nowych wpisów
     public RoomDist(Vector3Int room1, Vector3Int room2, float distance)
     {
         this.room1 = room1;

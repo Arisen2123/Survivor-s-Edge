@@ -3,7 +3,7 @@ using UnityEngine.Tilemaps;
 
 public class CreateCorridor : MonoBehaviour
 {
-    public levelCreator.GridEnum[,] gridHandler;
+    public RoomsLevelGenerator.GridEnum[,] gridHandler;
     public Tilemap tileMap;
     public Tile floor;
     
@@ -21,7 +21,9 @@ public class CreateCorridor : MonoBehaviour
         
         while (current.x != end.x)
         {
-            levelCreator.gridHandler[current.x, current.y] = levelCreator.GridEnum.FLOOR;
+            RoomsLevelGenerator.gridHandler[current.x, current.y] = RoomsLevelGenerator.GridEnum.FLOOR;
+            RoomsLevelGenerator.gridHandler[current.x, current.y + 1] = RoomsLevelGenerator.GridEnum.FLOOR;
+            RoomsLevelGenerator.gridHandler[current.x, current.y - 1] = RoomsLevelGenerator.GridEnum.FLOOR;
             tileMapStatic.SetTile(current, floorStatic);
             tileMapStatic.SetTile(current+Vector3Int.up, floorStatic);
             tileMapStatic.SetTile(current+Vector3Int.down, floorStatic);
@@ -30,13 +32,14 @@ public class CreateCorridor : MonoBehaviour
 
         while (current.y != end.y)
         {
-            levelCreator.gridHandler[current.x, current.y] = levelCreator.GridEnum.FLOOR;
+            RoomsLevelGenerator.gridHandler[current.x, current.y] = RoomsLevelGenerator.GridEnum.FLOOR;
+            RoomsLevelGenerator.gridHandler[current.x+1, current.y] = RoomsLevelGenerator.GridEnum.FLOOR;
+            RoomsLevelGenerator.gridHandler[current.x-1, current.y] = RoomsLevelGenerator.GridEnum.FLOOR;
             tileMapStatic.SetTile(current, floorStatic);
             tileMapStatic.SetTile(current+Vector3Int.right, floorStatic);
             tileMapStatic.SetTile(current+Vector3Int.left, floorStatic);
             current.y += current.y < end.y ? 1 : -1;
         }
-
         tileMapStatic.SetTile(end, floorStatic);
     }
 }
