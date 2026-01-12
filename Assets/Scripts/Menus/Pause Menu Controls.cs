@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Samples.RebindUI;
@@ -53,6 +54,17 @@ public class PauseMenuControls : MonoBehaviour
     {
         actions.FindActionMap("UI").Enable();
         actions.FindActionMap("Player").Disable();
+
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+        {
+            NetworkManager.Singleton.Shutdown();
+        }
+        var roots = GameObject.FindObjectsOfType<PersistentNetworkRoot>();
+
+        foreach (var root in roots)
+        {
+            Destroy(root.gameObject);
+        }
         SceneManager.LoadScene(menuSceneName);
     }
 

@@ -3,6 +3,11 @@ using UnityEngine;
 
 public class PlayerNetStats : NetworkBehaviour
 {
+    private const float BaseMaxHealth = 100f;
+    private const float BaseMaxMana = 100f;
+    private const float HealthPerVit = 10f;
+    private const float ManaPerInt = 10f;
+    
     [Header("HUD stats")]
     public NetworkVariable<float> Health = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<float> MaxHealth = new(writePerm: NetworkVariableWritePermission.Server);
@@ -31,14 +36,29 @@ public class PlayerNetStats : NetworkBehaviour
         if (Initialized.Value) return;
         Initialized.Value = true;
         
-        MaxHealth.Value = 100 + (int)(Vitality.Value * 0.1f);
-        MaxMana.Value = 100 + (int)(Intelligence.Value * 0.1f);
+        MaxHealth.Value = 100;
+        MaxMana.Value = 100;
+        
+        ServerRecomputeDerivedMax();
 
         Health.Value = MaxHealth.Value;
         Mana.Value = MaxMana.Value;
 
         Level.Value = 1;
         MaxExperience.Value = 100;
+        
+        AbilityPoints.Value = 20;
+    }
+    
+    public void ServerRecomputeDerivedMax()
+    {
+        if (!IsServer) return;
+
+        MaxHealth.Value = BaseMaxHealth + Vitality.Value * HealthPerVit;
+        MaxMana.Value   = BaseMaxMana + Intelligence.Value * ManaPerInt;
+        
+        Health.Value = Mathf.Min(Health.Value, MaxHealth.Value);
+        Mana.Value = Mathf.Min(Mana.Value, MaxMana.Value);
     }
 
     public void ServerApplyDamage(int amount)

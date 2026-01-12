@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b0f69cc620323544a003ec04f469bf4, type: 3}
   m_Name: PlayerExperience
   m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
-  value: 0
-  maxValue: 100
-  level: 1
+  value: 100
+  maxValue: 120
+  level: 2
   maxLevel: 10
-  abilityPoints: 1
+  abilityPoints: 5

@@ -36,6 +36,7 @@ GameObject:
   - component: {fileID: 8377622801841163122}
   - component: {fileID: 4211603120802031183}
   - component: {fileID: 1894579148327917808}
+  - component: {fileID: 8807025544562018808}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -341,7 +342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 693602864
+  GlobalObjectIdHash: 3496407493
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -448,7 +449,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3427841515097531402}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0272870945fde724dbc9e85d43874bb9, type: 3}
   m_Name: 
@@ -703,6 +704,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerNetUnlocks
   ShowTopMostFoldoutHeaderGroup: 1
   abilityDb: {fileID: 11400000, guid: 8cc3e2d018396554a9e21b9c054114a9, type: 2}
+--- !u!114 &8807025544562018808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d28a4053c54e21846a4462333b93ab2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNetStatUpgrades
+  ShowTopMostFoldoutHeaderGroup: 1
+  BonusVit:
+    m_InternalValue: 0
+  BonusStr:
+    m_InternalValue: 0
+  BonusDex:
+    m_InternalValue: 0
+  BonusInt:
+    m_InternalValue: 0
+  BonusCrit:
+    m_InternalValue: 0
+  SpentPoints:
+    m_InternalValue: 0
+  baseVit: 0
+  baseStr: 0
+  baseDex: 0
+  baseInt: 0
+  baseCrit: 0
 --- !u!1 &6043384645412080546
 GameObject:
   m_ObjectHideFlags: 0
