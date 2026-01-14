@@ -1,6 +1,7 @@
 using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using System.Linq;
 
 public class WallGenerator : MonoBehaviour
 {
@@ -26,6 +27,17 @@ public class WallGenerator : MonoBehaviour
                 }
             }
         }
+        
+        for (int x = 0; x < gridHandler.GetLength(0); x++)
+        {
+            for (int y = 0; y < gridHandler.GetLength(1); y++)
+            {
+                if (gridHandler[x, y] == RoomsLevelGenerator.GridEnum.EMPTY && setCorners(x, y) is not null)
+                {
+                    setWall(x, y, setCorners(x, y));
+                }
+            }
+        }
     }
 
     private void setWall(int x, int y, Tile wallTile)
@@ -41,13 +53,45 @@ public class WallGenerator : MonoBehaviour
         bool Right = IsInsideGridFloor(x + 1, y);
         bool Left  = IsInsideGridFloor(x - 1, y);
         
-        if (Up && Left)    return LeftUpCorners;
-        if (Up && Right)   return RightUpCorners;
-        if (Down && Left)  return LeftDownCorners;
-        if (Down && Right) return RightDownCorners;
+        if (Up && Left)    
+            return LeftUpCorners;
+        if (Up && Right)   
+            return RightUpCorners;
+        if (Down && Left)  
+            return LeftDownCorners;
+        if (Down && Right) 
+            return RightDownCorners;
         
-        if (Up || Down)    return UpDownWall;
-        if (Left || Right) return SideWall;
+        if (Up && Down)    
+            return UpDownWall;
+        if (Left && Right) 
+            return SideWall;
+        
+        if (Up || Down)    
+            return UpDownWall;
+        if (Left || Right) 
+            return SideWall;
+
+        return null;
+    }
+    
+    private Tile setCorners(int x, int y)
+    {
+        bool LeftUp = IsInsideGridFloor(x-1, y + 1);
+        bool RigthUp = IsInsideGridFloor(x+1, y + 1);
+        bool LeftDown = IsInsideGridFloor(x - 1, y - 1);
+        bool RigthDown  = IsInsideGridFloor(x + 1, y - 1);
+        bool[] values = { LeftUp,RigthUp, LeftDown, RigthDown };
+        int trueCount = values.Count(v => v == true);
+        
+        if (LeftUp && trueCount == 1)    
+            return RightDownCorners;
+        if (RigthUp && trueCount == 1)   
+            return LeftDownCorners;
+        if (LeftDown && trueCount == 1)  
+            return RightUpCorners;
+        if (RigthDown && trueCount == 1) 
+            return LeftUpCorners;
 
         return null;
     }

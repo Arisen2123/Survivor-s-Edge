@@ -12,6 +12,7 @@ public class RoomsLevelGenerator : MonoBehaviour
     public int MapWidth = 20;
     public int MapHeight = 20;
     public int NumberOfRooms;
+    public Transform SpawnPoint;
     
     public int roomSize = 8;
     const int minDist = 2;
@@ -43,6 +44,8 @@ public class RoomsLevelGenerator : MonoBehaviour
             roomsGen.FillPercentage = 0.7f;
             roomsGen.MaximumWalkers = 7;
             roomsGen.RoomSize = roomSize;
+            if (i == 0)
+                SpawnPoint.position = new Vector3Int((pos.x + roomSize + pos.x) / 2, (pos.y + roomSize + pos.y) / 2, 0);
             roomsGen.InitializeRoom();
         }
     }
@@ -107,8 +110,8 @@ public class RoomsLevelGenerator : MonoBehaviour
 
     Vector2Int startPosition()
     {
-        int x = (Random.value > 0.5f) ? 1 : MapWidth - roomSize - 1;
-        int y = (Random.value > 0.5f) ? 1 : MapHeight - roomSize - 1;
+        int x = (Random.value > 0.5f) ? 1 : MapWidth - roomSize - 2;
+        int y = (Random.value > 0.5f) ? 1 : MapHeight - roomSize - 2;
         return new Vector2Int(x, y);
     }
 

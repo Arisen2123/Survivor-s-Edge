@@ -7,6 +7,8 @@ public class levelCreator : MonoBehaviour
     public WallGenerator wallGen;
     public NavMeshInit navMeshBuild;
     public MiniMapLevels miniMap;
+    
+    public Transform SpawnPoint;
     private void Awake()
     {
         roomsCreate = GetComponent<RoomsLevelGenerator>();
@@ -22,5 +24,6 @@ public class levelCreator : MonoBehaviour
         wallGen.InitWalls();
         navMeshBuild.BakeNavMesh();
         miniMap.CreateMiniMap();
+        SpawnPoint.position += new Vector3(10,10,0);
     }
 }

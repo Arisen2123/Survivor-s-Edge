@@ -79,7 +79,18 @@ public class RandomWalkManyRooms : MonoBehaviour
                     gridHandler[curPos.x, curPos.y] = RoomsLevelGenerator.GridEnum.FLOOR;
                 }
                 curPos += Vector3Int.up;
-                if (curPos.y < MapMaxY)
+                if (curPos.y < MapMaxY-1)
+                {
+                    if (gridHandler[curPos.x, curPos.y] != RoomsLevelGenerator.GridEnum.FLOOR)
+                    {
+                        tileMap.SetTile(curPos, Floor);
+                        TileCount++;
+                        gridHandler[curPos.x, curPos.y] = RoomsLevelGenerator.GridEnum.FLOOR;   
+                    }
+                }
+                
+                curPos += Vector3Int.right;
+                if (curPos.x < MapMaxX-1)
                 {
                     if (gridHandler[curPos.x, curPos.y] != RoomsLevelGenerator.GridEnum.FLOOR)
                     {
