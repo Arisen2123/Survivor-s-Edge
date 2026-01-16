@@ -42,7 +42,7 @@ public class NetworkFlowController : NetworkBehaviour
         }
     }
 
-    private void OnDestroy()
+    public override void OnDestroy()
     {
         if (NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)
             NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= OnLoadEventCompleted;
@@ -73,7 +73,7 @@ public class NetworkFlowController : NetworkBehaviour
     private void SpawnAllPlayersInStartingLocation()
     {
         var clientIds = NetworkManager.Singleton.ConnectedClientsIds;
-        var spawnPoints = GameObject.FindGameObjectsWithTag("PlayerSpawn");
+        var spawnPoints = GameObject.FindGameObjectsWithTag(spawnPointTag);
         Debug.Log($"[{OwnerClientId}] Spawning {clientIds.Count} players");
 
         int spawnIndex = 0;

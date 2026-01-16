@@ -21,19 +21,19 @@ MonoBehaviour:
   remainingActiveTime: 0
   manaCost: 0
   abilityPointCost: 2
-  currentCooldownTime: -0.00059884926
+  currentCooldownTime: 0
   useAbilityAction:
-    m_Name: Spell Slot 2
+    m_Name: Spell Slot 4
     m_Type: 1
     m_ExpectedControlType: 
-    m_Id: b831ac6a-a16d-4fb5-b3ea-f9736e3a0c9d
+    m_Id: 7b731cf2-ac25-48c7-8c89-6f8c2e800669
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
-  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 0
   dashSpeed: 80
   minimumDashSpeed: 20

@@ -23,17 +23,17 @@ MonoBehaviour:
   abilityPointCost: 2
   currentCooldownTime: 0
   useAbilityAction:
-    m_Name: Spell Slot 2
+    m_Name: Spell Slot 1
     m_Type: 1
     m_ExpectedControlType: 
-    m_Id: b831ac6a-a16d-4fb5-b3ea-f9736e3a0c9d
+    m_Id: fab03a03-a585-47d6-aed7-1f1fe88a3075
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
-  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 0
   lightningEffectPrefab: {fileID: 1062262515736632646, guid: 7f2e07520bf3a3d46bac413a5999404c, type: 3}
   maxJumpDistance: 7

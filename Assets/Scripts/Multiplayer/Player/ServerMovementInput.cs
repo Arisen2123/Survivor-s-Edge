@@ -7,7 +7,6 @@ public sealed class ServerMovementInput : NetworkBehaviour
 {
     private Movement movement;
     [SerializeField] private InputActionAsset inputActions;
-    [SerializeField] private float moveSpeed = 3f;
 
     private InputAction _move;
     private Rigidbody2D _rb;

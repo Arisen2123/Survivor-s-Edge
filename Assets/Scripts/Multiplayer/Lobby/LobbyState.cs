@@ -52,7 +52,7 @@ public sealed class LobbyState : NetworkBehaviour
         RemovePlayer(clientId);
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [ServerRpc(InvokePermission = RpcInvokePermission.Everyone)]
     public void SubmitNicknameServerRpc(FixedString32Bytes nickname, ServerRpcParams rpcParams = default)
     {
         var sender = rpcParams.Receive.SenderClientId;
@@ -61,7 +61,7 @@ public sealed class LobbyState : NetworkBehaviour
         UpdateNickname(sender, safe);
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [ServerRpc(InvokePermission = RpcInvokePermission.Everyone)]
     public void SubmitClassServerRpc(byte classId, ServerRpcParams rpcParams = default)
     {
         var sender = rpcParams.Receive.SenderClientId;

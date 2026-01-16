@@ -59,7 +59,7 @@ public class PauseMenuControls : MonoBehaviour
         {
             NetworkManager.Singleton.Shutdown();
         }
-        var roots = GameObject.FindObjectsOfType<PersistentNetworkRoot>();
+        var roots = FindObjectsByType<PersistentNetworkRoot>(FindObjectsSortMode.None);
 
         foreach (var root in roots)
         {
