@@ -52,8 +52,8 @@ public sealed class LobbyState : NetworkBehaviour
         RemovePlayer(clientId);
     }
 
-    [ServerRpc(InvokePermission = RpcInvokePermission.Everyone)]
-    public void SubmitNicknameServerRpc(FixedString32Bytes nickname, ServerRpcParams rpcParams = default)
+    [Rpc(SendTo.Server)]
+    public void SubmitNicknameServerRpc(FixedString32Bytes nickname, RpcParams rpcParams = default)
     {
         var sender = rpcParams.Receive.SenderClientId;
         var safe = nickname;
@@ -61,8 +61,8 @@ public sealed class LobbyState : NetworkBehaviour
         UpdateNickname(sender, safe);
     }
 
-    [ServerRpc(InvokePermission = RpcInvokePermission.Everyone)]
-    public void SubmitClassServerRpc(byte classId, ServerRpcParams rpcParams = default)
+    [Rpc(SendTo.Server)]
+    public void SubmitClassServerRpc(byte classId, RpcParams rpcParams = default)
     {
         var sender = rpcParams.Receive.SenderClientId;
         UpdateClass(sender, classId);
@@ -116,6 +116,4 @@ public sealed class LobbyState : NetworkBehaviour
             if (Players[i].ClientId == clientId)
                 Players.RemoveAt(i);
     }
-    
-    
 }

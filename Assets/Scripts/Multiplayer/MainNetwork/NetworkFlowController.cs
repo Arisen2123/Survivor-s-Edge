@@ -41,7 +41,8 @@ public class NetworkFlowController : NetworkBehaviour
             }
         }
     }
-
+    
+    //TODO override here might cause problems, keep monitoring behaviour
     public override void OnDestroy()
     {
         if (NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)

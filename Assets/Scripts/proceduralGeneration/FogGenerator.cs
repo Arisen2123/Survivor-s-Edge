@@ -10,11 +10,11 @@ public class FogGenerator : MonoBehaviour
     public int height = 32;
 
     public Vector3Int startPosition = Vector3Int.zero;
-    public Transform pointer;
+    // public Transform pointer;
 
     void Start()
     {
-        pointer.transform.position = startPosition;
+    //     pointer.transform.position = startPosition;
         GenerateFloorFast();
     }
 

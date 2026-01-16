@@ -34,6 +34,8 @@ public class CameraBinder : NetworkBehaviour
     {
         if (!IsOwner) return;
 
+        cinemachineCam = null;
+        
         BindCamera();
     }
 

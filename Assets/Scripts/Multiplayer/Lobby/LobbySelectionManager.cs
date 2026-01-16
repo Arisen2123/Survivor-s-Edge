@@ -26,8 +26,8 @@ public class LobbySelectionManager : NetworkBehaviour
     public bool TryGetSelectedClass(ulong clientId, out ClassId classId)
         => _selectedClass.TryGetValue(clientId, out classId);
 
-    [ServerRpc(InvokePermission = RpcInvokePermission.Everyone)]
-    public void SubmitClassSelectionServerRpc(byte classId, ServerRpcParams rpcParams = default)
+    [Rpc(SendTo.Server)]
+    public void SubmitClassSelectionServerRpc(byte classId, RpcParams rpcParams = default)
     {
         var sender = rpcParams.Receive.SenderClientId;
         _selectedClass[sender] = (ClassId)classId;

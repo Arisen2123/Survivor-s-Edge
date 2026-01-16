@@ -37,6 +37,12 @@ public class UpgradeManager : MonoBehaviour
     
     void Start()
     {
+        if (IsNgoRunning)
+        {
+            InitializeStats();
+            return;
+        }
+        
         saveManager = FindAnyObjectByType<SaveAllToFile>();
         if (saveManager == null)
         {
