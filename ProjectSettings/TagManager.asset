@@ -11,6 +11,8 @@ TagManager:
   - PlayerSpawn
   - MinimapCamera
   - HUD
+  - NetworkRoot
+  - UI Utility
   layers:
   - Default
   - TransparentFX

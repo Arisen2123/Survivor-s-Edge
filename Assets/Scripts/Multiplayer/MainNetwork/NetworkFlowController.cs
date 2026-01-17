@@ -35,7 +35,6 @@ public class NetworkFlowController : NetworkBehaviour
         {
             if (NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)
             {
-                Debug.Log("fixed log");
                 NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnLoadEventCompleted;
                 _hasTriggered = true;
             }
@@ -62,8 +61,7 @@ public class NetworkFlowController : NetworkBehaviour
     {
         if (!NetworkManager.Singleton.IsServer) return;
         if (sceneName != startingLocationScene) return;
-
-        // Only spawn once per load.
+        
         if (_spawningScheduled) return;
         _spawningScheduled = true;
 
@@ -82,7 +80,7 @@ public class NetworkFlowController : NetworkBehaviour
         {
             if (NetworkManager.Singleton.SpawnManager.GetPlayerNetworkObject(clientId) != null) continue;
 
-            byte classId = 0; // Default Mage
+            byte classId = 0;
             if (LobbyState.Instance?.Players != null)
             {
                 foreach (var p in LobbyState.Instance.Players)
