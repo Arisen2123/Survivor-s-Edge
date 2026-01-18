@@ -17,7 +17,7 @@ public static class NetworkCleanupUtility
         }
         
         var nm = Object.FindFirstObjectByType<NetworkManager>(FindObjectsInactive.Include);
-        if (nm != null && nm.gameObject.scene.name == "DontDestroyOnLoad")
+        if (nm != null)
         {
             Object.Destroy(nm.gameObject);
         }

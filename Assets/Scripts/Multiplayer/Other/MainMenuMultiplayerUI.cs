@@ -12,7 +12,12 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
     
     [SerializeField] private TMP_InputField ipInput;
     [SerializeField] private TMP_InputField portInput;
+    
+    [Header("Status Label")]
     [SerializeField] private GameObject errorText;
+    [SerializeField] private TMP_Text errorTextLabel;
+    [SerializeField] private Color statusColor = Color.white;
+    [SerializeField] private Color errorColor = Color.red;
     
     [SerializeField] private TMP_InputField portInputHost;
     
@@ -24,9 +29,47 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
     
     private bool callbacksHooked;
     private Coroutine hookRoutine;
+    
+    private void OnEnable()
+    {
+        flow = GetComponent<NetworkFlowController>();
+        lobbyUI = FindFirstObjectByType<LobbyUIController>(FindObjectsInactive.Include);
 
+        // var utilities = GameObject.FindGameObjectsWithTag("UI Utility");
+        
+        foreach (var t in GameObject.Find("Pause Menu").GetComponentsInChildren<Transform>(true))
+        {
+            if (t.gameObject.name == "ErrorTextJoin")  errorText = t.gameObject;
+            else if (t.gameObject.name == "PopUp")  popUp = t.gameObject;
+            else if (t.gameObject.name == "IPInputJoin") ipInput = t.gameObject.GetComponent<TMP_InputField>();
+            else if (t.gameObject.name == "PortInputJoin") portInput = t.gameObject.GetComponent<TMP_InputField>();
+            else if (t.gameObject.name == "PortInputHostJoin") portInputHost = t.gameObject.GetComponent<TMP_InputField>();
+            if (t.gameObject.name == "ErrorTextJoin")
+            {
+                errorText = t.gameObject;
+                if (errorTextLabel == null)
+                    errorTextLabel = errorText.GetComponentInChildren<TMP_Text>(true);
+            }
+        }
+        
+        if (popUp != null)
+            popUp.SetActive(!DisconnectReason.LocalUserInitiated);
+        DisconnectReason.Reset();
+        
+        HookCallbacksOrWait();
+    }
+
+    private void OnDisable()
+    {
+        if (hookRoutine != null)
+            StopCoroutine(hookRoutine);
+
+        UnhookCallbacks();
+    }
+    
     public void LeaveLobby()
     {
+        DisconnectReason.LocalUserInitiated = true;
         waitingForConnect = false;
         
         if (connectTimeoutRoutine != null)
@@ -57,39 +100,80 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
             NetworkManager.Singleton.Shutdown();
         }
     }
-
-
-    private void OnEnable()
+    
+    public void HostDirectIP()
     {
-        flow = GetComponent<NetworkFlowController>();
-        lobbyUI = FindFirstObjectByType<LobbyUIController>(FindObjectsInactive.Include);
-        
-        // var inputs = FindObjectsByType<TMP_InputField>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        //
-        // foreach (var input in inputs)
-        // {
-        //     
-        // }
+        var transport = (UnityTransport)NetworkManager.Singleton.NetworkConfig.NetworkTransport;
+        ushort port = ParsePort(portInputHost.text, 7777);
 
-        var utilities = GameObject.FindGameObjectsWithTag("UI Utility");
-        foreach (var utility in utilities)
-        {
-            if (utility.gameObject.name == "ErrorTextJoin")  errorText = utility;
-            else if (utility.gameObject.name == "PopUpJoin")  popUp = utility;
-            else if (utility.gameObject.name == "IPInputJoin") ipInput = utility.GetComponent<TMP_InputField>();
-            else if (utility.gameObject.name == "PortInputJoin") portInput = utility.GetComponent<TMP_InputField>();
-            else if (utility.gameObject.name == "PortInputHostJoin") portInputHost = utility.GetComponent<TMP_InputField>();
-        }
-        
-        HookCallbacksOrWait();
+        transport.SetConnectionData("0.0.0.0", port);
+        NetworkManager.Singleton.StartHost();
+
+        lobbyUI.ShowLobby();
     }
 
-    private void OnDisable()
+    public void JoinDirectIP()
     {
-        if (hookRoutine != null)
-            StopCoroutine(hookRoutine);
+        userRequestedLeave = false;
+        
+        var transport = (UnityTransport)NetworkManager.Singleton.NetworkConfig.NetworkTransport;
+        ushort port = ParsePort(portInput.text, 7777);
+        string ip = string.IsNullOrWhiteSpace(ipInput.text) ? "127.0.0.1" : ipInput.text;
 
-        UnhookCallbacks();
+        transport.SetConnectionData(ip, port);
+        
+        lobbyUI.HideLobby();
+        waitingForConnect = true;
+        errorText.SetActive(true);
+        ShowStatus("Connecting.. 0.0s");
+        
+        bool connected = NetworkManager.Singleton.StartClient();
+
+        if (!connected)
+        {
+            waitingForConnect = false;
+            ShowError("Error has occured: StartClient() returned false.");
+            return;
+        }
+        
+        if (connectTimeoutRoutine != null) StopCoroutine(connectTimeoutRoutine);
+        connectTimeoutRoutine = StartCoroutine(ConnectTimeout(5f));
+        
+    }
+
+    public void StartGameFromLobby()
+    {
+        if (!NetworkManager.Singleton.IsHost) return;
+        flow.HostStartLobby();
+    }
+
+    
+    
+    // ------------------- Helpers -------------------
+    
+    private void ShowStatus(string msg)
+    {
+        if (errorText != null) errorText.SetActive(true);
+        if (errorTextLabel != null)
+        {
+            errorTextLabel.color = statusColor;
+            errorTextLabel.text = msg;
+        }
+    }
+
+    private void ShowError(string msg)
+    {
+        if (errorText != null) errorText.SetActive(true);
+        if (errorTextLabel != null)
+        {
+            errorTextLabel.color = errorColor;
+            errorTextLabel.text = msg;
+        }
+    }
+
+    private void HideStatus()
+    {
+        if (errorText != null) errorText.SetActive(false);
     }
     
     private void HookCallbacksOrWait()
@@ -138,86 +222,6 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
         callbacksHooked = false;
     }
     
-    public void HostDirectIP()
-    {
-        var transport = (UnityTransport)NetworkManager.Singleton.NetworkConfig.NetworkTransport;
-        ushort port = ParsePort(portInputHost.text, 7777);
-
-        transport.SetConnectionData("0.0.0.0", port);
-        NetworkManager.Singleton.StartHost();
-
-        lobbyUI.ShowLobby();
-    }
-
-    public void JoinDirectIP()
-    {
-        userRequestedLeave = false;
-        var transport = (UnityTransport)NetworkManager.Singleton.NetworkConfig.NetworkTransport;
-        ushort port = ParsePort(portInput.text, 7777);
-        string ip = string.IsNullOrWhiteSpace(ipInput.text) ? "127.0.0.1" : ipInput.text;
-
-        transport.SetConnectionData(ip, port);
-        
-        lobbyUI.HideLobby();
-        waitingForConnect = true;
-        
-        bool connected = NetworkManager.Singleton.StartClient();
-
-        if (!connected)
-        {
-            waitingForConnect = false;
-            errorText.SetActive(true);
-            return;
-        }
-        
-        if (connectTimeoutRoutine != null) StopCoroutine(connectTimeoutRoutine);
-        connectTimeoutRoutine = StartCoroutine(ConnectTimeout(5f));
-        
-    }
-    
-    private IEnumerator ConnectTimeout(float seconds)
-    {
-        float t = 0f;
-        while (waitingForConnect && t < seconds)
-        {
-            t += Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        if (!waitingForConnect) yield break;
-
-        
-        waitingForConnect = false;
-        errorText.SetActive(true);
-
-        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsClient)
-            NetworkManager.Singleton.Shutdown();
-
-        lobbyUI.HideLobby();
-    }
-
-    public void StartGameFromLobby()
-    {
-        if (!NetworkManager.Singleton.IsHost) return;
-        flow.HostStartLobby();
-    }
-
-    private static ushort ParsePort(string s, ushort fallback)
-        => ushort.TryParse(s, out var p) ? p : fallback;
-    
-    
-    private void OnClientConnected(ulong clientId)
-    {
-        if (NetworkManager.Singleton == null) return;
-        if (clientId != NetworkManager.Singleton.LocalClientId) return;
-        if (!waitingForConnect) return;
-
-        waitingForConnect = false;
-        if (connectTimeoutRoutine != null) StopCoroutine(connectTimeoutRoutine);
-
-        lobbyUI.ShowLobby();
-    }
-
     private void OnClientDisconnected(ulong clientId)
     {
         waitingForConnect = false;
@@ -229,11 +233,57 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
 
         if (NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsServer)
         {
-            if (!userRequestedLeave && popUp != null)
+            if (!userRequestedLeave )
             {
-                popUp.SetActive(true);
+                ShowError("Error has occured: Host terminated the session (or connection lost).");
+                
+                if (popUp != null) popUp.SetActive(true);
+            }
+            else
+            {
+                HideStatus();
             }
         }
         userRequestedLeave = false;
     }
+    private void OnClientConnected(ulong clientId)
+    {
+        if (NetworkManager.Singleton == null) return;
+        if (clientId != NetworkManager.Singleton.LocalClientId) return;
+        if (!waitingForConnect) return;
+
+        waitingForConnect = false;
+        if (connectTimeoutRoutine != null) StopCoroutine(connectTimeoutRoutine);
+
+        HideStatus();
+        lobbyUI.ShowLobby();
+    }
+    
+    private static ushort ParsePort(string s, ushort fallback)
+        => ushort.TryParse(s, out var p) ? p : fallback;
+    
+    private IEnumerator ConnectTimeout(float seconds)
+    {
+        float t = 0f;
+        while (waitingForConnect && t < seconds)
+        {
+            t += Time.unscaledDeltaTime;
+            ShowStatus($"Connecting.. {t:0.0}s");
+            yield return null;
+        }
+
+        if (!waitingForConnect) yield break;
+
+        
+        waitingForConnect = false;
+        ShowError("Error has occured: Connection timed out.");
+        // errorText.SetActive(true);
+
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsClient)
+            NetworkManager.Singleton.Shutdown();
+
+        lobbyUI.HideLobby();
+    }
+    
+  
 }

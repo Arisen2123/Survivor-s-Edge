@@ -29,6 +29,8 @@ public class PauseMenuControls : MonoBehaviour
     private bool hostEndingSession;
     private bool callbacksHooked;
     
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
     private void OnEnable()
     {
         TryHookCallbacks();
@@ -85,26 +87,57 @@ public class PauseMenuControls : MonoBehaviour
 
     public void ReturnToMenu()
     {
-        StartCoroutine(ReturnToMenuRoutine());
+        if (!IsNgoRunning)
+        {
+            DisconnectReason.LocalUserInitiated = true;
+            SceneManager.LoadScene(menuSceneName);
+            return;
+        }
+
+        DisconnectReason.LocalUserInitiated = true;
+        if (NetworkManager.Singleton.IsHost)
+        {
+            StartCoroutine(HostReturnEveryoneToMenuThenShutdown());
+        }
+        else
+        {
+            StartCoroutine(ClientReturnToMenuRoutine());
+        }
+        
     }
 
-    private IEnumerator ReturnToMenuRoutine()
+    private IEnumerator ClientReturnToMenuRoutine()
     {
-        actions.FindActionMap("UI")?.Enable();
-        actions.FindActionMap("Player")?.Disable();
+        actions?.FindActionMap("UI")?.Enable();
+        actions?.FindActionMap("Player")?.Disable();
 
-        // If NGO is running, shut it down first and let it despawn stuff.
-        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+        var nm = NetworkManager.Singleton;
+        if (nm != null && nm.IsListening)
         {
-            hostEndingSession = true;
-            NetworkManager.Singleton.Shutdown();
-            yield return null; // let Shutdown complete despawns/DDOL transitions
+            nm.Shutdown();
+            yield return null;
         }
 
         NetworkCleanupUtility.DestroyNetworkPersistents();
-        yield return null; // let Destroy() actually execute
+        yield return null;
 
         SceneManager.LoadScene(menuSceneName);
+    }
+    
+    private IEnumerator HostReturnEveryoneToMenuThenShutdown()
+    {
+        var nm = NetworkManager.Singleton;
+        if (nm == null) yield break;
+
+        nm.SceneManager.LoadScene(menuSceneName, LoadSceneMode.Single);
+        
+        yield return new WaitForSecondsRealtime(0.5f);
+
+        nm.Shutdown();
+        NetworkCleanupUtility.DestroyNetworkPersistents();
+
+        if (SceneManager.GetActiveScene().name != menuSceneName)
+            SceneManager.LoadScene(menuSceneName);
     }
 
     public void DiscardChanges()
@@ -161,23 +194,6 @@ public class PauseMenuControls : MonoBehaviour
             }
         }
     }
-    
-    
-    private IEnumerator HostReturnEveryoneToMenuThenShutdown()
-    {
-        var nm = NetworkManager.Singleton;
-        if (nm == null) yield break;
-
-        nm.SceneManager.LoadScene(menuSceneName, LoadSceneMode.Single);
-        
-        yield return new WaitForSecondsRealtime(0.5f);
-
-        nm.Shutdown();
-        CleanupPersistentNetworkRoots();
-
-        if (SceneManager.GetActiveScene().name != menuSceneName)
-            SceneManager.LoadScene(menuSceneName);
-    }
 
     private void OnClientDisconnected(ulong clientId)
     {
@@ -186,19 +202,16 @@ public class PauseMenuControls : MonoBehaviour
 
         if (clientId != nm.LocalClientId) return;
 
+        if (!nm.IsServer && DisconnectReason.LocalUserInitiated)
+        {
+            DisconnectReason.LocalUserInitiated = false;
+        }
+
         if (nm.IsServer) return;
 
-        if (userRequestedReturn || hostEndingSession) { userRequestedReturn = false; return; }
-
-        CleanupPersistentNetworkRoots();
+        NetworkCleanupUtility.DestroyNetworkPersistents();
         if (SceneManager.GetActiveScene().name != menuSceneName)
             SceneManager.LoadScene(menuSceneName);
     }
 
-    private void CleanupPersistentNetworkRoots()
-    {
-        var roots = FindObjectsByType<PersistentNetworkRoot>(FindObjectsSortMode.None);
-        foreach (var root in roots)
-            if (root != null) Object.Destroy(root.gameObject);
-    }
 }

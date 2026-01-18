@@ -19,6 +19,20 @@ public class NetworkFlowController : NetworkBehaviour
     private bool _spawningScheduled;
     private bool _hasTriggered = false;
 
+    
+    public override void OnNetworkSpawn()
+    {
+        if (NetworkManager != null && NetworkManager.SceneManager != null)
+            NetworkManager.SceneManager.OnLoadEventCompleted += OnLoadEventCompleted;
+
+        _spawningScheduled = false;
+    }
+    
+    public override void OnNetworkDespawn()
+    {
+        if (NetworkManager != null && NetworkManager.SceneManager != null)
+            NetworkManager.SceneManager.OnLoadEventCompleted -= OnLoadEventCompleted;
+    }
     private void Start()
     {
         if (NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)
@@ -51,6 +65,8 @@ public class NetworkFlowController : NetworkBehaviour
     public void HostStartLobby()
     {
         if (!NetworkManager.Singleton.IsHost) return;
+        
+        _spawningScheduled = false;
         
         NetworkManager.Singleton.SceneManager.LoadScene(startingLocationScene, LoadSceneMode.Single);
     }

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6423795389390913900}
   - component: {fileID: 228384131836495547}
   m_Layer: 0
-  m_Name: Network
+  m_Name: NetworkManager
   m_TagString: NetworkRoot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
