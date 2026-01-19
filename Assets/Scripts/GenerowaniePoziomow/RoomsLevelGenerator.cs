@@ -11,6 +11,7 @@ public class RoomsLevelGenerator : MonoBehaviour
     public static List<Vector3Int> RoomsCenter;
     public int MapWidth = 20;
     public int MapHeight = 20;
+    public int MaximumWalkers = 7;
     public int NumberOfRooms;
     public Transform SpawnPoint;
     
@@ -42,7 +43,7 @@ public class RoomsLevelGenerator : MonoBehaviour
             roomsGen.MapMaxY = pos.y + roomSize;
             roomsGen.MapMinY = pos.y;
             roomsGen.FillPercentage = 0.7f;
-            roomsGen.MaximumWalkers = 7;
+            roomsGen.MaximumWalkers = MaximumWalkers;
             roomsGen.RoomSize = roomSize;
             if (i == 0)
                 SpawnPoint.position = new Vector3Int((pos.x + roomSize + pos.x) / 2, (pos.y + roomSize + pos.y) / 2, 0);

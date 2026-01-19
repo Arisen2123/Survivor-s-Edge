@@ -64,7 +64,7 @@ public class RandomWalkManyRooms : MonoBehaviour
     public void CreateFloors()
     {
         int safetyIterator = 0;
-        while ((float)TileCount / (float)(RoomSize*RoomSize) < FillPercentage && safetyIterator < 500)
+        while ((float)TileCount / (float)(RoomSize*RoomSize) < FillPercentage && safetyIterator < 5000)
         {
             safetyIterator++;
             for (int i = 0; i < Walkers.Count; i++)
@@ -112,7 +112,7 @@ public class RandomWalkManyRooms : MonoBehaviour
         int updatedCount = Walkers.Count;
         for (int i = updatedCount -1; i >= 0; i--)
         {
-            if (Random.value < 0.5f && Walkers.Count > 1)
+            if (Random.value < 0.4f && Walkers.Count > 1)
             {
                 Walkers.RemoveAt(i);
             }

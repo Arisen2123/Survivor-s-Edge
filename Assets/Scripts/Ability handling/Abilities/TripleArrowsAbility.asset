@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: TripleArrowsAbility
   m_EditorClassIdentifier: Assembly-CSharp::TripleArrows
   name: TripleArrow
-  icon: {fileID: 21300000, guid: eed1ebcab0d6c3743950949d537f1f5b, type: 3}
+  icon: {fileID: -4484802654268288971, guid: 9a0fb13265e1a274dbe38d9887b1d44d, type: 3}
   description: 3 arrows
   cooldownTime: 6
   activeTime: 0
   remainingActiveTime: 0
   manaCost: 0
   abilityPointCost: 0
-  currentCooldownTime: -0.00045486586
+  currentCooldownTime: 0
   useAbilityAction:
-    m_Name: Spell Slot 4
+    m_Name: Spell Slot 3
     m_Type: 1
     m_ExpectedControlType: 
-    m_Id: 7b731cf2-ac25-48c7-8c89-6f8c2e800669
+    m_Id: df6ceb03-46e6-4ee6-bd6a-78068b9f8f17
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []

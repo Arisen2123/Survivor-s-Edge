@@ -688,7 +688,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -793466505
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 8652515607064153784, guid: 888e635db63547a419f296ccc81982a5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2689,7 +2689,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -793466505
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -8184,6 +8184,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseControll
   player: {fileID: 550427906}
   anim: {fileID: 550427900}
+  MoveState: 0
+  dashSpeedDrop: 0
+  dashSpeed: 0
+  minimumDashSpeed: 0
 --- !u!95 &550427900
 Animator:
   serializedVersion: 7
@@ -8273,7 +8277,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 2847894867104497665, guid: fb8850ffd27ea01418c370460241cb40, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8384,7 +8388,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!195 &550427906
 NavMeshAgent:
@@ -9868,6 +9872,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseControll
   player: {fileID: 725028423}
   anim: {fileID: 725028417}
+  MoveState: 0
+  dashSpeedDrop: 0
+  dashSpeed: 0
+  minimumDashSpeed: 0
 --- !u!95 &725028417
 Animator:
   serializedVersion: 7
@@ -9957,7 +9965,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 2847894867104497665, guid: fb8850ffd27ea01418c370460241cb40, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -10068,7 +10076,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!195 &725028423
 NavMeshAgent:
@@ -12530,7 +12538,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
+  m_VoxelSize: 0.13333334
   m_BuildHeightMesh: 0
   m_MinRegionArea: 0
   m_HideEditorLogs: 0
@@ -18697,7 +18705,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1857201601
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -23864,7 +23872,7 @@ MonoBehaviour:
   strText: {fileID: 215157076}
   dexText: {fileID: 1219336255}
   intText: {fileID: 1272809455}
-  penText: {fileID: 1838386777}
+  critText: {fileID: 0}
 --- !u!114 &1510395158
 MonoBehaviour:
   m_ObjectHideFlags: 0

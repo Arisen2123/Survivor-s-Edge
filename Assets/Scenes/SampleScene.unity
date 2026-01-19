@@ -9572,11 +9572,11 @@ Transform:
   m_GameObject: {fileID: 652810502}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10, y: 10, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1666226441}
+  m_Father: {fileID: 1304372969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &652810504
 TilemapRenderer:
@@ -10685,7 +10685,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 734051590}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.25
+  m_Radius: 0.4
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -11629,11 +11629,11 @@ Transform:
   m_GameObject: {fileID: 764783314}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10, y: 10, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1666226441}
+  m_Father: {fileID: 1304372969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &764783316
 TilemapRenderer:
@@ -21888,10 +21888,13 @@ Transform:
   m_GameObject: {fileID: 1304372968}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10, y: 10, z: 0}
+  m_LocalPosition: {x: 40, y: 40, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 764783315}
+  - {fileID: 652810503}
+  - {fileID: 1911401396}
   m_Father: {fileID: 1666226441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &1304372970
@@ -27703,9 +27706,10 @@ MonoBehaviour:
   roomsGen: {fileID: 1399284617}
   MapWidth: 100
   MapHeight: 100
-  NumberOfRooms: 20
+  MaximumWalkers: 20
+  NumberOfRooms: 1
   SpawnPoint: {fileID: 148934604}
-  roomSize: 20
+  roomSize: 90
 --- !u!114 &1399284622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31822,7 +31826,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1616704759
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -32845,9 +32849,6 @@ Transform:
   - {fileID: 1214590077}
   - {fileID: 1707298065}
   - {fileID: 1304372969}
-  - {fileID: 764783315}
-  - {fileID: 652810503}
-  - {fileID: 1911401396}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1669985393
@@ -43172,7 +43173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 237474795004275112, guid: 4a1da7df700bfa04fae5831af06f68d2, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7058391227508948388, guid: 4a1da7df700bfa04fae5831af06f68d2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -44920,11 +44921,11 @@ Transform:
   m_GameObject: {fileID: 1911401395}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10, y: 10, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1666226441}
+  m_Father: {fileID: 1304372969}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &1911401397
 TilemapRenderer:
@@ -48384,11 +48385,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2960188351866317990, guid: 4819af1651f650d4788dff09a505442c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.48
+      value: -14.54
       objectReference: {fileID: 0}
     - target: {fileID: 2960188351866317990, guid: 4819af1651f650d4788dff09a505442c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.9
+      value: -1.18
       objectReference: {fileID: 0}
     - target: {fileID: 2960188351866317990, guid: 4819af1651f650d4788dff09a505442c, type: 3}
       propertyPath: m_LocalPosition.z
