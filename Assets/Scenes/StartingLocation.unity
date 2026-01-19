@@ -266,6 +266,7 @@ MonoBehaviour:
   pauseGameOptionsObj: {fileID: 0}
   confirmUnsavedObj: {fileID: 470364093}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  menuSceneName: MainMenu
 --- !u!114 &22600329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23350,6 +23351,22 @@ PrefabInstance:
     - target: {fileID: 2928911037255499053, guid: c36d0a84656cf254a92bb760534f6598, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6016901306467430483, guid: c36d0a84656cf254a92bb760534f6598, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6016901306467430483, guid: c36d0a84656cf254a92bb760534f6598, type: 3}
+      propertyPath: m_MatchWidthOrHeight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6016901306467430483, guid: c36d0a84656cf254a92bb760534f6598, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1920
+      objectReference: {fileID: 0}
+    - target: {fileID: 6016901306467430483, guid: c36d0a84656cf254a92bb760534f6598, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1080
       objectReference: {fileID: 0}
     - target: {fileID: 8355027235265715470, guid: c36d0a84656cf254a92bb760534f6598, type: 3}
       propertyPath: m_Name

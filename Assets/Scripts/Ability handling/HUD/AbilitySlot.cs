@@ -171,6 +171,12 @@ public class AbilitySlot : MonoBehaviour, IDropHandler
                 if (netAbilities == null) return;
                 
                 Debug.Log("Ability ID: " + abilityId);
+
+                for (int i = 0; i < PlayerNetAbilities.SlotCount; i++)
+                {
+                    if (i == slotNumber -1) continue;
+                    if (netAbilities.GetSlot(i) == abilityId) return;
+                }
                 
                 netAbilities.RequestEquip(slotNumber - 1, abilityId);
             }

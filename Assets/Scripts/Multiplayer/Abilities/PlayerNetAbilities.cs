@@ -124,6 +124,18 @@ public class PlayerNetAbilities : NetworkBehaviour
             case 5: Cooldown6.Value = cooldown; break;
         }
     }
+
+    public bool IsAlreadyEquipped(int abilityId, int ignoreSlotIndex = -1)
+    {
+        if (abilityId == 0) return false;
+
+        for (int i = 0; i < SlotCount; i++)
+        {
+            if (i == ignoreSlotIndex) continue;
+            if (GetSlot(i) == abilityId) return true;
+        }
+        return false;
+    }
     
     // ---------- Client-side wrappers ----------
     
@@ -167,6 +179,12 @@ public class PlayerNetAbilities : NetworkBehaviour
             
             Debug.Log($"is allowed: {IsAbilitAllowedForMe(abilityId)}");
             if (!IsAbilitAllowedForMe(abilityId)) return;
+
+            if (IsAlreadyEquipped(abilityId, slotIndex))
+            {
+                Debug.LogWarning($"EquipSlotServerRpc Reject duplicate abilityId {abilityId} (already equipped).");
+                return;
+            }
         }
 
         SetSlot(slotIndex, abilityId);
