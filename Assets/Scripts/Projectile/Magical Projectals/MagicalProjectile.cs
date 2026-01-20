@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public class MagicalProjectile : MonoBehaviour
@@ -10,6 +11,8 @@ public class MagicalProjectile : MonoBehaviour
     private Vector3 direction;
 
     public bool moving = true;
+
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
     private void Awake()
     {
@@ -34,6 +37,8 @@ public class MagicalProjectile : MonoBehaviour
         moving = true;
         gameObject.SetActive(false);
         boxCollider.enabled = false;
+        
+        gameObject.GetComponent<NetDispawnOnHit>().Despawn();
     }
 
     public void SetDirection(Vector3 _target, Vector3 _start)
@@ -44,8 +49,11 @@ public class MagicalProjectile : MonoBehaviour
         float angleRadians = Mathf.Atan2(direction.y, direction.x);
         float angleDegrees = angleRadians * Mathf.Rad2Deg;
         transform.eulerAngles = new Vector3(0, 0, angleDegrees);
-        gameObject.SetActive(true);
-        boxCollider.enabled = true;
+        if (!IsNgoRunning)
+        {
+            gameObject.SetActive(true);
+            boxCollider.enabled = true;
+        }
         direction = direction.normalized;
     }
 }

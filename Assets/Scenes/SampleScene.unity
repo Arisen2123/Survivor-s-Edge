@@ -2607,6 +2607,7 @@ MonoBehaviour:
   pauseGameOptionsObj: {fileID: 0}
   confirmUnsavedObj: {fileID: 405862442}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  menuSceneName: MainMenu
 --- !u!114 &63495622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2957,6 +2958,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &69046993
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -3809,6 +3812,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &153824641
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -4393,6 +4398,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &196542880
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -4894,7 +4901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayer
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayerID
@@ -5811,6 +5818,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &353568021
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -6026,6 +6035,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &357393544
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -6525,6 +6536,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &383100507
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -9196,6 +9209,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &604477881
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -11093,6 +11108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityChoiceHolder
   mageAbilities: {fileID: 11400000, guid: 24f7729adc8a44746a35295f6ba05d93, type: 2}
   hunterAbilities: {fileID: 11400000, guid: 61a13b1f1701c9a44be01a0dfc15df1a, type: 2}
+  abilityDb: {fileID: 0}
 --- !u!114 &761311273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12185,6 +12201,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &824016075
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -12621,6 +12639,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &907810540
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -18246,6 +18266,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1104457709
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -18718,6 +18740,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1135671617
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -19228,7 +19252,6 @@ MonoBehaviour:
   width: 64
   height: 32
   startPosition: {x: -24, y: -18, z: 0}
-  pointer: {fileID: 1705164154}
 --- !u!483693784 &1214590079
 TilemapRenderer:
   m_ObjectHideFlags: 0
@@ -20487,6 +20510,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1281680399
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -24923,6 +24948,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1328724865
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -25308,7 +25335,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayer
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayerID
@@ -26188,6 +26215,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1394115901
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -26710,6 +26739,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1439838848
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -30263,6 +30294,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1620114285
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -30999,6 +31032,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1664180897
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -41603,6 +41638,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1778731855
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -42836,7 +42873,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayer
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayerID
@@ -43686,6 +43723,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1947671180
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -44403,6 +44442,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1965038277
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -46562,6 +46603,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4791084729327376801, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1171501776
+      objectReference: {fileID: 0}
+    - target: {fileID: -4791084729327376801, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4791084729327376801, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2068949861
+      objectReference: {fileID: 0}
     - target: {fileID: 1256828718506136325, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.32

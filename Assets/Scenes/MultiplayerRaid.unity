@@ -2410,7 +2410,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &62818515
 Transform:
   m_ObjectHideFlags: 0
@@ -2534,6 +2534,7 @@ MonoBehaviour:
   pauseGameOptionsObj: {fileID: 0}
   confirmUnsavedObj: {fileID: 405862442}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  menuSceneName: MainMenu
 --- !u!114 &63495622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2850,6 +2851,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &69046993
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -3188,7 +3191,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &99085054
 Transform:
   m_ObjectHideFlags: 0
@@ -3610,6 +3613,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &153824641
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -4194,6 +4199,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &196542880
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -4632,9 +4639,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2055726540
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 755227541
+      objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayer
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayerID
@@ -4802,6 +4821,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 62818515}
     m_Modifications:
+    - target: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1923948666
+      objectReference: {fileID: 0}
+    - target: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3686118447
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
       propertyPath: m_Name
       value: FireArrow (2)
@@ -5365,6 +5396,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &353568021
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -5580,6 +5613,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &357393544
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -6079,6 +6114,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &383100507
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -8100,6 +8137,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2610726035
+      objectReference: {fileID: 0}
+    - target: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 239832161
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8734,6 +8783,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &604477881
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -9256,7 +9307,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &660726424
 Transform:
   m_ObjectHideFlags: 0
@@ -10442,6 +10493,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3582833761
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2364223012
+      objectReference: {fileID: 0}
     - target: {fileID: 5203721024092011597, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
       propertyPath: pointer
       value: 
@@ -10508,6 +10571,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AbilityChoiceHolder
   mageAbilities: {fileID: 11400000, guid: 24f7729adc8a44746a35295f6ba05d93, type: 2}
   hunterAbilities: {fileID: 11400000, guid: 61a13b1f1701c9a44be01a0dfc15df1a, type: 2}
+  abilityDb: {fileID: 0}
 --- !u!114 &761311273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10554,6 +10618,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 62818515}
     m_Modifications:
+    - target: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 409568470
+      objectReference: {fileID: 0}
+    - target: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3686118447
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
       propertyPath: m_Name
       value: FireArrow (1)
@@ -11595,6 +11671,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &824016075
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -11684,6 +11762,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1219162843}
     m_Modifications:
+    - target: {fileID: -7455955340423427751, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 771904374
+      objectReference: {fileID: 0}
+    - target: {fileID: -7455955340423427751, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7455955340423427751, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1844121029
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
       propertyPath: m_Name
       value: TripleArrowBase (1)
@@ -11839,7 +11929,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &890038086
 Transform:
   m_ObjectHideFlags: 0
@@ -12031,6 +12121,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &907810540
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -17278,6 +17370,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4791084729327376801, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 762127176
+      objectReference: {fileID: 0}
+    - target: {fileID: -4791084729327376801, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4791084729327376801, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2068949861
+      objectReference: {fileID: 0}
     - target: {fileID: 1256828718506136325, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.91
@@ -17637,6 +17741,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2793778165
+      objectReference: {fileID: 0}
+    - target: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 239832161
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17740,6 +17856,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1104457709
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -17990,7 +18108,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1124207558
 Transform:
   m_ObjectHideFlags: 0
@@ -18025,7 +18143,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1129505742
 Transform:
   m_ObjectHideFlags: 0
@@ -18212,6 +18330,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1135671617
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -18696,7 +18816,6 @@ MonoBehaviour:
   width: 64
   height: 32
   startPosition: {x: -24, y: -18, z: 0}
-  pointer: {fileID: 0}
 --- !u!483693784 &1214590079
 TilemapRenderer:
   m_ObjectHideFlags: 0
@@ -19005,7 +19124,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1219162843
 Transform:
   m_ObjectHideFlags: 0
@@ -19616,6 +19735,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 756430437
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2364223012
+      objectReference: {fileID: 0}
     - target: {fileID: 5203721024092011597, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
       propertyPath: pointer
       value: 
@@ -19950,6 +20081,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1281680399
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -24386,6 +24519,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1328724865
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -24666,9 +24801,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 556351097
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 755227541
+      objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayer
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayerID
@@ -25507,6 +25654,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1394115901
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -25968,6 +26117,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1439838848
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -29511,6 +29662,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1620114285
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -29769,6 +29922,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1219162843}
     m_Modifications:
+    - target: {fileID: -7455955340423427751, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3204951971
+      objectReference: {fileID: 0}
+    - target: {fileID: -7455955340423427751, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7455955340423427751, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1844121029
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
       propertyPath: m_Name
       value: TripleArrowBase
@@ -29909,6 +30074,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 99085054}
     m_Modifications:
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 266671118
+      objectReference: {fileID: 0}
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1635455977
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
       propertyPath: m_Name
       value: BaseArrow (3)
@@ -30237,6 +30414,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1664180897
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -30327,7 +30506,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1669985394
 Transform:
   m_ObjectHideFlags: 0
@@ -30422,6 +30601,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 99085054}
     m_Modifications:
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3188899858
+      objectReference: {fileID: 0}
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1635455977
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
       propertyPath: m_Name
       value: BaseArrow (2)
@@ -40703,6 +40894,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1778731855
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -40960,6 +41153,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 99085054}
     m_Modifications:
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3336171075
+      objectReference: {fileID: 0}
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1635455977
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
       propertyPath: m_Name
       value: BaseArrow
@@ -41929,9 +42134,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2338562968
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 755227541
+      objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayer
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5065220162787168511, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_SortingLayerID
@@ -42263,6 +42480,18 @@ PrefabInstance:
     - target: {fileID: 1884063000585805656, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 450190736
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2364223012
       objectReference: {fileID: 0}
     - target: {fileID: 5203721024092011597, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
       propertyPath: pointer
@@ -42776,6 +43005,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1947671180
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -43432,6 +43663,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragNDrop
   canvas: {fileID: 1989832264}
   ability: {fileID: 0}
+  abilityId: 0
+  db: {fileID: 0}
 --- !u!225 &1965038277
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -44370,6 +44603,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3466359961
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2364223012
+      objectReference: {fileID: 0}
     - target: {fileID: 5203721024092011597, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
       propertyPath: pointer
       value: 
@@ -44494,6 +44739,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1219162843}
     m_Modifications:
+    - target: {fileID: -7455955340423427751, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1739711132
+      objectReference: {fileID: 0}
+    - target: {fileID: -7455955340423427751, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7455955340423427751, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1844121029
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
       propertyPath: m_Name
       value: TripleArrowBase (2)
@@ -45160,6 +45417,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 99085054}
     m_Modifications:
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1460544950
+      objectReference: {fileID: 0}
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1635455977
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
       propertyPath: m_Name
       value: BaseArrow (1)
@@ -45406,6 +45675,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1090529304
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 755227541
+      objectReference: {fileID: 0}
     - target: {fileID: 5965746817766146064, guid: 517ce23826412804680bb91c980436c3, type: 3}
       propertyPath: m_Name
       value: Firebolt
@@ -45423,6 +45704,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 62818515}
     m_Modifications:
+    - target: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3435186275
+      objectReference: {fileID: 0}
+    - target: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 3686118447
+      objectReference: {fileID: 0}
     - target: {fileID: 197473834146650534, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
       propertyPath: m_Name
       value: FireArrow
@@ -45523,6 +45816,18 @@ PrefabInstance:
     - target: {fileID: 1884063000585805656, guid: 93b48971b7856e34095393705a4cd080, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3963513023
+      objectReference: {fileID: 0}
+    - target: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 239832161
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

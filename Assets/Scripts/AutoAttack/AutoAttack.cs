@@ -1,8 +1,9 @@
 using UnityEngine;
 using Unity.Mathematics;
+using Unity.Netcode;
 using Unity.VisualScripting;
 
-public class AutoAttack : MonoBehaviour
+public class AutoAttack : NetworkBehaviour
 {
     [SerializeField] private Transform EnemyPointer;
     private Vector3 target;
@@ -16,6 +17,9 @@ public class AutoAttack : MonoBehaviour
     private float cooldownTimer = Mathf.Infinity;
     private SpriteRenderer SR;
     
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+
+    
     void Start()
     {
         SR = GetComponent<SpriteRenderer>();
@@ -23,6 +27,9 @@ public class AutoAttack : MonoBehaviour
     
     void Update()
     {
+        if (IsNgoRunning && !IsOwner)
+            return;
+        
             Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, attackRange, enemyLayer);
             if (enemiesInRange.Length == 0) 
                 return;

@@ -20,12 +20,12 @@ GameObject:
   - component: {fileID: 7000469275484505502}
   - component: {fileID: 1847272965616092793}
   - component: {fileID: 4793428731462641011}
+  - component: {fileID: 7586557379370917363}
   - component: {fileID: 6156816278942706192}
   - component: {fileID: 8836892883571425691}
   - component: {fileID: 2729953317111740629}
   - component: {fileID: 1877409045633531991}
   - component: {fileID: 5707674263224138787}
-  - component: {fileID: 7586557379370917363}
   - component: {fileID: 6416163952128360675}
   m_Layer: 10
   m_Name: Player (Hunter)
@@ -289,7 +289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseAttack
   EnemyPointer: {fileID: 0}
-  attackRange: 4
+  attackRange: 6
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -351,6 +351,31 @@ MonoBehaviour:
   abilityDb: {fileID: 0}
   netAbilities: {fileID: 0}
   netStats: {fileID: 0}
+--- !u!114 &7586557379370917363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2267168727374638875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1295745354
+  InScenePlacedSourceGlobalObjectIdHash: 1295745354
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &6156816278942706192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -363,6 +388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c94d11e87642c8b4caa143b010817068, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoAttack
+  ShowTopMostFoldoutHeaderGroup: 1
   EnemyPointer: {fileID: 0}
   attackRange: 4
   enemyLayer:
@@ -382,11 +408,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39323d40c0fa041408c3259e7cb3f3b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileControl
+  ShowTopMostFoldoutHeaderGroup: 1
   projectiles:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  basicProjectileHolder: {fileID: 0}
   anim: {fileID: 7000469275484505502}
   SpecialArrows: []
   fireArrowsHolder: {fileID: 0}
@@ -394,6 +422,11 @@ MonoBehaviour:
   TripleArrowsHolder: {fileID: 0}
   arrowType: 1
   SpecialArrowsNumber: 0
+  arrowPrefab: {fileID: 0}
+  fireboltPrefab: {fileID: 0}
+  fireArrowPrefab: {fileID: 0}
+  iceArrowPrefab: {fileID: 0}
+  tripleArrowPrefab: {fileID: 0}
 --- !u!114 &2729953317111740629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -440,31 +473,6 @@ MonoBehaviour:
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
   regenerationCooldown: 5
---- !u!114 &7586557379370917363
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2267168727374638875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1295745354
-  InScenePlacedSourceGlobalObjectIdHash: 1295745354
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 0
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
 --- !u!114 &6416163952128360675
 MonoBehaviour:
   m_ObjectHideFlags: 0

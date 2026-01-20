@@ -2,6 +2,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using Unity.Netcode;
 using UnityEngine.UIElements;
 
 public class MageEnemyFSM : MonoBehaviour
@@ -27,6 +28,8 @@ public class MageEnemyFSM : MonoBehaviour
     private float cooldownTeleportTimer = Mathf.Infinity;
     public float cooldownTeleport;
     
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
 
     void Start()
     {
@@ -36,10 +39,17 @@ public class MageEnemyFSM : MonoBehaviour
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         currentState = EnemyState.Patrol;
+
+        if (IsNgoRunning)
+        {
+            if (agent != null) agent.enabled = NetworkManager.Singleton.IsServer;
+        }
     }
     
     void Update()
     {
+        if (IsNgoRunning) return;
+        
         switch (currentState)
         {
             case EnemyState.Patrol:

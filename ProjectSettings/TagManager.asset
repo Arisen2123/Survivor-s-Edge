@@ -13,6 +13,11 @@ TagManager:
   - HUD
   - NetworkRoot
   - UI Utility
+  - MagicProjectile
+  - BasicArrow
+  - IceHolder
+  - TripleHolder
+  - FireHolder
   layers:
   - Default
   - TransparentFX

@@ -25,8 +25,12 @@ public class MeleeEnemyAttackRange : MonoBehaviour
     {
         if (other.GetComponent<Player>() != null)
         {
-            IDamageable player = other.gameObject.GetComponent<IDamageable>();
-            player.TakeHit(MelleAttack());
+            var player = other.gameObject.GetComponent<PlayerDamageFacade>();
+            if (player == null) return;
+            
+            player.ApplyHit(MelleAttack());
+            // IDamageable player = other.gameObject.GetComponent<IDamageable>();
+            // player.TakeHit(MelleAttack());
         }
     }
     

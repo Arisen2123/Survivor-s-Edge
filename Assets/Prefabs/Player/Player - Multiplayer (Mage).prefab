@@ -299,7 +299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseAttack
   EnemyPointer: {fileID: 0}
-  attackRange: 4
+  attackRange: 6
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -342,7 +342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 693602864
+  GlobalObjectIdHash: 3496407493
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -396,6 +396,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c94d11e87642c8b4caa143b010817068, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoAttack
+  ShowTopMostFoldoutHeaderGroup: 1
   EnemyPointer: {fileID: 0}
   attackRange: 4
   enemyLayer:
@@ -415,11 +416,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39323d40c0fa041408c3259e7cb3f3b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileControl
+  ShowTopMostFoldoutHeaderGroup: 1
   projectiles:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  basicProjectileHolder: {fileID: 0}
   anim: {fileID: 6334788961733962030}
   SpecialArrows: []
   fireArrowsHolder: {fileID: 0}
@@ -427,6 +430,11 @@ MonoBehaviour:
   TripleArrowsHolder: {fileID: 0}
   arrowType: 0
   SpecialArrowsNumber: 0
+  arrowPrefab: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
+  fireboltPrefab: {fileID: 4620427369260993136, guid: 517ce23826412804680bb91c980436c3, type: 3}
+  fireArrowPrefab: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
+  iceArrowPrefab: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
+  tripleArrowPrefab: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
 --- !u!114 &8032288526695872146
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,41 +1,96 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
+using Unity.Netcode;
 
-public class ProjectileControl : MonoBehaviour
+public class ProjectileControl : NetworkBehaviour
 {
+    [Header("Singleplayer pool")]
     [SerializeField] private GameObject[] projectiles;
-    public static Vector3 target;
+
+    [SerializeField] private GameObject basicProjectileHolder;
+
+    [Header("Animation")]
     [SerializeField] private Animator anim;
+    
+    public static Vector3 target;
+    
+    [Header("Special arrows (singleplayer)")]
     [SerializeField] public List<GameObject> SpecialArrows;
     [SerializeField] private GameObject fireArrowsHolder;
     [SerializeField] private GameObject IceArrowsHolder;
     [SerializeField] private GameObject TripleArrowsHolder;
+
     public SpecialArrowsType arrowType;
     public int SpecialArrowsNumber = 0;
+        
+    private bool refreshQueued;
+    
+    [Header("Multiplayer prefabs (must have NetworkObject)")]
+    [SerializeField] private NetworkObject arrowPrefab;
+    [SerializeField] private NetworkObject fireboltPrefab;
+    [SerializeField] private NetworkObject fireArrowPrefab;
+    [SerializeField] private NetworkObject iceArrowPrefab;
+    [SerializeField] private NetworkObject tripleArrowPrefab;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+
+    private void Awake()
+    {
+        if (IsNgoRunning) return;
+        ResetReferences();
+        QueueRefresh();
+    }
+
     public void ArrowShoot()
     {
-        if(SpecialArrowsNumber == 0) projectiles[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
+        if (IsNgoRunning)
+        {
+            if (!IsOwner) return;
+
+            // decide which projectile to spawn based on special arrows counter/type
+            var typeToShoot = (SpecialArrowsNumber > 0) ? arrowType : SpecialArrowsType.None;
+            ArrowShootServerRpc(target, transform.position, typeToShoot);
+
+            if (SpecialArrowsNumber > 0)
+                SpecialArrowsNumber--;
+
+            return;
+        }
+
+        ResetReferences();
+        if (SpecialArrowsNumber == 0)
+        {
+            var projectile = projectiles[GetProjectile()];
+            projectile.GetComponent<ProjectileDamageSource>().InitFromShooter(this.gameObject);
+            projectile.GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
+        }
         else
         {
-            SpecialArrows[GetProjectile()].GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
+            var projectile = SpecialArrows[GetProjectile()];
+            projectile.GetComponent<ProjectileDamageSource>().InitFromShooter(this.gameObject);
+            projectile.GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
             SpecialArrowsNumber--;
         }
     }
-    
+
     public void MagicShoot()
     {
-        projectiles[GetProjectile()].GetComponent<MagicalProjectile>().SetDirection(target, transform.position);
-    }
-
-    private int GetProjectile()
-    {
-        for (int i = 0; i < projectiles.Length; i++)
+        if (IsNgoRunning)
         {
-            if (!projectiles[i].activeInHierarchy)
-                return i;
+            if (!IsOwner) return;
+
+            MagicShootServerRpc(target, transform.position);
+            return;
         }
-        return 0;
+
+        ResetReferences();
+        var projectile = projectiles[GetProjectile()];
+        projectile.GetComponent<ProjectileDamageSource>().InitFromShooter(this.gameObject);
+        projectile.GetComponent<MagicalProjectile>().SetDirection(target, transform.position);
     }
+    
+    
     
     public void AttackEnd()
     {
@@ -48,11 +103,52 @@ public class ProjectileControl : MonoBehaviour
     
     public enum SpecialArrowsType
     {
+        None,
         FireA,
         IceA,
         TripleA
     }
 
+    // -------------------- Server RPCs --------------------
+    [ServerRpc]
+    private void ArrowShootServerRpc(Vector3 tgt, Vector3 start, SpecialArrowsType specialType, ServerRpcParams rpcParams = default)
+    {
+        if (specialType == SpecialArrowsType.TripleA)
+        {
+            SpawnTripleArrowsServer(start, tgt);
+            return;
+        }
+
+        NetworkObject prefab = ResolveArrowPrefabForMp(specialType);
+        if (prefab == null) return;
+
+        var projNo = Instantiate(prefab, start, Quaternion.identity);
+        projNo.GetComponent<ProjectileDamageSource>()?.InitFromShooter(gameObject);
+
+        var arrow = projNo.GetComponent<ArrowProjectile>();
+        if (arrow != null) arrow.SetDirection(tgt, start);
+
+        projNo.Spawn(true);
+    }
+    
+    [ServerRpc]
+    private void MagicShootServerRpc(Vector3 tgt, Vector3 start, ServerRpcParams rpcParams = default)
+    {
+        NetworkObject prefab = ResolveMagicPrefabForMp();
+        if (prefab == null) return;
+
+        var projNo = Instantiate(prefab, start, Quaternion.identity);
+
+        projNo.GetComponent<ProjectileDamageSource>()?.InitFromShooter(this.gameObject);
+
+        var magic = projNo.GetComponent<MagicalProjectile>();
+        if (magic != null) magic.SetDirection(tgt, start);
+
+        projNo.Spawn(true);
+    }
+    
+    // -------------------- Helpers --------------------
+    
     public void refillArrows(SpecialArrowsType arrowType)
     {
         if (arrowType == SpecialArrowsType.FireA)
@@ -79,5 +175,107 @@ public class ProjectileControl : MonoBehaviour
                 SpecialArrows.Add(arrow.gameObject);
             }
         }
+    }
+    
+    private int GetProjectile()
+    {
+        for (int i = 0; i < projectiles.Length; i++)
+        {
+            if (!projectiles[i].activeInHierarchy)
+                return i;
+        }
+        return 0;
+    }
+    
+    private int GetSpecialProjectile()
+    {
+        for (int i = 0; i < SpecialArrows.Count; i++)
+            if (!SpecialArrows[i].activeInHierarchy)
+                return i;
+        return 0;
+    }
+    
+    private NetworkObject ResolveMagicPrefabForMp()
+    {
+        return fireboltPrefab;
+    }
+
+    private NetworkObject ResolveArrowPrefabForMp(SpecialArrowsType specialType)
+    {
+        if (specialType == SpecialArrowsType.FireA) return fireArrowPrefab;
+        if (specialType == SpecialArrowsType.IceA) return iceArrowPrefab;
+        if (specialType == SpecialArrowsType.TripleA) return tripleArrowPrefab;
+
+        
+        return arrowPrefab;
+    }
+    private void ResetReferences()
+    {
+        if (fireArrowsHolder == null) fireArrowsHolder = GameObject.Find("FireArrowHolder");
+        if (IceArrowsHolder == null) IceArrowsHolder = GameObject.Find("IceArrowHolder");
+        if (TripleArrowsHolder == null) TripleArrowsHolder = GameObject.Find("TripleArrowHolder");
+
+        if (basicProjectileHolder == null)
+            basicProjectileHolder = CompareTag("Mage") ? GameObject.Find("FireboltHolder") : GameObject.Find("ArrowHolder");
+
+        if (basicProjectileHolder == null) { QueueRefresh(); return; }
+
+        var sources = basicProjectileHolder.GetComponentsInChildren<ProjectileDamageSource>(true);
+        if (sources == null || sources.Length == 0) { QueueRefresh(); return; }
+
+        if (projectiles == null || projectiles.Length != sources.Length)
+            projectiles = new GameObject[sources.Length];
+
+        for (int i = 0; i < sources.Length; i++)
+            projectiles[i] = sources[i].gameObject;
+    }
+
+    private void QueueRefresh()
+    {
+        if (refreshQueued) return;
+        refreshQueued = true;
+        Invoke(nameof(DeferredRefresh), 0f);
+    }
+
+    private void DeferredRefresh()
+    {
+        refreshQueued = false;
+        ResetReferences();
+    }
+    
+    private void SpawnTripleArrowsServer(Vector3 start, Vector3 tgt)
+    {
+        if (arrowPrefab == null) return;
+
+        Vector3 dir = (tgt - start);
+        if (dir.sqrMagnitude < 0.0001f)
+            dir = Vector3.right;
+
+        SpawnOneArrowServer(start, dir, 0f);
+        SpawnOneArrowServer(start, dir, -45f);
+        SpawnOneArrowServer(start, dir, 45f);
+    }
+
+    private void SpawnOneArrowServer(Vector3 start, Vector3 baseDir, float angleDeg)
+    {
+        var projNo = Instantiate(arrowPrefab, start, Quaternion.identity);
+
+        projNo.GetComponent<ProjectileDamageSource>()?.InitFromShooter(gameObject);
+
+        Vector3 rotatedDir = Rotate2D(baseDir.normalized, angleDeg);
+        Vector3 newTarget = start + rotatedDir * 10f;
+
+        var arrow = projNo.GetComponent<ArrowProjectile>();
+        if (arrow != null) arrow.SetDirection(newTarget, start);
+
+        projNo.Spawn(true);
+    }
+
+    private static Vector3 Rotate2D(Vector3 v, float degrees)
+    {
+        float rad = degrees * Mathf.Deg2Rad;
+        float cos = Mathf.Cos(rad);
+        float sin = Mathf.Sin(rad);
+        return new Vector3(v.x * cos - v.y * sin, v.x * sin + v.y * cos, 0f);
     }
 }

@@ -1,18 +1,25 @@
+using Unity.Netcode;
 using UnityEngine;
 using IDamageable = InterfaceDamageable.IDamageable;
 public class BaseArrowDamage : MonoBehaviour
 {
     private CapsuleCollider2D boxCollider;
     private int enemyLayer = 7;
+    
     [SerializeField] private BaseStatistic CurrentStatistics;
     public int baseDamage = 10;
     public float critMultiplier = 1.5f;
     public AttackStats.AttackEffectType effects;
     public AttackStats.DamageType DamageTypeScale;
+
+    private ProjectileDamageSource source;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     
     private void Awake()
     {
         boxCollider = GetComponent<CapsuleCollider2D>();
+        source = GetComponent<ProjectileDamageSource>();
     }
     public AttackStats.AttackData ArrowDamage()
     {
@@ -26,29 +33,35 @@ public class BaseArrowDamage : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.layer == enemyLayer)
+        if (other.gameObject.layer != enemyLayer) return;
+
+        if (!IsNgoRunning)
         {
-            IDamageable enemy = other.gameObject.GetComponent<IDamageable>();
-            var damageData = ArrowDamage();
-            if (isCriticalHit())
-                damageData.damage = (int)(baseDamage * critMultiplier);
-            enemy.TakeHit(damageData);
-            Debug.Log(damageData.damage);
+            ApplyDamage(other.gameObject);
+            DiasableProjectile();
+            return;
         }
-        gameObject.SetActive(false);
-        boxCollider.enabled = false;
+
+        if (!NetworkManager.Singleton.IsServer)
+        {
+            DiasableProjectile();
+            return;
+        }
+        
+        ApplyDamage(other.gameObject);
+        DiasableProjectile();
     }
 
     private int DamageCalculation()
     {
-        int damageScale;
+        int damageScale = 0;
         switch (DamageTypeScale)
         {
             case AttackStats.DamageType.Inteligent:
-                damageScale = CurrentStatistics.baseInt;
+                if (source != null) damageScale = source.GetInt();
                 break;
             case AttackStats.DamageType.Dexterity:
-                damageScale = CurrentStatistics.baseDex;
+                if (source != null) damageScale = source.GetDex();
                 break;
             default:
                 damageScale = 1;
@@ -59,6 +72,31 @@ public class BaseArrowDamage : MonoBehaviour
 
     private bool isCriticalHit()
     {
-        return Random.value*10 <= CurrentStatistics.BaseCrit;
+        int crit = source != null ? source.GetCrit() : 0;
+        return Random.value*10 < crit;
+    }
+
+    private void ApplyDamage(GameObject target)
+    {
+        var enemy = target.GetComponent<IDamageable>();
+        if (enemy == null) return;
+        
+        var damageData = ArrowDamage();
+        if (isCriticalHit())
+        {
+            damageData.damage = (int)(baseDamage * critMultiplier);
+        }
+        
+        enemy.TakeHit(damageData);
+    }
+
+    private void DiasableProjectile()
+    {
+        if (IsNgoRunning) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        else
+        {
+            gameObject.SetActive(false);
+            if (boxCollider != null) boxCollider.enabled = false;   
+        }
     }
 }
