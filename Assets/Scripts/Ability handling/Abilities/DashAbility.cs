@@ -29,7 +29,7 @@ public class DashAbility : Ability
             m_MouseMovement.dashSpeed = dashSpeed + (float)stats.baseDex / 50;
             m_MouseMovement.minimumDashSpeed = minimumDashSpeed;
             m_MouseMovement.StartDash();
-            m_MouseMovement.MoveState = Movement.State.Dashing;
+            //m_MouseMovement.MoveState = Movement.State.Dashing;
         }
     }
 }

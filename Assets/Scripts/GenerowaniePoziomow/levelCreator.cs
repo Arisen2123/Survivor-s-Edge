@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 
 public class levelCreator : MonoBehaviour
@@ -8,51 +9,57 @@ public class levelCreator : MonoBehaviour
     public WallGenerator wallGen;
     public NavMeshInit navMeshBuild;
     public MiniMapLevels miniMap;
-    
+    public InitiatingEnemys InitEnemy;
+    public Tilemap tilemapPosition;
     public Transform SpawnPoint;
+
+    public GameObject PlayerHunter;
     private void Awake()
     {
         roomsCreate = GetComponent<RoomsLevelGenerator>();
         wallGen = GetComponent<WallGenerator>();
         navMeshBuild = GetComponent<NavMeshInit>();
         miniMap = GetComponent<MiniMapLevels>();
+        InitEnemy = GetComponent<InitiatingEnemys>();
+    } 
 
-    }
-    
     private void Start()
     {
         StartCoroutine(GenerateLevel());
     }
-    
+
+
 /*
-private void Start()
+    private void Start()
 {
     roomsCreate.CreateRooms();
     MST.Init();
     wallGen.InitWalls();
+    Physics2D.SyncTransforms();
     navMeshBuild.BakeNavMesh();
     miniMap.CreateMiniMap();
-    SpawnPoint.position += new Vector3(10,10,0);
+    SpawnPoint.position += tilemapPosition.transform.position;
+    //TODO na postac łowcy
+    PlayerHunter.SetActive(false);
+    PlayerHunter.transform.position = SpawnPoint.position;
+    PlayerHunter.SetActive(true);
+    InitEnemy.Init();
 }
-*/
+*/ 
 
 private IEnumerator GenerateLevel()
 {
     roomsCreate.CreateRooms();
-    yield return new WaitForSeconds(5f);
-
     MST.Init();
-    yield return new WaitForSeconds(3f);
-
     wallGen.InitWalls();
-    yield return new WaitForSeconds(3f);
-
-    //navMeshBuild.BakeNavMesh();
-    //yield return new WaitForSeconds(3f);
-
+    yield return new WaitForEndOfFrame();
+    navMeshBuild.BakeNavMesh();
     miniMap.CreateMiniMap();
-    yield return new WaitForSeconds(3f);
-
-    SpawnPoint.position += new Vector3(10, 10, 0);
+    //yield return new WaitForSeconds(0.1f);
+    SpawnPoint.position += tilemapPosition.transform.position;
+    PlayerHunter.SetActive(false);
+    PlayerHunter.transform.position = SpawnPoint.position;
+    PlayerHunter.SetActive(true);
+    InitEnemy.Init();
 }
 }

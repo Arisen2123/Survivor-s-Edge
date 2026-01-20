@@ -222,7 +222,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 968cddf8e3c6e114c8fbe6bc2b62c481, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyFSM
-  expWorth: 200
+  expWorth: 0
   currentState: 0
   agent: {fileID: 176798770727442952}
   anim: {fileID: 2940903917133286360}

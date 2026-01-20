@@ -8184,6 +8184,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseControll
   player: {fileID: 550427906}
   anim: {fileID: 550427900}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
   MoveState: 0
   dashSpeedDrop: 0
   dashSpeed: 0
@@ -9872,6 +9878,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseControll
   player: {fileID: 725028423}
   anim: {fileID: 725028417}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
   MoveState: 0
   dashSpeedDrop: 0
   dashSpeed: 0

@@ -10,6 +10,8 @@ public class PlayerMouseControll : MonoBehaviour
     public Animator anim;
     private Rigidbody2D rb;
     private SpriteRenderer SR;
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask enemyLayer;
     
     public Movement.State MoveState;
     [HideInInspector] public float dashSpeedDrop;
@@ -44,17 +46,23 @@ public class PlayerMouseControll : MonoBehaviour
             mousePosition.z = 10f;
             target = Camera.main.ScreenToWorldPoint(mousePosition);
             target.z = 0f;
-
-            RaycastHit2D[] hits = Physics2D.RaycastAll(target, Vector2.zero);
-
-            if ((hits.Length == 1  && LayerMask.LayerToName(hits[0].collider.gameObject.layer) == "ground") 
-                || (hits[0].collider.isTrigger && LayerMask.LayerToName(hits[1].collider.gameObject.layer) == "ground"))
+            Collider2D[] enemyHits = Physics2D.OverlapPointAll(target, enemyLayer);
+            foreach (var enemyHit in enemyHits)
             {
-                AnimationCon(target);
-                player.ResetPath();
-                player.velocity = Vector3.zero;
-                rb.linearVelocity = Vector3.zero;
-                player.SetDestination(target);
+                if (!enemyHit.isTrigger) return;
+            }
+            Collider2D[] hits = Physics2D.OverlapPointAll(target, groundLayer);
+            foreach (Collider2D hit in hits)
+            {
+                if (hit != null && hit.isTrigger)
+                {
+                    AnimationCon(target);
+                    player.ResetPath();
+                    player.velocity = Vector3.zero;
+                    rb.linearVelocity = Vector3.zero;
+                    player.SetDestination(target);
+                    return;
+                }
             }
         }
         if (MoveState == Movement.State.Dashing)
@@ -76,6 +84,8 @@ public class PlayerMouseControll : MonoBehaviour
     {
         if (anim.GetBool("isMoving"))
         {
+            MoveState = Movement.State.Dashing;
+            Debug.Log("dash");
             currentDashDir = (GetTargetPosition() - transform.position).normalized;
             player.ResetPath();
         }
