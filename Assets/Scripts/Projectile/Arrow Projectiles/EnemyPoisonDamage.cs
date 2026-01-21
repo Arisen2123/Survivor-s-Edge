@@ -32,14 +32,17 @@ public class EnemyPoisonDamage : MonoBehaviour
 
         if (!IsNgoRunning)
         {
-            other.gameObject.GetComponent<PlayerDamageFacade>()?.ApplyHit(ArrowDamage());
+            var dmg = other.gameObject.GetComponent<PlayerDamageFacade>();
+            if (dmg != null) dmg.ApplyHit(ArrowDamage());
             DisableProjectile();
             return;
         }
 
         if (NetworkManager.Singleton.IsServer)
         {
-            other.gameObject.GetComponent<PlayerDamageFacade>()?.ApplyHit(ArrowDamage());
+            var dmg = other.gameObject.GetComponent<PlayerDamageFacade>();
+            Debug.Log($"obj: {dmg}");
+            if (dmg != null) dmg.ApplyHit(ArrowDamage());
         }
 
         DisableProjectile();

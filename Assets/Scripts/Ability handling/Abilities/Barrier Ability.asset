@@ -16,7 +16,7 @@ MonoBehaviour:
   name: Barrier
   icon: {fileID: 3354812652992376534, guid: a99f2bbebbca9df45ab50edd6d571e9e, type: 3}
   description: Creates a shield that absorbs some damage
-  cooldownTime: 30
+  cooldownTime: 5
   activeTime: 0
   remainingActiveTime: 0
   manaCost: 20
@@ -35,5 +35,5 @@ MonoBehaviour:
   cooldownText: {fileID: 0}
   spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 1
-  barrierAmount: 7
+  barrierAmount: 20
   m_BarrierPrefab: {fileID: 2568339897534879275, guid: 0ec26aff2271c79499a50b77e80fcbc3, type: 3}

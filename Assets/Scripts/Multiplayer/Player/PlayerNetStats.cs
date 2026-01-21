@@ -65,12 +65,13 @@ public class PlayerNetStats : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        if (Shield.Value - amount > 0)
+        if (Shield.Value - amount >= 0)
         {
             Shield.Value -= amount;
         }
         else
         {
+            Shield.Value = 0;
             Health.Value = Mathf.Max(0, Health.Value + (Shield.Value - amount));
         }
         

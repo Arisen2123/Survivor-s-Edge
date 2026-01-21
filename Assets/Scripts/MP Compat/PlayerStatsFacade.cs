@@ -34,7 +34,7 @@ public sealed class PlayerStatsFacade : MonoBehaviour
     {
         if (IsMultiplayer)
         {
-            if (NetworkManager.Singleton.IsServer) netStats.ServerApplyShield(amount);
+            netStats.ServerApplyShield(amount);
             return;
         }
         

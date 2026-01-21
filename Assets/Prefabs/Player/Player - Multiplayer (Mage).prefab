@@ -39,6 +39,7 @@ GameObject:
   - component: {fileID: 8807025544562018808}
   - component: {fileID: -1143658426165648437}
   - component: {fileID: 8219200348925945036}
+  - component: {fileID: 156722671777614937}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -773,6 +774,18 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   BarrierPrefab: {fileID: 2568339897534879275, guid: 0ec26aff2271c79499a50b77e80fcbc3, type: 3}
   collapseTrigger: collapse
+--- !u!114 &156722671777614937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
 --- !u!1 &6043384645412080546
 GameObject:
   m_ObjectHideFlags: 0

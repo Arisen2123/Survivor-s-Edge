@@ -38,6 +38,7 @@ GameObject:
   - component: {fileID: -4630103127082538020}
   - component: {fileID: 3415889126963460575}
   - component: {fileID: -5938078708395989651}
+  - component: {fileID: 1325254996635283344}
   m_Layer: 10
   m_Name: Player - Multiplayer (Hunter)
   m_TagString: Hunter
@@ -757,6 +758,18 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   BarrierPrefab: {fileID: 2568339897534879275, guid: 0ec26aff2271c79499a50b77e80fcbc3, type: 3}
   collapseTrigger: collapse
+--- !u!114 &1325254996635283344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
 --- !u!1 &6544355497905928960
 GameObject:
   m_ObjectHideFlags: 0

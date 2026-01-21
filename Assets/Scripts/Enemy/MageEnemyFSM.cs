@@ -14,7 +14,7 @@ public class MageEnemyFSM : MonoBehaviour
     public Animator anim;
     public LayerMask playerLayer;
     public LayerMask WallsLayer;
-    public Transform playerTrack;
+    private Transform playerTrack;
     public float coolDownAttack;
     private float cooldownTimer = Mathf.Infinity;
     public float cooldownWaitPatrol;
@@ -48,8 +48,19 @@ public class MageEnemyFSM : MonoBehaviour
     
     void Update()
     {
-        if (IsNgoRunning) return;
+        if (!IsNgoRunning)
+        {
+            TickAi();
+            return;
+        }
         
+        if (!NetworkManager.Singleton.IsServer) return;
+        
+        TickAi();
+    }
+
+    private void TickAi()
+    {
         switch (currentState)
         {
             case EnemyState.Patrol:
