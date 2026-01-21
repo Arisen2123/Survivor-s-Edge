@@ -214,7 +214,6 @@ GameObject:
   - component: {fileID: -4791084729327376801}
   - component: {fileID: 935571747280639239}
   - component: {fileID: -6919208693123184588}
-  - component: {fileID: 20958781214383890}
   - component: {fileID: -2361132095349734799}
   m_Layer: 7
   m_Name: MageEnemy
@@ -515,7 +514,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2068949861
+  GlobalObjectIdHash: 805969599
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -589,19 +588,6 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   TransitionStateInfoList: []
   m_Animator: {fileID: 37464927321793191}
---- !u!114 &20958781214383890
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3555607343366836894}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 51d2fdb169e05474690dcaca044d5fc3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NetDebug
-  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &-2361132095349734799
 MonoBehaviour:
   m_ObjectHideFlags: 0
