@@ -34,12 +34,36 @@ public class ProjectileControl : NetworkBehaviour
     [SerializeField] private NetworkObject tripleArrowPrefab;
     
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
+    private readonly NetworkVariable<SpecialArrowsType> NetArrowType =
+        new(SpecialArrowsType.None, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+    private readonly NetworkVariable<int> NetSpecialArrowsRemaining =
+        new(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private void Awake()
     {
         if (IsNgoRunning) return;
         ResetReferences();
         QueueRefresh();
+    }
+    
+    public void GrantSpecialArrows(SpecialArrowsType type, int amount)
+    {
+        if (!IsNgoRunning)
+        {
+            // Singleplayer: keep your old behavior
+            SpecialArrows?.Clear();
+            arrowType = type;
+            refillArrows(type);
+            SpecialArrowsNumber = amount;
+            return;
+        }
+
+        if (!IsServer) return; // server authoritative
+
+        NetArrowType.Value = type;
+        NetSpecialArrowsRemaining.Value = Mathf.Max(0, amount);
     }
 
     public void ArrowShoot()
@@ -49,8 +73,7 @@ public class ProjectileControl : NetworkBehaviour
             if (!IsOwner) return;
 
             // decide which projectile to spawn based on special arrows counter/type
-            var typeToShoot = (SpecialArrowsNumber > 0) ? arrowType : SpecialArrowsType.None;
-            ArrowShootServerRpc(target, transform.position, typeToShoot);
+            ArrowShootServerRpc(target, transform.position);
 
             if (SpecialArrowsNumber > 0)
                 SpecialArrowsNumber--;
@@ -111,8 +134,14 @@ public class ProjectileControl : NetworkBehaviour
 
     // -------------------- Server RPCs --------------------
     [ServerRpc]
-    private void ArrowShootServerRpc(Vector3 tgt, Vector3 start, SpecialArrowsType specialType, ServerRpcParams rpcParams = default)
+    private void ArrowShootServerRpc(Vector3 tgt, Vector3 start, ServerRpcParams rpcParams = default)
     {
+        // Server decides what actually gets spawned
+        var specialType = NetSpecialArrowsRemaining.Value > 0 ? NetArrowType.Value : SpecialArrowsType.None;
+
+        if (specialType != SpecialArrowsType.None)
+            NetSpecialArrowsRemaining.Value--;
+
         if (specialType == SpecialArrowsType.TripleA)
         {
             SpawnTripleArrowsServer(start, tgt);
@@ -205,7 +234,6 @@ public class ProjectileControl : NetworkBehaviour
         if (specialType == SpecialArrowsType.FireA) return fireArrowPrefab;
         if (specialType == SpecialArrowsType.IceA) return iceArrowPrefab;
         if (specialType == SpecialArrowsType.TripleA) return tripleArrowPrefab;
-
         
         return arrowPrefab;
     }

@@ -38,6 +38,18 @@ public class PlayerNetAbilities : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
+        
+        if (abilityDb == null)
+        {
+            abilityDb = FindFirstObjectByType<AbilityDatabase>(FindObjectsInactive.Exclude);
+            if (abilityDb == null)
+                Debug.LogError($"[PlayerNetAbilities] abilityDb is NULL on server for {name} (class={GetComponent<PlayerNetClass>()?.ClassId.Value}).");
+        }
+
+        if (mageCatalog == null || hunterCatalog == null)
+        {
+            Debug.LogWarning($"[PlayerNetAbilities] Catalog refs missing on {name}. mageCatalog={mageCatalog != null}, hunterCatalog={hunterCatalog != null}");
+        }
 
         for (int i = 0; i < SlotCount; i++)
         {
