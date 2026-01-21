@@ -212,9 +212,10 @@ GameObject:
   - component: {fileID: 5687243992635871920}
   - component: {fileID: 1338001275598110494}
   - component: {fileID: -4791084729327376801}
-  - component: {fileID: 6126293582739054665}
   - component: {fileID: 935571747280639239}
   - component: {fileID: -6919208693123184588}
+  - component: {fileID: 20958781214383890}
+  - component: {fileID: -2361132095349734799}
   m_Layer: 7
   m_Name: MageEnemy
   m_TagString: Untagged
@@ -527,18 +528,6 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &6126293582739054665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3555607343366836894}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
 --- !u!114 &935571747280639239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -600,6 +589,31 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   TransitionStateInfoList: []
   m_Animator: {fileID: 37464927321793191}
+--- !u!114 &20958781214383890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3555607343366836894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51d2fdb169e05474690dcaca044d5fc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetDebug
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &-2361132095349734799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3555607343366836894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
 --- !u!1 &5830862549783465403
 GameObject:
   m_ObjectHideFlags: 0

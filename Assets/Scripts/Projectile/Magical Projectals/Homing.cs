@@ -1,10 +1,14 @@
+using System.Collections;
+using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class Homing : MonoBehaviour
+public class Homing : NetworkBehaviour
 {
   [Header("Refs")]
   private Rigidbody2D rb;
+  private Animator anim;
+  [SerializeField] private float hitDistance = 0.25f;
   public LayerMask enemyLayer;
   [SerializeField] private Ability ability;
   
@@ -13,23 +17,57 @@ public class Homing : MonoBehaviour
   public float turnGain = 3f;
   public float detectionRange = 8f;
   public float searchInterval = 0.1f;
-  private bool isMoving = true;
   
   public Transform target;
   private float nextSearch;
 
+  private bool snapToTargetOnce;
+  
+  private bool hitTriggered;
+
+  private readonly NetworkVariable<ulong> TargetNetId = new(0, NetworkVariableReadPermission.Everyone,
+    NetworkVariableWritePermission.Server);
+  
+  private ulong pendingTargetNetId;
+  
+  private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+  private bool ShouldSimulate => !IsNgoRunning || IsServer;
+
+  private void Awake()
+  {
+    rb = GetComponent<Rigidbody2D>();
+    anim = gameObject.GetComponent<Animator>();
+  }
+
+  public override void OnNetworkSpawn()
+  {
+    nextSearch = 0f;
+
+    TargetNetId.OnValueChanged += OnTargetNetIdChanged;
+
+    OnTargetNetIdChanged(0, TargetNetId.Value);
+
+    if (ShouldSimulate)
+    {
+      AcquireTargetServer();
+    }
+  }
+
+  public override void OnNetworkDespawn()
+  {
+    TargetNetId.OnValueChanged -= OnTargetNetIdChanged;
+  }
+  
   void Start()
   {
-    AcquireTarget();
-    if (target == null)
+    if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening)
     {
-      Destroy(gameObject);
-      ability.state = Ability.AbilityState.ready;
-      ability.currentCooldownTime = 0;
-    }
-    else
-    {
-      gameObject.SetActive(true);
+      AcquireTargetSingleplayer();
+      
+      if (target == null)
+      {
+        Destroy(gameObject);
+      }
     }
   }
 
@@ -38,59 +76,62 @@ public class Homing : MonoBehaviour
     if (Time.fixedTime >= nextSearch || target == null)
     {
       nextSearch = Time.fixedTime + searchInterval;
-      AcquireTarget();
+      if (IsNgoRunning) AcquireTargetServer();
+      else AcquireTargetSingleplayer();
     }
+    
+    if (!ShouldSimulate)
+    {
+      if (IsNgoRunning)
+      {
+        UpdateVisualRotationOnly();
+        return;
+      }
+    }
+    
+    if (hitTriggered) return;
 
     if (target == null)
     {
-      Destroy(gameObject);
+      // DespawnOrDestroy();
       return;
     }
     
-    if (isMoving)
+    float sqr = (target.transform.position - transform.position).sqrMagnitude;
+    if (sqr <= hitDistance * hitDistance)
     {
-      Vector2 direction = (Vector2)target.position - rb.position;
-      direction.y += 0.3f;
-      direction.Normalize();
-    
-      float angleRadians = Mathf.Atan2(direction.y, direction.x);
-      float angleDegrees = angleRadians * Mathf.Rad2Deg;
-      transform.eulerAngles = new Vector3(0, 0, angleDegrees);
-    
-      float rotationAmount = Vector3.Cross(direction, rb.transform.up).z;
-      rb.angularVelocity = -rotationAmount * turnGain;
-    
-      rb.linearVelocity = direction * speed;
+      TriggerHit();
+      return;
     }
-    else
-    {
-      rb.angularVelocity = 0;
-      rb.linearVelocity = Vector2.zero;
-    }
+    
+    Vector2 direction = (Vector2)target.position - rb.position;
+    direction.y += 0.4f;
+    direction.Normalize();
+    
+    float angleRadians = Mathf.Atan2(direction.y, direction.x);
+    float angleDegrees = angleRadians * Mathf.Rad2Deg;
+    transform.eulerAngles = new Vector3(0, 0, angleDegrees);
+    
+    float rotationAmount = Vector3.Cross(direction, rb.transform.up).z;
+    rb.angularVelocity = -rotationAmount * turnGain;
+    rb.linearVelocity = direction * speed;
   }
 
-  public void AcquireTarget()
+  
+
+  private void OnCollisionEnter2D(Collision2D other)
   {
-    // rb = gameObject.GetComponent<Rigidbody2D>();
-    //
-    // Collider2D[] targets = Physics2D.OverlapCircleAll(rb.position, detectionRange, enemyLayer);
-    // Transform closestTarget = null;
-    // float closestDistance = float.MaxValue;
-    //
-    // for (int i = 0; i < targets.Length; i++)
-    // {
-    //   Transform target = targets[i].transform;
-    //   if (target == transform) continue;
-    //   float sqr = ((Vector2)target.position - rb.position).sqrMagnitude;
-    //   if (sqr < closestDistance)
-    //   {
-    //     closestDistance = sqr;
-    //     closestTarget = target;
-    //   }
-    // }
-    // target = closestTarget;
+    anim.SetTrigger("Hit");
     
-    rb =  GetComponent<Rigidbody2D>();
+    Debug.Log("Trafienie przeciwnika");
+  }
+  
+  // -------------------- Target Acquisition --------------------
+  
+  public void AcquireTargetSingleplayer()
+  {
+    if (rb == null) rb = GetComponent<Rigidbody2D>();
+    
 
     if (HomingTargeting.TryGetClosestTarget(rb.position, detectionRange, enemyLayer, transform, out var t))
     {
@@ -102,22 +143,144 @@ public class Homing : MonoBehaviour
     }
   }
 
+  private void AcquireTargetServer()
+  {
+    if (!IsServer) return;
+
+    Collider2D[] hits = Physics2D.OverlapCircleAll(rb.position, detectionRange, enemyLayer);
+
+    NetworkObject closestNo = null;
+    float best = float.MaxValue;
+
+    foreach (var hit in hits)
+    {
+      if (hit == null) continue;
+      
+      var no = hit.GetComponent<NetworkObject>();
+      if (no == null || !no.IsSpawned) continue;
+      
+      float sqr = ((Vector2)no.transform.position - rb.position).sqrMagnitude;
+      if (sqr < best)
+      {
+        best = sqr;
+        closestNo = no;
+      }
+    }
+
+    TargetNetId.Value = closestNo != null ? closestNo.NetworkObjectId : 0;
+    target = closestNo != null ? closestNo.transform : null;
+    // TargetNet.Value = target;
+    Debug.Log("Target: " + closestNo);
+  }
+  
+  // -------------------- Helpers --------------------
+
+  private void OnTargetNetIdChanged(ulong oldNetId, ulong netId)
+  {
+    if (!IsNgoRunning) return;
+
+    if (netId == 0)
+    {
+      pendingTargetNetId = netId;
+      target = null;
+      snapToTargetOnce = false;
+      return;
+    }
+    
+    pendingTargetNetId = netId;
+
+    TryResolveTarget(pendingTargetNetId);
+  }
+  
+  private void TryResolveTarget(ulong targetNetId)
+  {
+    if (NetworkManager.Singleton == null) return;
+
+    if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(targetNetId, out NetworkObject no) &&
+        no != null)
+    {
+      target = no.transform;
+
+      if (!IsServer && !snapToTargetOnce && rb != null && target != null)
+      {
+        SnapRotationToTarget();
+        snapToTargetOnce = true;
+      }
+    }
+  }
+  
+  private void SnapRotationToTarget()
+  {
+    Vector2 dir = (Vector2)target.position - rb.position;
+    dir.y += 0.4f;
+    if (dir.sqrMagnitude < 0.0001f) return;
+    
+    float angle = Mathf.Atan2(dir.y, dir.x);
+    transform.eulerAngles = new Vector3(0, 0, angle);
+  }
+  
+  private void UpdateVisualRotationOnly()
+  {
+    
+    if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(TargetNetId.Value, out var no))
+      target = no.transform;
+    
+    if (target == null || rb == null) return;
+    
+    Vector2 direction = (Vector2)target.position - rb.position;
+    direction.y += 0.4f;
+
+    if (direction.magnitude < 0.0001f) return;
+    
+    float angleRadians = Mathf.Atan2(direction.y, direction.x);
+    float angleDegrees = angleRadians * Mathf.Rad2Deg;
+    transform.eulerAngles = new Vector3(0, 0, angleDegrees);
+  }
+
+  private void TriggerHit()
+  {
+    hitTriggered = true;
+    
+    if (rb == null) return;
+    
+    rb.linearVelocity = Vector2.zero;
+    rb.angularVelocity = 0;
+    
+    if (anim == null) return;
+    
+    anim.SetTrigger("Hit");
+  }
+  
   public bool CheckTarget()
   {
     if (target == null) return false;
     return true;
   }
-  private void OnCollisionEnter2D(Collision2D other)
-  {
-    gameObject.GetComponent<Animator>().SetTrigger("Hit");
-    // transform.position = other.contacts[0].point;
-    
-    isMoving = false;
-    Debug.Log("Trafienie przeciwnika");
-  }
-
+  
   public void DestroyMagicalProjectile()
   {
-    Destroy(gameObject);
+    DespawnOrDestroy();
+  }
+  
+  private void DespawnOrDestroy()
+  {
+    if (!IsNgoRunning)
+    {
+      Destroy(gameObject);
+      return;
+    }
+
+    if (!IsServer) return;
+    
+    var no = GetComponent<NetworkObject>();
+    if (no != null && no.IsSpawned)
+    {
+      no.Despawn(true);
+    }
+    else
+    {
+      Destroy(gameObject);
+    }
+    
   }
 }

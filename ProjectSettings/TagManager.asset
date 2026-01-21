@@ -18,6 +18,7 @@ TagManager:
   - IceHolder
   - TripleHolder
   - FireHolder
+  - EnemySpawn
   layers:
   - Default
   - TransparentFX

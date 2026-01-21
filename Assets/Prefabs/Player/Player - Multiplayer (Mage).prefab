@@ -37,6 +37,7 @@ GameObject:
   - component: {fileID: 4211603120802031183}
   - component: {fileID: 1894579148327917808}
   - component: {fileID: 8807025544562018808}
+  - component: {fileID: -1143658426165648437}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -741,6 +742,21 @@ MonoBehaviour:
   baseDex: 0
   baseInt: 0
   baseCrit: 0
+--- !u!114 &-1143658426165648437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 274d0ce39f88b674d82c21cc1b377dc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MageAbilityNetCaster
+  ShowTopMostFoldoutHeaderGroup: 1
+  fireballNetPrefab: {fileID: -6971505339691236135, guid: 98f8deea482b0c74e8d2ed5d6250904f, type: 3}
+  chainLightningVfxPrefab: {fileID: 1062262515736632646, guid: 7f2e07520bf3a3d46bac413a5999404c, type: 3}
 --- !u!1 &6043384645412080546
 GameObject:
   m_ObjectHideFlags: 0

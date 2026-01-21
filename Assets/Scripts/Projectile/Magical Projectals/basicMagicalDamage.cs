@@ -40,7 +40,8 @@ public class basicMagicalDamage : MonoBehaviour
         if (!IsNgoRunning)
         {
             ApplyDamage(other.gameObject);
-            DiasableProjectile();
+            // DiasableProjectile();
+            gameObject.GetComponent<Animator>().SetTrigger("Hit");
             return;
         }
 
@@ -50,7 +51,9 @@ public class basicMagicalDamage : MonoBehaviour
         }
         
         ApplyDamage(other.gameObject);
-        DiasableProjectile();
+        // DiasableProjectile();
+        
+        gameObject.GetComponent<Animator>().SetTrigger("Hit");
     }
     
     private int DamageCalculation()
@@ -91,7 +94,7 @@ public class basicMagicalDamage : MonoBehaviour
         enemy.TakeHit(damageData);
     }
 
-    private void DiasableProjectile()
+    private void DespawnOrDestroy()
     {
         if (IsNgoRunning) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
         else

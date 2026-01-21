@@ -24,6 +24,7 @@ public class ChainLightining : Ability
     public override void Activate(GameObject parent)
     {
         RefundMana(parent);
+        
         parent.GetComponent<MonoBehaviour>().StartCoroutine(ChainLightningRoutine(parent.transform));
     }
     
@@ -55,7 +56,7 @@ public class ChainLightining : Ability
         
         while (currentTarget != null && jumps <= maxJumps && remainingActiveTime >= 0)
         {
-            SpawnLightningEffect(fromPosition, currentTarget.position, jumps);
+            SpawnLightningEffect(fromPosition, currentTarget.position, jumps, caster);
 
             yield return new WaitForSeconds(0.05f);
             
@@ -99,29 +100,40 @@ public class ChainLightining : Ability
         return nearestTarget;
     }
 
-    private void SpawnLightningEffect(Vector2 start, Vector2 end, int jumps)
+    private void SpawnLightningEffect(Vector2 start, Vector2 end, int jumps, Transform caster)
     {
-        if (lightningEffectPrefab == null) return;
-
-        var effect = Instantiate(lightningEffectPrefab);
-        
-        Vector2 direction = end - start;
-        float distance = direction.magnitude;
-        
-        effect.transform.position = start + direction * 0.5f;
-        
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        effect.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-        
-        SpriteRenderer renderer = effect.GetComponent<SpriteRenderer>();
-        if (renderer != null && renderer.sprite != null)
+        if (!IsMultiplayer())
         {
-            float spriteWidth = renderer.sprite.bounds.size.x;
-            float scaleFactor = distance / spriteWidth;
-            effect.transform.localScale = new Vector3(scaleFactor, 1f, 1f);
-        }
+            if (lightningEffectPrefab == null) return;
+
+            var effect = Instantiate(lightningEffectPrefab);
         
-        Destroy(effect,0.15f*maxJumps);
+            Vector2 direction = end - start;
+            float distance = direction.magnitude;
+        
+            effect.transform.position = start + direction * 0.5f;
+        
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            effect.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        
+            SpriteRenderer renderer = effect.GetComponent<SpriteRenderer>();
+            if (renderer != null && renderer.sprite != null)
+            {
+                float spriteWidth = renderer.sprite.bounds.size.x;
+                float scaleFactor = distance / spriteWidth;
+                effect.transform.localScale = new Vector3(scaleFactor, 1f, 1f);
+            }
+        
+            Destroy(effect,0.15f*maxJumps);
+            return;
+        }
+
+        var netCaster = caster.GetComponent<MageAbilityNetCaster>();
+        if (netCaster != null && netCaster.IsServer)
+        {
+            netCaster.ServerCastChainLightning(start, end);
+        }
+
     }
 
     private bool HasLineOfSight(Vector2 start, Vector2 end)

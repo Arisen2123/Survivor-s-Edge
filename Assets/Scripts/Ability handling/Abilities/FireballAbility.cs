@@ -8,24 +8,39 @@ public class FireballAbility : Ability
 
     public override void Activate(GameObject parent)
     {
-        GameObject projectile = Instantiate(fireballPrefab);
-        projectile.transform.position = parent.transform.position;
-        fireballLogic = projectile.GetComponent<Homing>();
-        fireballLogic.AcquireTarget();
-        
-        if (fireballLogic.CheckTarget())
+        if (!IsMultiplayer())
         {
-            projectile.SetActive(true);
+            if (fireballPrefab == null) return;
+            
+            GameObject projectile = Instantiate(fireballPrefab);
+            projectile.transform.position = parent.transform.position;
+            
+            fireballLogic = projectile.GetComponent<Homing>();
+            if (fireballLogic != null)
+            {
+                fireballLogic.AcquireTargetSingleplayer();
+                if (!fireballLogic.CheckTarget())
+                {
+                    Debug.Log("No target found");
+                    currentCooldownTime = 0;
+                    state = AbilityState.ready;
+                    Destroy(projectile);
+                }
+            }
+            return;
+        }
+
+        var caster = parent.GetComponent<MageAbilityNetCaster>();
+        if (caster == null) return;
+
+        if (caster.IsServer)
+        {
+            caster.ServerCastFireball(parent.transform.position);
         }
         else
         {
-            Debug.Log("No target found");
-            currentCooldownTime = 0;
-            state = AbilityState.ready;
-            Destroy(projectile);
-            // RefundMana(parent);
+            caster.RequestSpawnFireballServerRpc(parent.transform.position);
         }
-        
     }
 
     public override bool CanActivate(GameObject parent)
