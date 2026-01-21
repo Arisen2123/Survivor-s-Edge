@@ -21,6 +21,27 @@ public sealed class ProjectileDamageSource : MonoBehaviour
 
         NetStats = shooter != null ? shooter.GetComponent<PlayerNetStats>() : null;
     }
+    
+    public void ServerAwardXp(int amount)
+    {
+        if (!IsNgoRunning || NetworkManager.Singleton == null) return;
+        if (!NetworkManager.Singleton.IsServer) return;
+
+        // Preferred: use cached NetStats if available
+        if (NetStats != null)
+        {
+            NetStats.ServerAddXp(amount);
+            return;
+        }
+
+        // Fallback: resolve player object from AttackerClientId
+        if (NetworkManager.Singleton.ConnectedClients.TryGetValue(AttackerClientId, out var client) &&
+            client != null && client.PlayerObject != null)
+        {
+            var stats = client.PlayerObject.GetComponent<PlayerNetStats>();
+            if (stats != null) stats.ServerAddXp(amount);
+        }
+    }
 
     public int GetDex()
     {

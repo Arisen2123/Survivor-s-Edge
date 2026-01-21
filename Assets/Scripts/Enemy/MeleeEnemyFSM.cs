@@ -3,6 +3,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using Unity.Netcode;
 
 public class MeleeEnemyFSM : MonoBehaviour
 {
@@ -23,6 +24,8 @@ public class MeleeEnemyFSM : MonoBehaviour
     private bool isAttacking = false;
     private bool inAttackAnim = false;
     public float meleeEnemyMovementSpeed = 1.8f;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
     private void GenPatrol()
     {
@@ -46,6 +49,19 @@ public class MeleeEnemyFSM : MonoBehaviour
     }
     
     void Update()
+    {
+        if (!IsNgoRunning)
+        {
+            TickAi();
+            return;
+        }
+        
+        if (!NetworkManager.Singleton.IsServer) return;
+        
+        TickAi();
+    }
+
+    private void TickAi()
     {
         switch (currentState)
         {

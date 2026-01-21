@@ -19,6 +19,7 @@ TagManager:
   - TripleHolder
   - FireHolder
   - EnemySpawn
+  - EnemySpawnMelee
   layers:
   - Default
   - TransparentFX

@@ -13,7 +13,8 @@ public class MageEnemyAttack : NetworkBehaviour
 
     public void PoisonMagicProjectile()
     {
-        Vector3 target = GetComponent<MageEnemyFSM>().playerPosition();
+        // Vector3 target = GetComponent<MageEnemyFSM>().playerPosition();
+        Vector3 target = GetComponent<MageEnemyFSM>().playerPosition;
 
         if (!IsNgoRunning)
         {

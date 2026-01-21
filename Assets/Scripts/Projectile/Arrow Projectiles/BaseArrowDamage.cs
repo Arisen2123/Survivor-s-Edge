@@ -87,7 +87,7 @@ public class BaseArrowDamage : MonoBehaviour
             damageData.damage = (int)(baseDamage * critMultiplier);
         }
         
-        enemy.TakeHit(damageData);
+        enemy.TakeHit(damageData, source);
     }
 
     private void DiasableProjectile()

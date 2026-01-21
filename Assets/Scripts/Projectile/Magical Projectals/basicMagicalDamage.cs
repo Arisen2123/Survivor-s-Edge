@@ -91,7 +91,7 @@ public class basicMagicalDamage : MonoBehaviour
             damageData.damage = (int)(baseDamage * critMultiplier);
         }
         
-        enemy.TakeHit(damageData);
+        enemy.TakeHit(damageData, source);
     }
 
     private void DespawnOrDestroy()

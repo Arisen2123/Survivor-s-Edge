@@ -20,7 +20,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         SR = GetComponent<SpriteRenderer>();
     }
 
-    public void TakeHit(AttackStats.AttackData attack)
+    public void TakeHit(AttackStats.AttackData attack, ProjectileDamageSource damageSource)
     {
         if (fsm != null && fsm.currentState == MeleeEnemyFSM.EnemyState.Patrol)
         {
