@@ -287,17 +287,9 @@ public class MageEnemyFSM : NetworkBehaviour
     }
 
     public Vector3 playerPosition => playerTrack != null ? playerTrack.position : transform.position;
-    
-    // public Vector3 playerPosition()
-    // {
-    //     if (playerTrack != null) return playerTrack.position;
-    //     
-    //     return transform.position;
-    // }
 
     private void EnemyDisable()
     {
-        Debug.Log("enemy dead");
         DespawnOrDestroy();
     }
     private void OnDrawGizmos()

@@ -106,6 +106,7 @@ public class PlayerNetStats : NetworkBehaviour
     public void ServerAddXp(int amount)
     {
         if (!IsServer) return;
+        
         Experience.Value += amount;
 
         while (Experience.Value >= MaxExperience.Value)

@@ -249,13 +249,21 @@ public class MeleeEnemyFSM : MonoBehaviour
     
     private void EnemyDisable()
     {
-        GameObject.Find("Player").GetComponent<Player>().addExperience(expWorth);
-        Destroy(gameObject);
+        DespawnOrDestroy();
     }
 
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.black;
         Gizmos.DrawWireSphere(transform.position, 5f);
+    }
+    
+    private void DespawnOrDestroy()
+    {
+        if (IsNgoRunning) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 }

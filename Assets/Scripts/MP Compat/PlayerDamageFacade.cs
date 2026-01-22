@@ -22,7 +22,6 @@ public sealed class PlayerDamageFacade : MonoBehaviour
 
     public void ApplyHit(AttackStats.AttackData attack)
     {
-        Debug.Log($"ApplyHit {attack.damage}");
         if (!IsMultiplayer)
         {
             if (spHealth != null) spHealth.TakeHit(attack);

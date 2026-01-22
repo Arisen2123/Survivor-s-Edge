@@ -528,7 +528,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MageEnemyHealt
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 0
+  expWorth: 200
   maxHealth: 50
   currentHealth: 0
   HpBar: {fileID: 698616227135019815}

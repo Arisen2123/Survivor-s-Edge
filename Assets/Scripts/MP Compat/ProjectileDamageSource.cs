@@ -5,6 +5,8 @@ public sealed class ProjectileDamageSource : MonoBehaviour
 {
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     public ulong AttackerClientId { get; private set; }
+    
+    public ulong AttackerObjectId { get; private set; }
     public PlayerNetStats NetStats { get; private set; }
     public BaseStatistic SpStats { get; private set; }
 
@@ -18,6 +20,7 @@ public sealed class ProjectileDamageSource : MonoBehaviour
         
         var no = shooter != null ? shooter.GetComponent<NetworkObject>() : null;
         AttackerClientId = no != null ? no.OwnerClientId : 0;
+        AttackerObjectId = no != null ? no.NetworkObjectId : 0;
 
         NetStats = shooter != null ? shooter.GetComponent<PlayerNetStats>() : null;
     }
@@ -27,14 +30,12 @@ public sealed class ProjectileDamageSource : MonoBehaviour
         if (!IsNgoRunning || NetworkManager.Singleton == null) return;
         if (!NetworkManager.Singleton.IsServer) return;
 
-        // Preferred: use cached NetStats if available
         if (NetStats != null)
         {
             NetStats.ServerAddXp(amount);
             return;
         }
 
-        // Fallback: resolve player object from AttackerClientId
         if (NetworkManager.Singleton.ConnectedClients.TryGetValue(AttackerClientId, out var client) &&
             client != null && client.PlayerObject != null)
         {

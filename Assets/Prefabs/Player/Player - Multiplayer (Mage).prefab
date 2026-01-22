@@ -302,7 +302,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseAttack
   EnemyPointer: {fileID: 0}
-  attackRange: 6
+  attackRange: 8
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -401,7 +401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoAttack
   ShowTopMostFoldoutHeaderGroup: 1
   EnemyPointer: {fileID: 0}
-  attackRange: 4
+  attackRange: 6
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128

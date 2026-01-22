@@ -15,13 +15,15 @@ public class MageEnemyHealt : NetworkBehaviour, IDamageable
     private SpriteRenderer SR;
     
     [Header("Multiplayer stats")]
-    public NetworkVariable<float> Health = new(writePerm: NetworkVariableWritePermission.Server);
-    public NetworkVariable<float> MaxHealth = new(value: 50f, writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<float> NetHealth = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<float> NetMaxHealth = new(value: 50f, writePerm: NetworkVariableWritePermission.Server);
     
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
     private void Awake()
     {
+        if (expWorth <= 0) expWorth = gameObject.GetComponent<MageEnemyFSM>().expWorth;
+        
         currentHealth = maxHealth;
         effects = GetComponent<AttackEffects>();
         SR = GetComponent<SpriteRenderer>();
@@ -33,19 +35,19 @@ public class MageEnemyHealt : NetworkBehaviour, IDamageable
     {
         if (IsServer)
         {
-            Health.Value = MaxHealth.Value;
+            NetHealth.Value = NetMaxHealth.Value;
         }
 
-        Health.OnValueChanged += OnHealthChanged;
-        MaxHealth.OnValueChanged += OnMaxHealthChanged;
+        NetHealth.OnValueChanged += OnHealthChanged;
+        NetMaxHealth.OnValueChanged += OnMaxHealthChanged;
 
-        RefreshBar(Health.Value, MaxHealth.Value);
+        RefreshBar(NetHealth.Value, NetMaxHealth.Value);
     }
 
     public override void OnNetworkDespawn()
     {
-        Health.OnValueChanged -= OnHealthChanged;
-        MaxHealth.OnValueChanged -= OnMaxHealthChanged;
+        NetHealth.OnValueChanged -= OnHealthChanged;
+        NetMaxHealth.OnValueChanged -= OnMaxHealthChanged;
     }
 
     public void TakeHit(AttackStats.AttackData attack, ProjectileDamageSource damageSource)
@@ -54,14 +56,13 @@ public class MageEnemyHealt : NetworkBehaviour, IDamageable
         {
             if (!IsServer) return;
             
-            Health.Value = Mathf.Max(0f, Health.Value - attack.damage);
+            NetHealth.Value = Mathf.Max(0f, NetHealth.Value - attack.damage);
             
             StartCoroutine(DamageColor());
 
-            if (Health.Value <= 0)
+            if (NetHealth.Value <= 0)
             {
                 Die();
-                Debug.Log(damageSource.AttackerClientId);
                 damageSource?.ServerAwardXp(expWorth);
             }
             return;
@@ -104,6 +105,6 @@ public class MageEnemyHealt : NetworkBehaviour, IDamageable
         anim.SetBool("CanAttack", false);
     }
     
-    private void OnHealthChanged(float oldV, float newV) => RefreshBar(newV, MaxHealth.Value);
-    private void OnMaxHealthChanged(float oldV, float newV) => RefreshBar(Health.Value, newV);
+    private void OnHealthChanged(float oldV, float newV) => RefreshBar(newV, NetMaxHealth.Value);
+    private void OnMaxHealthChanged(float oldV, float newV) => RefreshBar(NetHealth.Value, newV);
 }

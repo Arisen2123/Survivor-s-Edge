@@ -16,13 +16,14 @@ GameObject:
   - component: {fileID: 5868762609169344323}
   - component: {fileID: 1684183638729323296}
   - component: {fileID: 7137263062624177645}
+  - component: {fileID: 2443688108346504176}
   - component: {fileID: 2371294593003853200}
   - component: {fileID: 7489913338230585609}
   - component: {fileID: 1658194196489986483}
-  - component: {fileID: 2443688108346504176}
   - component: {fileID: -6474002691791503757}
   - component: {fileID: -510604547758686977}
   - component: {fileID: -6336260079470152526}
+  - component: {fileID: 7660359497966388722}
   m_Layer: 7
   m_Name: ExampleEnemy
   m_TagString: Enemy
@@ -288,6 +289,31 @@ PolygonCollider2D:
       - {x: -4, y: 4}
       - {x: 4, y: 4}
   m_UseDelaunayMesh: 0
+--- !u!114 &2443688108346504176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3742790176135769063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 572873554
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &2371294593003853200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300,9 +326,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b684f0a5a8159c4e9ea7be02cdfb0b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 50
+  ShowTopMostFoldoutHeaderGroup: 1
+  expWorth: 200
+  maxHealth: 100
   currentHealth: 80
   HpBar: {fileID: 8173524209911066947}
+  NetHealth:
+    m_InternalValue: 0
+  NetMaxHealth:
+    m_InternalValue: 50
 --- !u!114 &7489913338230585609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -333,31 +365,6 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
---- !u!114 &2443688108346504176
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3742790176135769063}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 572873554
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
 --- !u!114 &-6474002691791503757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -431,6 +438,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
+--- !u!114 &7660359497966388722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3742790176135769063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2a8e414b22d963409169ae14d1365b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetDispawnOnHit
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &4658245898261203990
 GameObject:
   m_ObjectHideFlags: 0
