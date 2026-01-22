@@ -1,8 +1,12 @@
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerNetStats : NetworkBehaviour
 {
+    [Header("HP bar")]
+    [SerializeField] private Image healthBar;
+    
     private const float BaseMaxHealth = 100f;
     private const float BaseMaxMana = 100f;
     private const float HealthPerVit = 10f;
@@ -31,6 +35,11 @@ public class PlayerNetStats : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        Health.OnValueChanged += OnHealthChanged;
+        MaxHealth.OnValueChanged += OnMaxHealthChanged;
+        
+        if (IsOwner) healthBar.canvas.gameObject.SetActive(false);
+        
         if (!IsServer) return;
         
         if (Initialized.Value) return;
@@ -44,10 +53,17 @@ public class PlayerNetStats : NetworkBehaviour
         Health.Value = MaxHealth.Value;
         Mana.Value = MaxMana.Value;
 
+        
+
         Level.Value = 1;
         MaxExperience.Value = 100;
         
         AbilityPoints.Value = 20;
+        
+        
+        
+        RefreshBar(Health.Value, MaxHealth.Value);
+        
     }
     
     public void ServerRecomputeDerivedMax()
@@ -117,4 +133,15 @@ public class PlayerNetStats : NetworkBehaviour
             MaxExperience.Value = Mathf.RoundToInt(MaxExperience.Value * 1.2f);
         }
     }
+    
+    private void RefreshBar(float hp, float max)
+    {
+        if (healthBar != null)
+        {
+            healthBar.fillAmount = hp / max;
+        }
+    }
+    
+    private void OnHealthChanged(float oldV, float newV) => RefreshBar(newV, MaxHealth.Value);
+    private void OnMaxHealthChanged(float oldV, float newV) => RefreshBar(Health.Value, newV);
 }
