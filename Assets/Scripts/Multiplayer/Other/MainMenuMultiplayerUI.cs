@@ -51,9 +51,13 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
                     errorTextLabel = errorText.GetComponentInChildren<TMP_Text>(true);
             }
         }
+
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+        {
+            if (popUp != null)
+                popUp.SetActive(!DisconnectReason.LocalUserInitiated);
+        }
         
-        if (popUp != null)
-            popUp.SetActive(!DisconnectReason.LocalUserInitiated);
         DisconnectReason.Reset();
         
         HookCallbacksOrWait();

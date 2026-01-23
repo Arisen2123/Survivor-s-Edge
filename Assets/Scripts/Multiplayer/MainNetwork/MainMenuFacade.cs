@@ -18,4 +18,10 @@ public class MainMenuFacade : MonoBehaviour
         var tmp = FindAnyObjectByType<MainMenuMultiplayerUI>();
         tmp.JoinDirectIP();
     }
+    
+    public void LeaveLobby()
+    {
+        var tmp = FindAnyObjectByType<MainMenuMultiplayerUI>();
+        tmp.LeaveLobby();
+    }
 }
