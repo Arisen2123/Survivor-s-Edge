@@ -5232,19 +5232,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 13481058}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 809205511}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 334096486}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 404838608}
     m_RemovedComponents: []
@@ -7012,19 +7012,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 13481058}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 809205511}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 334096486}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 404838608}
     m_RemovedComponents: []
@@ -11063,21 +11063,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 2267168727374638875, guid: 792c40a291b67044f8e02b16940b2922, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7586557379370917363, guid: 792c40a291b67044f8e02b16940b2922, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2142829688
-      objectReference: {fileID: 0}
-    - target: {fileID: 7586557379370917363, guid: 792c40a291b67044f8e02b16940b2922, type: 3}
-      propertyPath: SceneMigrationSynchronization
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7586557379370917363, guid: 792c40a291b67044f8e02b16940b2922, type: 3}
-      propertyPath: InScenePlacedSourceGlobalObjectIdHash
-      value: 1295745354
       objectReference: {fileID: 0}
     - target: {fileID: 8210195073609415588, guid: 792c40a291b67044f8e02b16940b2922, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11266,19 +11254,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 13481058}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 809205511}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 334096486}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 404838608}
     m_RemovedComponents: []
@@ -19081,21 +19069,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 3284303903221935434, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8151548389372046316, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2011720987
-      objectReference: {fileID: 0}
-    - target: {fileID: 8151548389372046316, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
-      propertyPath: SceneMigrationSynchronization
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8151548389372046316, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
-      propertyPath: InScenePlacedSourceGlobalObjectIdHash
-      value: 1730626765
       objectReference: {fileID: 0}
     - target: {fileID: 8883863718920407142, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
       propertyPath: m_LocalPosition.x

@@ -27,6 +27,7 @@ GameObject:
   - component: {fileID: 1877409045633531991}
   - component: {fileID: 5707674263224138787}
   - component: {fileID: 6416163952128360675}
+  - component: {fileID: 8512598895655731601}
   m_Layer: 10
   m_Name: Player (Hunter)
   m_TagString: Hunter
@@ -143,7 +144,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!58 &6609407935781067165
 CircleCollider2D:
@@ -334,6 +335,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseControll
   player: {fileID: 2660317951503042251}
   anim: {fileID: 7000469275484505502}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  MoveState: 0
+  dashSpeedDrop: 0
+  dashSpeed: 0
+  minimumDashSpeed: 0
 --- !u!114 &4793428731462641011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -363,7 +374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1295745354
+  GlobalObjectIdHash: 1253880872
   InScenePlacedSourceGlobalObjectIdHash: 1295745354
   DeferredDespawnTick: 0
   Ownership: 1
@@ -396,6 +407,9 @@ MonoBehaviour:
     m_Bits: 128
   anim: {fileID: 7000469275484505502}
   coolDownAttack: 1
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &8836892883571425691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -486,6 +500,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsFacade
   netStats: {fileID: 0}
+--- !u!114 &8512598895655731601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2267168727374638875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
 --- !u!1 &7789296361437351631
 GameObject:
   m_ObjectHideFlags: 0

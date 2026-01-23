@@ -28,7 +28,11 @@ public class EnemyPoisonDamage : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.layer != PlayerLayer) return;
+        if (other.gameObject.layer != PlayerLayer)
+        {
+            DisableProjectile();
+            return;
+        }
 
         if (!IsNgoRunning)
         {
@@ -49,8 +53,16 @@ public class EnemyPoisonDamage : MonoBehaviour
     }
     private void DisableProjectile()
     {
-        // gameObject.SetActive(false);
-        // if (boxCollider != null) boxCollider.enabled = false;
-        gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        DespawnOrDestroy();
+    }
+    
+    private void DespawnOrDestroy()
+    {
+        if (IsNgoRunning) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        else
+        {
+            gameObject.SetActive(false);
+            if (boxCollider != null) boxCollider.enabled = false;   
+        }
     }
 }

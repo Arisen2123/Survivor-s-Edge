@@ -27,6 +27,7 @@ GameObject:
   - component: {fileID: 7714859183873781368}
   - component: {fileID: 3529812807023371472}
   - component: {fileID: 2046156023794961351}
+  - component: {fileID: 1827955923255105621}
   m_Layer: 10
   m_Name: Player (Mage)
   m_TagString: Mage
@@ -143,7 +144,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!58 &4918177754952391789
 CircleCollider2D:
@@ -334,6 +335,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseControll
   player: {fileID: 9141383458955036729}
   anim: {fileID: 7878720662316014380}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  MoveState: 0
+  dashSpeedDrop: 0
+  dashSpeed: 0
+  minimumDashSpeed: 0
 --- !u!114 &5097986109615224219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -363,7 +374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1730626765
+  GlobalObjectIdHash: 603487746
   InScenePlacedSourceGlobalObjectIdHash: 1730626765
   DeferredDespawnTick: 0
   Ownership: 1
@@ -396,6 +407,9 @@ MonoBehaviour:
     m_Bits: 128
   anim: {fileID: 7878720662316014380}
   coolDownAttack: 1
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &556605493627902398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -486,6 +500,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsFacade
   netStats: {fileID: 0}
+--- !u!114 &1827955923255105621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3284303903221935434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
 --- !u!1 &5244883990040749620
 GameObject:
   m_ObjectHideFlags: 0

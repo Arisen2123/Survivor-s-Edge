@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d6ad6839f8374a489a0253094193ae5, type: 3}
   m_Name: Player Health
   m_EditorClassIdentifier: Assembly-CSharp::PlayerResource
-  value: 32
-  maxValue: 110
+  value: 100
+  maxValue: 100
   baseMaxValue: 100
