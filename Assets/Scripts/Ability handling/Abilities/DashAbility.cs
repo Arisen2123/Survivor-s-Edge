@@ -10,11 +10,10 @@ public class DashAbility : Ability
     public float dashSpeedDrop = 10f;
     private Movement m_Movement;
     
+    private PlayerMouseControll m_MouseMovement;
+    
     public override void Activate(GameObject parent)
     {
-        m_Movement = parent.GetComponent<Movement>();
-        
-
         if (IsMultiplayer())
         {
             var stats = parent.GetComponent<PlayerStatsFacade>();
@@ -23,12 +22,22 @@ public class DashAbility : Ability
         }
         else
         {
-            m_Movement.dashSpeedDrop = dashSpeedDrop - (float)spStats.baseDex/100;
-            m_Movement.dashSpeed = dashSpeed + (float)spStats.baseDex/50;
+            if (parent.GetComponent<Movement>().isActiveAndEnabled)
+            {
+                m_Movement = parent.GetComponent<Movement>();
+                m_Movement.dashSpeedDrop = dashSpeedDrop - (float)spStats.baseDex/100;
+                m_Movement.minimumDashSpeed = minimumDashSpeed;
+                m_Movement.dashSpeed = dashSpeed + (float)spStats.baseDex/50;
+                m_Movement.state = Movement.State.Dashing;
+            }
+            else
+            {
+                m_MouseMovement = parent.GetComponent<PlayerMouseControll>();
+                m_MouseMovement.dashSpeedDrop = dashSpeedDrop - (float)spStats.baseDex/100;
+                m_MouseMovement.dashSpeed = dashSpeed + (float)spStats.baseDex / 50;
+                m_MouseMovement.minimumDashSpeed = minimumDashSpeed;
+                m_MouseMovement.StartDash();
+            }
         }
-        
-        
-        m_Movement.minimumDashSpeed = minimumDashSpeed;
-        m_Movement.state = Movement.State.Dashing;
     }
 }

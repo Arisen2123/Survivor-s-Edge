@@ -13,28 +13,19 @@ public class MageEnemyAttack : NetworkBehaviour
 
     public void PoisonMagicProjectile()
     {
-        // Vector3 target = GetComponent<MageEnemyFSM>().playerPosition();
         Vector3 target = GetComponent<MageEnemyFSM>().playerPosition;
 
         if (!IsNgoRunning)
         {
-            projectiles[GetPoisonProjectile()].GetComponent<EnemyProjectiles>()
-                .SetDirection(target, transform.position);
+           GameObject poisonBolt = PoisonboltPool.poisonBoltHolder.GetPoisonbolt();
+           if (poisonBolt is null) return;
+            poisonBolt.GetComponent<EnemyProjectiles>().SetDirection(target, transform.position);
             return;
         }
 
         if (!IsOwner) return;
         
         EnemyShootServerRpc(target, transform.position);
-    }
-    private int GetPoisonProjectile()
-    {
-        for (int i = 0; i < projectiles.Length; i++)
-        {
-            if (!projectiles[i].activeInHierarchy)
-                return i;
-        }
-        return 0;
     }
     
     [ServerRpc]

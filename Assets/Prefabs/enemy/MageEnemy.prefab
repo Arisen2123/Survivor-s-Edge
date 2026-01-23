@@ -344,7 +344,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 3555607343366836894}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 0.25
   m_Speed: 2.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -461,7 +461,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  cooldownTeleport: 5
+  cooldownTeleport: 3
 --- !u!114 &3427463096611200201
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,6 +10,15 @@ public class PlayerMouseControll : MonoBehaviour
     public Animator anim;
     private Rigidbody2D rb;
     private SpriteRenderer SR;
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask enemyLayer;
+    
+    public Movement.State MoveState;
+    [HideInInspector] public float dashSpeedDrop;
+    [HideInInspector] public float dashSpeed;
+    [HideInInspector] public float minimumDashSpeed;
+    
+    private Vector2 currentDashDir;
 
     private void Awake()
     {
@@ -26,30 +35,44 @@ public class PlayerMouseControll : MonoBehaviour
     private void Start()
     {
         anim.runtimeAnimatorController = anim.runtimeAnimatorController;
+        MoveState = Movement.State.Normal;
     }
 
     private void Update()
     {
-        if (Mouse.current.rightButton.wasPressedThisFrame)
+        if (Mouse.current.rightButton.wasPressedThisFrame && MoveState == Movement.State.Normal)
         {
             Vector3 mousePosition = Mouse.current.position.ReadValue();
             mousePosition.z = 10f;
             target = Camera.main.ScreenToWorldPoint(mousePosition);
             target.z = 0f;
-
-            RaycastHit2D[] hits = Physics2D.RaycastAll(target, Vector2.zero);
-
-            if ((hits.Length == 1  && LayerMask.LayerToName(hits[0].collider.gameObject.layer) == "ground") 
-                || (hits[0].collider.isTrigger && LayerMask.LayerToName(hits[1].collider.gameObject.layer) == "ground"))
+            Collider2D[] enemyHits = Physics2D.OverlapPointAll(target, enemyLayer);
+            foreach (var enemyHit in enemyHits)
             {
-                //Debug.Log((target - transform.position));
-                AnimationCon(target);
-                //player.isStopped = true;
-                player.ResetPath();
-                player.velocity = Vector3.zero;
-                rb.linearVelocity = Vector3.zero;
-                player.SetDestination(target);
-                //player.isStopped = false;
+                if (!enemyHit.isTrigger) return;
+            }
+            Collider2D[] hits = Physics2D.OverlapPointAll(target, groundLayer);
+            foreach (Collider2D hit in hits)
+            {
+                if (hit != null && hit.isTrigger)
+                {
+                    AnimationCon(target);
+                    player.ResetPath();
+                    player.velocity = Vector3.zero;
+                    rb.linearVelocity = Vector3.zero;
+                    player.SetDestination(target);
+                    return;
+                }
+            }
+        }
+        if (MoveState == Movement.State.Dashing)
+        {
+            dashSpeed -= dashSpeed * dashSpeedDrop * Time.deltaTime;
+            if (dashSpeed < minimumDashSpeed)
+            {
+                MoveState = Movement.State.Normal;
+                rb.linearVelocity = Vector2.zero;
+                player.nextPosition = transform.position; 
             }
         }
         bool isMoving = player.velocity.magnitude > 0.05f;
@@ -57,14 +80,34 @@ public class PlayerMouseControll : MonoBehaviour
         //anim.SetBool("isMoving", !(Vector3.Distance(transform.position, lastPosition) < 0.01f));
     }
 
+    public void StartDash()
+    {
+        if (anim.GetBool("isMoving"))
+        {
+            MoveState = Movement.State.Dashing;
+            Debug.Log("dash");
+            currentDashDir = (GetTargetPosition() - transform.position).normalized;
+            player.ResetPath();
+        }
+        else
+        {
+            MoveState = Movement.State.Normal;
+        }
+    }
+
     private void FixedUpdate()
     {
-        if (player.hasPath)
+        if (player.hasPath && MoveState == Movement.State.Normal)
         {
             Vector3 next = player.nextPosition;
             Vector2 newPos = Vector2.MoveTowards(rb.position, next, player.speed );
             rb.MovePosition(newPos);
         }
+        else if (MoveState == Movement.State.Dashing)
+        {
+            rb.linearVelocity = currentDashDir * dashSpeed;
+        }
+
     }
     
     public Vector3 GetTargetPosition()
