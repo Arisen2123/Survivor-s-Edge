@@ -490,6 +490,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouseControll
   player: {fileID: 398947186358334107}
   anim: {fileID: 6334788961733962030}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  MoveState: 0
+  dashSpeedDrop: 0
+  dashSpeed: 0
+  minimumDashSpeed: 0
 --- !u!114 &6064412736805439337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -510,6 +520,9 @@ MonoBehaviour:
     m_Bits: 128
   anim: {fileID: 6334788961733962030}
   coolDownAttack: 1
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &8065520665491913186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -563,16 +576,18 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3427841515097531402}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0272870945fde724dbc9e85d43874bb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
+  ShowTopMostFoldoutHeaderGroup: 1
   manaRegenRate: 1.2
   healthRegenRate: 0.3
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
   regenerationCooldown: 1
+  stats: {fileID: 8377622801841163122}
 --- !u!114 &1578686782473435478
 MonoBehaviour:
   m_ObjectHideFlags: 0
