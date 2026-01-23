@@ -2579,8 +2579,8 @@ MonoBehaviour:
   pauseMenuObj: {fileID: 2085662141}
   pauseOptionsObj: {fileID: 536303980}
   pauseControlsObj: {fileID: 1531231484}
-  pauseSettingsObj: {fileID: 0}
-  pauseGameOptionsObj: {fileID: 0}
+  pauseSettingsObj: {fileID: 1592849151}
+  pauseGameOptionsObj: {fileID: 9126316641678434540}
   confirmUnsavedObj: {fileID: 405862442}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   menuSceneName: MainMenu
@@ -48910,6 +48910,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1496587501}
   m_SourcePrefab: {fileID: 100100000, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
+--- !u!1 &9126316641678434540 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2665802988703933851, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
+  m_PrefabInstance: {fileID: 9126316641678434539}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

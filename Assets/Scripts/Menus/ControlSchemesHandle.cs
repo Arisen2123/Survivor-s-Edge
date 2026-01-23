@@ -19,7 +19,12 @@ public class ControlSchemesHandle : MonoBehaviour
     {
         bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
         
-        if (ngoRunning) return;
+        if (ngoRunning)
+        {
+            ChangeColors(previous, 20);
+            ChangeColors(next, 20);
+            return;
+        }
         
         if (PlayerPrefs.GetString("ControlScheme") == String.Empty ||
             PlayerPrefs.GetString("ControlScheme") == null) return;

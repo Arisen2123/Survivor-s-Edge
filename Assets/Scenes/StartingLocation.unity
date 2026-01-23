@@ -262,8 +262,8 @@ MonoBehaviour:
   pauseMenuObj: {fileID: 470364089}
   pauseOptionsObj: {fileID: 470364092}
   pauseControlsObj: {fileID: 470364091}
-  pauseSettingsObj: {fileID: 0}
-  pauseGameOptionsObj: {fileID: 0}
+  pauseSettingsObj: {fileID: 470364094}
+  pauseGameOptionsObj: {fileID: 49577491}
   confirmUnsavedObj: {fileID: 470364093}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   menuSceneName: MainMenu
@@ -415,6 +415,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InstantinateSingleplayer
   hunter: {fileID: 1195094088}
   mage: {fileID: 1551214517}
+--- !u!1 &49577491 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2665802988703933851, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
+  m_PrefabInstance: {fileID: 470364088}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &61399640
 GameObject:
   m_ObjectHideFlags: 0
