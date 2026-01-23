@@ -94,13 +94,5 @@ public class basicMagicalDamage : MonoBehaviour
         enemy.TakeHit(damageData, source);
     }
 
-    private void DespawnOrDestroy()
-    {
-        if (IsNgoRunning) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
-        else
-        {
-            gameObject.SetActive(false);
-            if (boxCollider != null) boxCollider.enabled = false;   
-        }
-    }
+    
 }

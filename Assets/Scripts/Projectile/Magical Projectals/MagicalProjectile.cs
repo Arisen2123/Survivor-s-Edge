@@ -34,11 +34,15 @@ public class MagicalProjectile : MonoBehaviour
 
     public void DestroyMagicalProjectile()
     {
-        moving = true;
-        gameObject.SetActive(false);
-        boxCollider.enabled = false;
+        if (!IsNgoRunning)
+        {
+            moving = true;
+            gameObject.SetActive(false);
+            boxCollider.enabled = false;
+            return;
+        }
         
-        gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        DespawnOrDestroy();
     }
 
     public void SetDirection(Vector3 _target, Vector3 _start)
@@ -55,5 +59,15 @@ public class MagicalProjectile : MonoBehaviour
             boxCollider.enabled = true;
         }
         direction = direction.normalized;
+    }
+    
+    private void DespawnOrDestroy()
+    {
+        if (IsNgoRunning) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        else
+        {
+            gameObject.SetActive(false);
+            if (boxCollider != null) boxCollider.enabled = false;   
+        }
     }
 }
