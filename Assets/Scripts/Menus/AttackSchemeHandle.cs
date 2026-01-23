@@ -35,6 +35,8 @@ public class AttackSchemeHandle : MonoBehaviour
 
     public void ChangeCurrentAttackScheme(string scheme)
     {
+        player = GameObject.FindGameObjectWithTag("Hunter");
+        if (player == null) player = GameObject.FindGameObjectWithTag("Mage");
         if (scheme == "Auto")
         {
             PlayerPrefs.SetString("AttackScheme", scheme);

@@ -1,8 +1,10 @@
+using System.Linq;
 using UnityEngine;
 using Unity.Mathematics;
+using Unity.Netcode;
 using Unity.VisualScripting;
 
-public class AutoAttack : MonoBehaviour
+public class AutoAttack : NetworkBehaviour
 {
     [SerializeField] private Transform EnemyPointer;
     private Vector3 target;
@@ -15,6 +17,10 @@ public class AutoAttack : MonoBehaviour
     public float coolDownAttack;
     private float cooldownTimer = Mathf.Infinity;
     private SpriteRenderer SR;
+    public LayerMask wallLayer;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+
     
     void Start()
     {
@@ -23,8 +29,11 @@ public class AutoAttack : MonoBehaviour
     
     void Update()
     {
+        if (IsNgoRunning && !IsOwner)
+            return;
+        
             Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, attackRange, enemyLayer);
-            if (enemiesInRange.Length == 0) 
+            if (enemiesInRange.Length == 0 || enemiesInRange.All(enemys => enemys.isTrigger)) 
                 return;
             minDistance = Vector2.Distance(transform.position, enemiesInRange[0].transform.position);
             foreach (Collider2D enemy in enemiesInRange)
@@ -38,10 +47,12 @@ public class AutoAttack : MonoBehaviour
                     target = enemy.transform.position;
                 }
             }
-            EnemyPointer.transform.position = target;
+            
+            ProjectileControl.target = target;
             if (anim.GetBool("isAttack") == false && anim.GetBool("isMoving") == false && cooldownTimer > coolDownAttack)
             {
-                AttackPos(EnemyPointer.transform.position);
+                if (HasLineOfSight(transform.position, target))
+                AttackPos(target);
             }
             cooldownTimer += Time.deltaTime;
     }
@@ -77,6 +88,12 @@ public class AutoAttack : MonoBehaviour
             }   
         }
         cooldownTimer = 0;
+    }
+
+    private bool HasLineOfSight(Vector2 start, Vector2 end)
+    {
+        RaycastHit2D hit = Physics2D.Linecast(start, end, wallLayer);
+        return hit.collider == null;
     }
 
     

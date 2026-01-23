@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c26438c0d7192b49bbf8047970acfab, type: 3}
   m_Name: Dash Ability
   m_EditorClassIdentifier: Assembly-CSharp::DashAbility
+  abilityId: 3
   name: Dash
   icon: {fileID: 7110878671101974141, guid: 1cc12faa6267de4438076d771cc38615, type: 3}
   description: Player makes a dash in chosen direction.
@@ -20,19 +21,19 @@ MonoBehaviour:
   remainingActiveTime: 0
   manaCost: 0
   abilityPointCost: 2
-  currentCooldownTime: -0.00059884926
+  currentCooldownTime: 0
   useAbilityAction:
-    m_Name: Spell Slot 2
+    m_Name: Spell Slot 4
     m_Type: 1
     m_ExpectedControlType: 
-    m_Id: b831ac6a-a16d-4fb5-b3ea-f9736e3a0c9d
+    m_Id: 7b731cf2-ac25-48c7-8c89-6f8c2e800669
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
-  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 0
   dashSpeed: 80
   minimumDashSpeed: 20

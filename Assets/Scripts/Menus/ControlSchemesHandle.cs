@@ -1,5 +1,6 @@
 using System;
 using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -16,6 +17,15 @@ public class ControlSchemesHandle : MonoBehaviour
 
     void Awake()
     {
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        
+        if (ngoRunning)
+        {
+            ChangeColors(previous, 20);
+            ChangeColors(next, 20);
+            return;
+        }
+        
         if (PlayerPrefs.GetString("ControlScheme") == String.Empty ||
             PlayerPrefs.GetString("ControlScheme") == null) return;
         
@@ -42,38 +52,49 @@ public class ControlSchemesHandle : MonoBehaviour
 
     public void ChangeCurrentControlScheme(string scheme)
     {
-        if (scheme == "Keyboard")
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        player = GameObject.Find("Player");
+        
+        if (!ngoRunning)
         {
-            PlayerPrefs.SetString("ControlScheme", scheme);
-            text.text = scheme;
-            if (player != null)
+            if (scheme == "Keyboard")
             {
-                player.GetComponent<Movement>().enabled = true;
-                player.GetComponent<PlayerMouseControll>().enabled = false;
-                player.GetComponent<NavMeshAgent>().enabled = false;
-            }
-            controlsKeyboard.SetActive(true);
-            controlsMouse.SetActive(false);
+                PlayerPrefs.SetString("ControlScheme", scheme);
+                text.text = scheme;
+                if (player != null)
+                {
+                    player.GetComponent<Movement>().enabled = true;
+                    player.GetComponent<PlayerMouseControll>().enabled = false;
+                    player.GetComponent<NavMeshAgent>().enabled = false;
+                }
+                controlsKeyboard.SetActive(true);
+                controlsMouse.SetActive(false);
             
-            ChangeColors(next,20);
-            ChangeColors(previous,255);
-        }
+                ChangeColors(next,20);
+                ChangeColors(previous,255);
+            }
 
-        if (scheme == "Mouse")
-        {
-            PlayerPrefs.SetString("ControlScheme", scheme);
-            text.text = scheme;
-            if (player != null)
+            if (scheme == "Mouse")
             {
-                player.GetComponent<Movement>().enabled = false;
-                player.GetComponent<PlayerMouseControll>().enabled = true;
-                player.GetComponent<NavMeshAgent>().enabled = true;
-            }
-            controlsKeyboard.SetActive(false);
-            controlsMouse.SetActive(true);
+                PlayerPrefs.SetString("ControlScheme", scheme);
+                text.text = scheme;
+                if (player != null)
+                {
+                    player.GetComponent<Movement>().enabled = false;
+                    player.GetComponent<PlayerMouseControll>().enabled = true;
+                    player.GetComponent<NavMeshAgent>().enabled = true;
+                }
+                controlsKeyboard.SetActive(false);
+                controlsMouse.SetActive(true);
             
+                ChangeColors(previous, 20);
+                ChangeColors(next, 255);
+            }
+        }
+        else
+        {
             ChangeColors(previous, 20);
-            ChangeColors(next, 255);
+            ChangeColors(next, 20);
         }
     }
 

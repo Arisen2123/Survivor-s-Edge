@@ -4,7 +4,7 @@ public class InterfaceDamageable : MonoBehaviour
 {
     public interface IDamageable
     {
-        void TakeHit(AttackStats.AttackData attack);
+        void TakeHit(AttackStats.AttackData attack, ProjectileDamageSource damageSource = null);
     }
 }
 

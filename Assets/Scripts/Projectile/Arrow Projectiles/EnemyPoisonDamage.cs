@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 using IDamageable = InterfaceDamageable.IDamageable;
 
@@ -8,6 +9,8 @@ public class EnemyPoisonDamage : MonoBehaviour
     public int baseDamage = 10;
     public AttackStats.AttackEffectType effects;
     public AttackStats.DamageType DamageTypeScale;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     
     private void Awake()
     {
@@ -25,12 +28,41 @@ public class EnemyPoisonDamage : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.layer == PlayerLayer)
+        if (other.gameObject.layer != PlayerLayer)
         {
-            IDamageable enemy = other.gameObject.GetComponent<IDamageable>();
-            enemy.TakeHit(ArrowDamage());
+            DisableProjectile();
+            return;
         }
-        gameObject.SetActive(false);
-        boxCollider.enabled = false;
+
+        if (!IsNgoRunning)
+        {
+            var dmg = other.gameObject.GetComponent<PlayerDamageFacade>();
+            if (dmg != null) dmg.ApplyHit(ArrowDamage());
+            DisableProjectile();
+            return;
+        }
+
+        if (NetworkManager.Singleton.IsServer)
+        {
+            var dmg = other.gameObject.GetComponent<PlayerDamageFacade>();
+            Debug.Log($"obj: {dmg}");
+            if (dmg != null) dmg.ApplyHit(ArrowDamage());
+        }
+
+        DisableProjectile();
+    }
+    private void DisableProjectile()
+    {
+        DespawnOrDestroy();
+    }
+    
+    private void DespawnOrDestroy()
+    {
+        if (IsNgoRunning) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        else
+        {
+            gameObject.SetActive(false);
+            if (boxCollider != null) boxCollider.enabled = false;   
+        }
     }
 }

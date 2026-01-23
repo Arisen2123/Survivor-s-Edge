@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d6ad6839f8374a489a0253094193ae5, type: 3}
   m_Name: Player Mana
   m_EditorClassIdentifier: Assembly-CSharp::PlayerResource
-  value: 74
-  maxValue: 100
+  value: 75
+  maxValue: 110
   baseMaxValue: 100

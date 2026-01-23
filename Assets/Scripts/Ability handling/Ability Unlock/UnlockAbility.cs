@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -10,41 +11,82 @@ public class UnlockAbility : MonoBehaviour, IPointerClickHandler
     private Ability ability;
     private UnlockSlot slot;
     private PlayerExperience playerExperience;
+    
+    private PlayerNetUnlocks netUnlocks;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
     void Start()
     {
-        playerExperience = GameObject.Find("Player").GetComponent<Player>().playerExperience;
-        
         slot = GetComponentInParent<UnlockSlot>();
-        if (PlayerPrefs.GetString("CurrentClass") == "Mage")
-        {
-            abilityList = slot.mageAbilities;
-        }
-        else if (PlayerPrefs.GetString("CurrentClass") == "Hunter")
-        {
-            abilityList = slot.hunterAbilities;
-        }
-        
         ability = slot.ability;
+        
+        if (!IsNgoRunning)
+        {
+            playerExperience = GameObject.Find("Player").GetComponent<Player>().playerExperience;
+            
+            if (PlayerPrefs.GetString("CurrentClass") == "Mage")
+            {
+                abilityList = slot.mageAbilities;
+            }
+            else if (PlayerPrefs.GetString("CurrentClass") == "Hunter")
+            {
+                abilityList = slot.hunterAbilities;
+            }
+            return;
+        }
+
+        var po = NetworkManager.Singleton.LocalClient?.PlayerObject;
+        if (po != null) netUnlocks = po.GetComponent<PlayerNetUnlocks>();
     }
     
     public void OnPointerClick(PointerEventData eventData)
     {
+        Debug.Log("OnPointerClick");
         
-        bool contains = false;
-        foreach (GameObject previousSlot in previousSlots)
-        {
-            if (previousSlot == null) return;
+        bool hasNoPrereqs = previousSlots == null || previousSlots.Count == 0;
+        
+        bool prereqOk = hasNoPrereqs;
 
-            if (abilityList.unlockedAbilities.Contains(previousSlot.GetComponent<UnlockSlot>().ability))
+        foreach (var prevoiusSlot in previousSlots)
+        {
+            if (prevoiusSlot == null) continue;
+            var prev = prevoiusSlot.GetComponent<UnlockSlot>();
+            if (prev == null || prev.ability == null) continue;
+
+            if (!IsNgoRunning)
             {
-                contains = true;
+                if (abilityList != null && abilityList.unlockedAbilities.Contains(prev.ability))
+                {
+                    prereqOk = true;
+                }
+            }
+            else
+            {
+                if (netUnlocks != null && netUnlocks.HasUnlocked(prev.ability.abilityId))
+                {
+                    prereqOk = true;
+                }
             }
         }
-        if (contains && ability.abilityPointCost <= playerExperience.abilityPoints)
+        
+        Debug.Log("prereqOk: " + prereqOk);
+
+        if (!prereqOk) return;
+
+        if (!IsNgoRunning)
         {
-            playerExperience.abilityPoints -= ability.abilityPointCost;
+            if (playerExperience == null || abilityList == null) return;
+            if (ability.abilityPointCost > playerExperience.abilityPoints) return;
+                
+            playerExperience.abilityPoints -=  ability.abilityPointCost;
             abilityList.UnlockAbility(ability);
+        }
+        else
+        {
+            Debug.Log("prereqOk: " + prereqOk);
+            if (netUnlocks == null) return;
+            netUnlocks.TryUnlockServerRpc(ability.abilityId);
         }
     }
 }

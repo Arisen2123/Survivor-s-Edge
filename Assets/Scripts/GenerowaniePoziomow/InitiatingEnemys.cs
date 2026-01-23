@@ -1,0 +1,70 @@
+using System.Collections.Generic;
+using Unity.Mathematics;
+using UnityEngine.AI;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+public class InitiatingEnemys : MonoBehaviour
+{
+    private List<Vector3Int> RoomsCenter;
+    private List<Vector3> StartEnemyPosition = new List<Vector3>();
+    public Transform SpawnPoint;
+    
+    public List<GameObject> enemysList;
+    public LayerMask groundLayer;
+    public LayerMask wallLayer;
+    public Tilemap tileMap;
+    private int RoomSize;
+    public void Init()
+    {
+        RoomSize = GetComponent<RoomsLevelGenerator>().roomSize;
+        RoomsCenter = RoomsLevelGenerator.RoomsCenter;
+        Vector3Int spawnPointPos = new Vector3Int((int)SpawnPoint.transform.position.x, (int)SpawnPoint.transform.position.y, 0);
+        RoomsCenter.Remove(spawnPointPos - new Vector3Int((int)tileMap.transform.position.x,(int)tileMap.transform.position.y,0));
+        foreach (var room in RoomsCenter)
+        {
+            EnemyPosition(room, RoomSize);
+            foreach (var y in StartEnemyPosition)
+            {
+                Instantiate(DrawEnemy(), y, Quaternion.identity);
+            }
+            StartEnemyPosition.Clear();
+        }
+    }
+    
+    private GameObject DrawEnemy()
+    {
+        int randomEnemy = UnityEngine.Random.Range(0, enemysList.Count);
+        return enemysList[randomEnemy];
+    }
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        foreach (var x in RoomsCenter)
+        {
+            Vector3 pos = x + new Vector3Int(40,40,0);
+            Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
+        }
+    }
+
+    private void EnemyPosition(Vector3Int roomPos, int roomSize)
+    {
+        NavMeshHit hit;
+        int maxNumberOfEnemys = Mathf.CeilToInt(roomSize / 4);
+        int numberOfEnemys = UnityEngine.Random.Range(3, maxNumberOfEnemys);
+        int NumberOfSample = 100;
+        while (StartEnemyPosition.Count <= numberOfEnemys && NumberOfSample > 0)
+        {
+            Vector3 point = roomPos;
+            Vector3 random = UnityEngine.Random.insideUnitCircle * (19f/2)*math.pow(2, 0.5f);
+            point += random + tileMap.transform.position; 
+            if (Physics2D.OverlapPoint(point, groundLayer) && !Physics2D.OverlapCircle(point, 0.5f, wallLayer)
+                && NavMesh.SamplePosition(point, out hit, 0.2f, NavMesh.AllAreas))
+            {
+                StartEnemyPosition.Add(point);
+            }
+            NumberOfSample--;
+        }
+    }
+    
+}

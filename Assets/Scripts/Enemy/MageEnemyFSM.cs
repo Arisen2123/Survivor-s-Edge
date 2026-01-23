@@ -2,9 +2,10 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using Unity.Netcode;
 using UnityEngine.UIElements;
 
-public class MageEnemyFSM : MonoBehaviour
+public class MageEnemyFSM : NetworkBehaviour
 {
     public int expWorth;
     public EnemyState currentState;
@@ -13,7 +14,7 @@ public class MageEnemyFSM : MonoBehaviour
     public Animator anim;
     public LayerMask playerLayer;
     public LayerMask WallsLayer;
-    public Transform playerTrack;
+    private Transform playerTrack;
     public float coolDownAttack;
     private float cooldownTimer = Mathf.Infinity;
     public float cooldownWaitPatrol;
@@ -27,7 +28,11 @@ public class MageEnemyFSM : MonoBehaviour
     private float cooldownTeleportTimer = Mathf.Infinity;
     public float cooldownTeleport;
     
-
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
+    public NetworkVariable<NetworkObjectReference> TargetRef =
+        new(default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    
     void Start()
     {
         losowePunkty = GetComponent<PatrolPoint>().GetPatrolPoints(5);
@@ -36,9 +41,47 @@ public class MageEnemyFSM : MonoBehaviour
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         currentState = EnemyState.Patrol;
+
+        if (IsNgoRunning)
+        {
+            TargetRef.OnValueChanged += OnTargetChanged;
+            if (agent != null) agent.enabled = NetworkManager.Singleton.IsServer;
+        }
+    }
+    
+    public override void OnDestroy()
+    {
+        if (IsNgoRunning)
+            TargetRef.OnValueChanged -= OnTargetChanged;
+        
+        base.OnDestroy();
+    }
+    
+    private void OnTargetChanged(NetworkObjectReference oldRef, NetworkObjectReference newRef)
+    {
+        playerTrack = ResolveTargetTransform(newRef);
+    }
+
+    private Transform ResolveTargetTransform(NetworkObjectReference r)
+    {
+        if (r.TryGet(out var no) && no != null) return no.transform;
+        return null;
     }
     
     void Update()
+    {
+        if (!IsNgoRunning)
+        {
+            TickAi();
+            return;
+        }
+        
+        if (!NetworkManager.Singleton.IsServer) return;
+        
+        TickAi();
+    }
+
+    private void TickAi()
     {
         switch (currentState)
         {
@@ -93,11 +136,28 @@ public class MageEnemyFSM : MonoBehaviour
     private bool PlayerInRange()
     {
         Collider2D player = Physics2D.OverlapCircle(transform.position, 5f, playerLayer);
-        if (player is null)
+        
+        if (player == null)
         {
+            if (IsNgoRunning && NetworkManager.Singleton.IsServer && TargetRef != null)
+            {
+                TargetRef.Value = default;
+            }
+            playerTrack = null;
             return false;
         }
+        
         playerTrack = player.transform;
+        
+        if (IsNgoRunning && NetworkManager.Singleton.IsServer)
+        {
+            var no = playerTrack.GetComponent<NetworkObject>();
+            if (no != null && no.IsSpawned)
+                TargetRef.Value = no;
+            else
+                TargetRef.Value = default;
+        }
+        
         float distance = (playerTrack.position - transform.position).magnitude;
         Vector2 direction = (playerTrack.position - transform.position).normalized;
         
@@ -182,7 +242,7 @@ public class MageEnemyFSM : MonoBehaviour
             }
             else
             {
-                anim.SetFloat("VerticalMove", -1);
+                anim.SetFloat("AttackVertical", -1);
             }
         }
     }
@@ -226,15 +286,11 @@ public class MageEnemyFSM : MonoBehaviour
         
     }
 
-    public Vector3 playerPosition()
-    {
-        return playerTrack.position;
-    }
+    public Vector3 playerPosition => playerTrack != null ? playerTrack.position : transform.position;
 
     private void EnemyDisable()
     {
-        GameObject.Find("Player").GetComponent<Player>().addExperience(expWorth);
-        Destroy(gameObject);
+        DespawnOrDestroy();
     }
     private void OnDrawGizmos()
     {
@@ -242,5 +298,14 @@ public class MageEnemyFSM : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, 5f);
         Gizmos.color = Color.darkBlue;
         Gizmos.DrawWireSphere(transform.position, 2.5f);
+    }
+    
+    private void DespawnOrDestroy()
+    {
+        if (IsNgoRunning) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 }

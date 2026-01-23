@@ -2,26 +2,79 @@ using UnityEngine;
 using IDamageable = InterfaceDamageable.IDamageable;
 using UnityEngine.UI;
 using System.Collections;
-public class EnemyHealth : MonoBehaviour, IDamageable
+using Unity.Netcode;
+
+public class EnemyHealth : NetworkBehaviour, IDamageable
 {
+    public int expWorth;
+    
     public float maxHealth = 100f;
     public float currentHealth;
     private AttackEffects effects;
     private MeleeEnemyFSM fsm;
     public Image HpBar;
     private SpriteRenderer SR;
+    
+    [Header("Multiplayer stats")]
+    public NetworkVariable<float> NetHealth = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<float> NetMaxHealth = new(value: 50f, writePerm: NetworkVariableWritePermission.Server);
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
     private void Awake()
     {
+        if (expWorth <= 0) expWorth = gameObject.GetComponent<MeleeEnemyFSM>().expWorth;
+        
         currentHealth = maxHealth;
         HpBar.fillAmount = currentHealth/maxHealth;
         effects = GetComponent<AttackEffects>();
         fsm = GetComponent<MeleeEnemyFSM>();
         SR = GetComponent<SpriteRenderer>();
     }
-
-    public void TakeHit(AttackStats.AttackData attack)
+    
+    public override void OnNetworkSpawn()
     {
+        if (IsServer)
+        {
+            NetHealth.Value = NetMaxHealth.Value;
+        }
+
+        NetHealth.OnValueChanged += OnHealthChanged;
+        NetMaxHealth.OnValueChanged += OnMaxHealthChanged;
+
+        RefreshBar(NetHealth.Value, NetMaxHealth.Value);
+    }
+    
+    public override void OnNetworkDespawn()
+    {
+        NetHealth.OnValueChanged -= OnHealthChanged;
+        NetMaxHealth.OnValueChanged -= OnMaxHealthChanged;
+    }
+
+    public void TakeHit(AttackStats.AttackData attack, ProjectileDamageSource damageSource)
+    {
+        if (IsNgoRunning)
+        {
+            if (!IsServer) return;
+            
+            if (fsm != null && fsm.currentState == MeleeEnemyFSM.EnemyState.Patrol)
+            {
+                fsm.agent.ResetPath();
+                fsm.currentState = MeleeEnemyFSM.EnemyState.ChasePlayer;
+            }
+            
+            NetHealth.Value = Mathf.Max(0f, NetHealth.Value - attack.damage);
+            
+            StartCoroutine(DamageColor());
+
+            if (NetHealth.Value <= 0)
+            {
+                Die();
+                damageSource?.ServerAwardXp(expWorth);
+            }
+            return;
+        }
+        
         if (fsm != null && fsm.currentState == MeleeEnemyFSM.EnemyState.Patrol)
         {
             fsm.agent.ResetPath();
@@ -30,8 +83,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         currentHealth -= attack.damage;
         HpBar.fillAmount = currentHealth / maxHealth;
-        //Debug.Log(currentHealth / maxHealth);
-        //Debug.Log($"{gameObject.name} otrzymał {attack.damage} dmg. HP: {currentHealth}");
         
         if (attack.effects != AttackStats.AttackEffectType.None)
         {
@@ -40,7 +91,18 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         StartCoroutine(DamageColor());
         if (currentHealth <= 0)
+        {
             Die();
+            GameObject.Find("Player").GetComponent<Player>().addExperience(expWorth);
+        }
+    }
+    
+    private void RefreshBar(float hp, float max)
+    {
+        if (HpBar != null)
+        {
+            HpBar.fillAmount = hp / max;
+        }
     }
 
     private IEnumerator DamageColor()
@@ -51,7 +113,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     }
     private void Die()
     {
-        GetComponent<MeleeEnemyFSM>().enabled = false;
+        // GetComponent<MeleeEnemyFSM>().enabled = false;
         GetComponent<Animator>().SetTrigger("isDead");
     }
+    
+    private void OnHealthChanged(float oldV, float newV) => RefreshBar(newV, NetMaxHealth.Value);
+    private void OnMaxHealthChanged(float oldV, float newV) => RefreshBar(NetHealth.Value, newV);
 }

@@ -10,11 +10,26 @@ public class BarrierAbility : Ability
 
     public override void Activate(GameObject parent)
     {
+        var stats = parent.GetComponent<PlayerStatsFacade>();
         PlayerHealthSystem player = parent.GetComponent<PlayerHealthSystem>();
-        if (player.shieldHealth <= 0)
-            m_Barrier = Instantiate(m_BarrierPrefab, player.transform.position, player.transform.rotation,
-                player.transform);
-        intelligenceBonus = stats.baseInt / 100;
-        player.shieldHealth = barrierAmount + intelligenceBonus;
+        
+        if (IsMultiplayer())
+        {
+            if (stats.netStats.Shield.Value > 0) return;
+            
+            intelligenceBonus = stats.netStats.Intelligence.Value / 100;
+            
+            stats.ApplyShield(barrierAmount + intelligenceBonus);
+            return;
+        }
+        
+        if (player.shieldHealth > 0) return;
+        
+        m_Barrier = Instantiate(m_BarrierPrefab, player.transform.position, player.transform.rotation,
+            player.transform);
+        
+        intelligenceBonus = spStats.baseInt / 100;
+        
+        stats.ApplyShield(barrierAmount + intelligenceBonus);
     }
 }
