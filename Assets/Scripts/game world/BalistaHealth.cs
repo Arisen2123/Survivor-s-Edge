@@ -16,7 +16,7 @@ public class BalistaHealth : MonoBehaviour, IDamageable
         effects = GetComponent<AttackEffects>();
     }
 
-    public void TakeHit(AttackStats.AttackData attack)
+    public void TakeHit(AttackStats.AttackData attack, ProjectileDamageSource damageSource)
     {
         currentHealth -= attack.damage;
         HpBar.fillAmount = currentHealth / maxHealth;

@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -15,6 +16,9 @@ public class DragNDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
     public Ability ability;
     private AbilityHolder abilityHolder;
 
+    public int abilityId;
+    public AbilityDatabase db;
+
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -22,6 +26,26 @@ public class DragNDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
         originalSortingOrder  = canvas.sortingOrder;
         
         CreateDragOverlayCanvas();
+    }
+
+    private bool CanDrag()
+    {
+        if (ability != null) return true;
+        if (abilityId != 0 && db != null) return true;
+        return false;
+    }
+
+    private void EnsureAbilityResolved()
+    {
+        if (ability != null) return;
+        if (abilityId == 0 || db == null) return;
+        ability = db.GetAbility(abilityId);
+    }
+    
+    private void OnEnable()
+    {
+        if (ability != null)
+            abilityId = ability.abilityId; // assuming Ability has abilityId
     }
     
     private void CreateDragOverlayCanvas()
@@ -49,38 +73,46 @@ public class DragNDrop : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (ability == null) return;
+        if (!CanDrag()) return;
+        
+        EnsureAbilityResolved();
+        
+        if (ability != null) abilityId = ability.abilityId;
         
         originalPosition = rectTransform.anchoredPosition;
         originalParent = transform.parent;
         originalSiblingIndex = transform.GetSiblingIndex();
+        
         canvasGroup.blocksRaycasts = false;
         canvasGroup.alpha = 0.8f;
 
-        canvas.sortingOrder = 0;
+        if (canvas != null) canvas.sortingOrder = 0;
         
         transform.SetParent(dragOverlayCanvas.transform);
         transform.SetAsLastSibling();
+        
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (ability == null) return;
+        if (!CanDrag()) return;
+        if (canvas == null) return;
         
         rectTransform.anchoredPosition += eventData.delta /  canvas.scaleFactor;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (ability == null) return;
+        if (!CanDrag()) return;
         
         canvasGroup.blocksRaycasts = true;
         canvasGroup.alpha = 1f;
         
-        canvas.sortingOrder = originalSortingOrder;
+        if (canvas != null) canvas.sortingOrder = originalSortingOrder;
         
         transform.SetParent(originalParent);
         transform.SetSiblingIndex(originalSiblingIndex);
         rectTransform.anchoredPosition = originalPosition;
+        
     }
 }

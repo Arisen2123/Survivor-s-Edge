@@ -13,6 +13,11 @@ public class MiniMapFogRemover : MonoBehaviour
 
     void LateUpdate()
     {
+        var fow = GameObject.Find("FogOfWar");
+        if (fow == null) return;
+        
+        fogTilemap = fow.GetComponent<Tilemap>();
+        if (fogTilemap is null) return;
         fogRemover();
     }
 

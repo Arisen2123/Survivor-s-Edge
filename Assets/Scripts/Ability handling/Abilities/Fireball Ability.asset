@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dedb92db3eb738043809ec4948a2176f, type: 3}
   m_Name: Fireball Ability
   m_EditorClassIdentifier: Assembly-CSharp::FireballAbility
+  abilityId: 5
   name: Fireball
   icon: {fileID: 21300000, guid: 447a3de3e3f0dc54aaa942d7c48e9f90, type: 3}
   description: Fires a fireball with a homing effect on the nearest enemy
@@ -20,7 +21,7 @@ MonoBehaviour:
   remainingActiveTime: 0
   manaCost: 15
   abilityPointCost: 2
-  currentCooldownTime: -0.0010716389
+  currentCooldownTime: 0
   useAbilityAction:
     m_Name: Spell Slot 3
     m_Type: 1
@@ -32,6 +33,6 @@ MonoBehaviour:
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
-  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 0
   fireballPrefab: {fileID: 8200271671191882315, guid: 98f8deea482b0c74e8d2ed5d6250904f, type: 3}

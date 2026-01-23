@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11ff4de7386f79e4baf4dc371dc39fd8, type: 3}
   m_Name: FireArrowsAbility
   m_EditorClassIdentifier: Assembly-CSharp::FireArrows
+  abilityId: 4
   name: FireArrow
   icon: {fileID: -2278682214599933250, guid: f7509c0519f398f4d9afe289cac0ec2c, type: 3}
   description: XDDD
@@ -32,6 +33,6 @@ MonoBehaviour:
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
-  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 0
   arowsNumber: 3

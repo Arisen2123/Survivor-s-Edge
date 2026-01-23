@@ -1,4 +1,6 @@
+using System.Collections;
 using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Samples.RebindUI;
@@ -21,7 +23,41 @@ public class PauseMenuControls : MonoBehaviour
     
     public InputActionAsset actions;
     
-    private string menuSceneName = "MainMenu";
+    [SerializeField] private string menuSceneName = "MainMenu";
+
+    private bool userRequestedReturn;
+    private bool hostEndingSession;
+    private bool callbacksHooked;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
+    private void OnEnable()
+    {
+        TryHookCallbacks();
+    }
+
+    private void OnDisable()
+    {
+        UnhookCallbacks();
+    }
+
+    private void TryHookCallbacks()
+    {
+        if (callbacksHooked) return;
+        if (NetworkManager.Singleton == null) return;
+
+        NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
+        callbacksHooked = true;
+    }
+
+    private void UnhookCallbacks()
+    {
+        if (!callbacksHooked) return;
+        if (NetworkManager.Singleton != null)
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+
+        callbacksHooked = false;
+    }
 
     public void PauseResume()
     {
@@ -51,9 +87,57 @@ public class PauseMenuControls : MonoBehaviour
 
     public void ReturnToMenu()
     {
-        actions.FindActionMap("UI").Enable();
-        actions.FindActionMap("Player").Disable();
+        if (!IsNgoRunning)
+        {
+            DisconnectReason.LocalUserInitiated = true;
+            SceneManager.LoadScene(menuSceneName);
+            return;
+        }
+
+        DisconnectReason.LocalUserInitiated = true;
+        if (NetworkManager.Singleton.IsHost)
+        {
+            StartCoroutine(HostReturnEveryoneToMenuThenShutdown());
+        }
+        else
+        {
+            StartCoroutine(ClientReturnToMenuRoutine());
+        }
+        
+    }
+
+    private IEnumerator ClientReturnToMenuRoutine()
+    {
+        actions?.FindActionMap("UI")?.Enable();
+        actions?.FindActionMap("Player")?.Disable();
+
+        var nm = NetworkManager.Singleton;
+        if (nm != null && nm.IsListening)
+        {
+            nm.Shutdown();
+            yield return null;
+        }
+
+        NetworkCleanupUtility.DestroyNetworkPersistents();
+        yield return null;
+
         SceneManager.LoadScene(menuSceneName);
+    }
+    
+    private IEnumerator HostReturnEveryoneToMenuThenShutdown()
+    {
+        var nm = NetworkManager.Singleton;
+        if (nm == null) yield break;
+
+        nm.SceneManager.LoadScene(menuSceneName, LoadSceneMode.Single);
+        
+        yield return new WaitForSecondsRealtime(0.5f);
+
+        nm.Shutdown();
+        NetworkCleanupUtility.DestroyNetworkPersistents();
+
+        if (SceneManager.GetActiveScene().name != menuSceneName)
+            SceneManager.LoadScene(menuSceneName);
     }
 
     public void DiscardChanges()
@@ -109,6 +193,25 @@ public class PauseMenuControls : MonoBehaviour
                 pauseOptionsObj.SetActive(true);
             }
         }
-        
     }
+
+    private void OnClientDisconnected(ulong clientId)
+    {
+        var nm = NetworkManager.Singleton;
+        if (nm == null) return;
+
+        if (clientId != nm.LocalClientId) return;
+
+        if (!nm.IsServer && DisconnectReason.LocalUserInitiated)
+        {
+            DisconnectReason.LocalUserInitiated = false;
+        }
+
+        if (nm.IsServer) return;
+
+        NetworkCleanupUtility.DestroyNetworkPersistents();
+        if (SceneManager.GetActiveScene().name != menuSceneName)
+            SceneManager.LoadScene(menuSceneName);
+    }
+
 }

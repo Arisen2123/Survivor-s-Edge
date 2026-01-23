@@ -15,7 +15,7 @@ public class PlayerHealthSystem : MonoBehaviour, IDamageable
         effects = GetComponent<PlayerGetEffect>();
     }
 
-    public void TakeHit(AttackStats.AttackData attack)
+    public void TakeHit(AttackStats.AttackData attack, ProjectileDamageSource damageSource = null)
     {
         if (shieldHealth - attack.damage > 0)
         {

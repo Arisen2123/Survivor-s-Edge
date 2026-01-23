@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86f930abbffdefe4783343cb27d5cfca, type: 3}
   m_Name: Heal Ability
   m_EditorClassIdentifier: Assembly-CSharp::HealAbility
+  abilityId: 6
   name: Heal
   icon: {fileID: 21300000, guid: c8db1b0a9c81ccd4b8dba349465e89b8, type: 3}
   description: Heals the player for a small amount of HP
@@ -20,7 +21,7 @@ MonoBehaviour:
   remainingActiveTime: 0
   manaCost: 10
   abilityPointCost: 2
-  currentCooldownTime: -0.0013463157
+  currentCooldownTime: 0
   useAbilityAction:
     m_Name: Spell Slot 1
     m_Type: 1
@@ -32,6 +33,6 @@ MonoBehaviour:
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
-  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 0
   healAmount: 5

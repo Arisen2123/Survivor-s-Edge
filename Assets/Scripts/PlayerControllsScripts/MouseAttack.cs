@@ -1,4 +1,5 @@
 using Unity.Mathematics;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -16,6 +17,8 @@ public class MouseAttack : MonoBehaviour
     public float coolDownAttack;
     private float cooldownTimer = Mathf.Infinity;
     private SpriteRenderer SR;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     void Start()
     {
         SR = GetComponent<SpriteRenderer>();
@@ -23,6 +26,12 @@ public class MouseAttack : MonoBehaviour
     
     void Update()
     {
+        if (IsNgoRunning)
+        {
+            var no = GetComponent<NetworkObject>();
+            if (no != null && !no.IsOwner) return;
+        }
+        
         if (Mouse.current.rightButton.wasPressedThisFrame && anim.GetBool("isMoving") == false && cooldownTimer > coolDownAttack)
         {
             Vector3 mousePosition = Mouse.current.position.ReadValue();
@@ -41,11 +50,11 @@ public class MouseAttack : MonoBehaviour
                     if (distance <= attackRange && HasLineOfSight(transform.position, worldPosition))
                     {
                         Attack(worldPosition);
-                        EnemyPointer.transform.position = worldPosition;
+                        // EnemyPointer.transform.position = worldPosition;
+                        ProjectileControl.target = worldPosition;
                     }
                 }
             }
-            
         }
         cooldownTimer += Time.deltaTime;
     }

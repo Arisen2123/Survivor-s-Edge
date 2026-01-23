@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cac49b03be7437e4ba1ccf89a91ffd89, type: 3}
   m_Name: TripleArrowsAbility
   m_EditorClassIdentifier: Assembly-CSharp::TripleArrows
+  abilityId: 8
   name: TripleArrow
   icon: {fileID: 21300000, guid: eed1ebcab0d6c3743950949d537f1f5b, type: 3}
   description: 3 arrows
@@ -32,6 +33,6 @@ MonoBehaviour:
     m_Flags: 0
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
-  stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
   state: 0
   arowsNumber: 2

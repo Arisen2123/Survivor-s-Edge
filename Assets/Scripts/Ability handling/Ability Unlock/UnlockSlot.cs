@@ -1,4 +1,5 @@
 using System;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,13 +7,20 @@ public class UnlockSlot : MonoBehaviour
 {
     [HideInInspector] public Image unlockMask;
     public Ability ability;
+    
     public GlobalAbilities mageAbilities;
     public GlobalAbilities hunterAbilities;
+    
     private Image icon;
     private String currentClass;
+    
+    private PlayerNetUnlocks netUnlocks;
+
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     void Start()
     {
         if (ability == null) return;
+        
         foreach (Image img in gameObject.GetComponentsInChildren<Image>(true))
         {
             if (img.gameObject.name == "Icon")
@@ -25,39 +33,56 @@ public class UnlockSlot : MonoBehaviour
             }
         }
 
-        if (icon == null) return;
-        icon.gameObject.SetActive(true);
-        ability.SetIcon(icon);
 
+        if (icon != null)
+        {
+            icon.gameObject.SetActive(true);
+            ability.SetIcon(icon);
+        }
         
         currentClass = PlayerPrefs.GetString("CurrentClass");
+
+        if (IsNgoRunning)
+        {
+            var po = NetworkManager.Singleton.LocalClient?.PlayerObject;
+            if (po != null) netUnlocks = po.GetComponent<PlayerNetUnlocks>();
+        }
     }
 
     void Update()
     {
-        if (currentClass == "Mage")
+        if (unlockMask == null || ability == null) return;
+
+        if (!IsNgoRunning)
         {
-            if (mageAbilities == null) return;
-            if (mageAbilities.unlockedAbilities.Contains(ability))
+            if (currentClass == "Mage" && mageAbilities != null)
             {
-                unlockMask.gameObject.SetActive(true);
+                if (mageAbilities.unlockedAbilities.Contains(ability))
+                {
+                    unlockMask.gameObject.SetActive(true);
+                }
+                else
+                {
+                    unlockMask.gameObject.SetActive(false);
+                }
             }
-            else
+            else if (currentClass == "Hunter" && hunterAbilities != null)
             {
-                unlockMask.gameObject.SetActive(false);
+                if (hunterAbilities.unlockedAbilities.Contains(ability))
+                {
+                    unlockMask.gameObject.SetActive(true);
+                }
+                else
+                {
+                    unlockMask.gameObject.SetActive(false);
+                }
             }
         }
-        else if (currentClass == "Hunter")
+        else
         {
-            if (hunterAbilities == null) return;
-            if (hunterAbilities.unlockedAbilities.Contains(ability))
-            {
-                unlockMask.gameObject.SetActive(true);
-            }
-            else
-            {
-                unlockMask.gameObject.SetActive(false);
-            }
+            bool unlocked = netUnlocks != null && netUnlocks.HasUnlocked(ability.abilityId);
+            unlockMask.gameObject.SetActive(unlocked);
         }
+        
     }
 }

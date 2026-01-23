@@ -1,5 +1,4 @@
-using System;
-using Unity.VisualScripting;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,9 +14,12 @@ public class StartRaid : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log(other.gameObject.name);
-        saveManager.SaveAll();
-        SceneManager.LoadScene(gameScene);
-    }
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
+        if (!ngoRunning)
+        {
+            saveManager.SaveAll();
+            SceneManager.LoadScene(gameScene);
+        }
+    }
 }

@@ -8,7 +8,18 @@ TagManager:
   - Mage
   - Enemy
   - Ground
+  - PlayerSpawn
   - MinimapCamera
+  - HUD
+  - NetworkRoot
+  - UI Utility
+  - MagicProjectile
+  - BasicArrow
+  - IceHolder
+  - TripleHolder
+  - FireHolder
+  - EnemySpawn
+  - EnemySpawnMelee
   layers:
   - Default
   - TransparentFX

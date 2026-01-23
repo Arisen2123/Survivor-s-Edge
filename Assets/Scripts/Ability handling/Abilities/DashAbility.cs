@@ -13,9 +13,22 @@ public class DashAbility : Ability
     public override void Activate(GameObject parent)
     {
         m_Movement = parent.GetComponent<Movement>();
-        m_Movement.dashSpeedDrop = dashSpeedDrop - (float)stats.baseDex/100;
+        
+
+        if (IsMultiplayer())
+        {
+            var stats = parent.GetComponent<PlayerStatsFacade>();
+            m_Movement.dashSpeedDrop = dashSpeedDrop - (float)stats.netStats.Agility.Value / 100;
+            m_Movement.dashSpeed = dashSpeed + (float)stats.netStats.Agility.Value / 100;
+        }
+        else
+        {
+            m_Movement.dashSpeedDrop = dashSpeedDrop - (float)spStats.baseDex/100;
+            m_Movement.dashSpeed = dashSpeed + (float)spStats.baseDex/50;
+        }
+        
+        
         m_Movement.minimumDashSpeed = minimumDashSpeed;
-        m_Movement.dashSpeed = dashSpeed + (float)stats.baseDex/50;
         m_Movement.state = Movement.State.Dashing;
     }
 }
