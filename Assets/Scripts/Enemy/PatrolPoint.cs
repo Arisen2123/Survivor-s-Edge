@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class PatrolPoint : MonoBehaviour
 {
@@ -13,9 +14,10 @@ public class PatrolPoint : MonoBehaviour
         while (i < NumberOfPoints && NumberOfSample > 0)
         {
             Vector3 point;
+            NavMeshHit hit;
             Vector3 random = Random.insideUnitCircle * radius;
             point = (Vector3)transform.position + random;
-            if (Physics2D.OverlapPoint(point, groundLayer))
+            if (Physics2D.OverlapPoint(point, groundLayer) && NavMesh.SamplePosition(point, out hit, 0.2f, NavMesh.AllAreas))
             {
                 points[i] = point;
                 i++;

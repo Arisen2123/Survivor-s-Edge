@@ -248,19 +248,9 @@ MonoBehaviour:
   anim: {fileID: 6867695713109031117}
   direction: {x: 0, y: 0}
   range: 10
-  PlayerLayer:
+  playerLayer:
     serializedVersion: 2
     m_Bits: 1024
-  PoisonArrow:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!50 &8730078890023768327
 Rigidbody2D:
   serializedVersion: 5

@@ -1,5 +1,3 @@
-using System;
-using Unity.Mathematics;
 using UnityEngine;
 
 public class BalistaManager : MonoBehaviour
@@ -7,27 +5,22 @@ public class BalistaManager : MonoBehaviour
     public Animator anim;
     public Vector2 direction;
     public float range;
-    [SerializeField] private LayerMask PlayerLayer;
-    [SerializeField] private GameObject[] PoisonArrow;
-    //[SerializeField] private float coolDownAttack;
-    //private float cooldownTimer = Mathf.Infinity;
+    [SerializeField] private LayerMask playerLayer;
     public void Update()
     {
-        RaycastHit2D HitPlayer = Physics2D.Raycast(transform.position, direction, range, PlayerLayer);
-        if (HitPlayer.collider is not null && anim.GetBool("isAttack") == false)
+        RaycastHit2D hitPlayer = Physics2D.Raycast(transform.position, direction, range, playerLayer);
+        if (hitPlayer.collider is not null && anim.GetBool("isAttack") == false)
         {
             BalistaStartAttackAnim();
         }
-        //cooldownTimer += Time.deltaTime;
-        //Debug.DrawRay(transform.position, direction * range, Color.red, 60f);
     }
 
-    public void SetBalistaDirection(Vector2 _dir)
+    public void SetBalistaDirection(Vector2 dir)
     {
-        direction = _dir;
+        direction = dir;
     }
 
-    public void BalistaStartAttackAnim()
+    private void BalistaStartAttackAnim()
     {
         anim.SetBool("isAttack", true);
         anim.SetTrigger("Attack");
@@ -41,18 +34,9 @@ public class BalistaManager : MonoBehaviour
 
     public void BalistaAttack()
     {
+        GameObject arrow = PoisonArrowPool.PoisonArrowHolder.GetPoisonArrow();
+        if (arrow is null) return;
         Vector3 target = transform.position + (Vector3)direction;
-        PoisonArrow[GetPoisonArrow()].GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
-        //cooldownTimer = 0;
-    }
-
-    private int GetPoisonArrow()
-    {
-        for (int i = 0; i < PoisonArrow.Length; i++)
-        {
-            if (!PoisonArrow[i].activeInHierarchy)
-                return i;
-        }
-        return 0;
+        arrow.GetComponent<ArrowProjectile>().SetDirection(target, transform.position);
     }
 }

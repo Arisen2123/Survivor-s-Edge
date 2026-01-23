@@ -6,17 +6,10 @@ public class MageEnemyAttack : MonoBehaviour
 
     public void PoisonMagicProjectile()
     {
-        //Debug.Log("strzał");
+        GameObject poisonBolt = PoisonboltPool.poisonBoltHolder.GetPoisonbolt();
+        if (poisonBolt is null) return;
         Vector3 target = GetComponent<MageEnemyFSM>().playerPosition();
-        projectiles[GetPoisonProjectile()].GetComponent<EnemyProjectiles>().SetDirection(target, transform.position);
+        poisonBolt.GetComponent<EnemyProjectiles>().SetDirection(target, transform.position);
     }
-    private int GetPoisonProjectile()
-    {
-        for (int i = 0; i < projectiles.Length; i++)
-        {
-            if (!projectiles[i].activeInHierarchy)
-                return i;
-        }
-        return 0;
-    }
+
 }

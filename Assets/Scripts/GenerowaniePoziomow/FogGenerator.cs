@@ -5,20 +5,23 @@ public class FogGenerator : MonoBehaviour
 {
     public Tilemap fogTilemap;
     public TileBase fogTile;
+    public Tilemap levelTilemap;
+    
+    private int width;
+    private int height;
 
-    public int width = 32;
-    public int height = 32;
+    private Vector3Int startPosition;
 
-    public Vector3Int startPosition = Vector3Int.zero;
-    public Transform pointer;
-
-    void Start()
+    public void InitFog()
     {
-        pointer.transform.position = startPosition;
-        GenerateFloorFast();
+        int offset = 3;
+        width = GetComponent<RoomsLevelGenerator>().MapWidth + offset;
+        height = GetComponent<RoomsLevelGenerator>().MapHeight + offset;
+        startPosition = new Vector3Int((int)levelTilemap.transform.position.x-offset, (int)levelTilemap.transform.position.y-offset, 0);
+        GenerateFog();
     }
 
-    void GenerateFloorFast()
+    void GenerateFog()
     {
         BoundsInt bounds = new BoundsInt(
             startPosition,

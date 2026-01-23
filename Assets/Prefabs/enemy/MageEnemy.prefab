@@ -431,7 +431,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  cooldownTeleport: 5
+  cooldownTeleport: 3
 --- !u!114 &3427463096611200201
 MonoBehaviour:
   m_ObjectHideFlags: 0

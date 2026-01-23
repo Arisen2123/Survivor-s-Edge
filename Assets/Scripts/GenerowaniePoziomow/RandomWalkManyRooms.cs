@@ -7,7 +7,7 @@ public class RandomWalkManyRooms : MonoBehaviour
     public RoomsLevelGenerator.GridEnum[,] gridHandler;
     public List<WalkerObject> Walkers;
     public Tilemap tileMap;
-    public Tile Floor;
+    public List<Tile> floor;
     public int MapMaxX;
     public int MapMaxY;
     public int MapMinX;
@@ -30,16 +30,23 @@ public class RandomWalkManyRooms : MonoBehaviour
                 RoomsLevelGenerator.pesymisticRoomArea[i, j] = RoomsLevelGenerator.GridEnum.FLOOR;
             }
         }
+
         Vector3Int roomCenter = new Vector3Int((MapMaxX + MapMinX) / 2, (MapMaxY + MapMinY) / 2, 0);
         WalkerObject curWalker = new WalkerObject(new Vector2(roomCenter.x, roomCenter.y), GetDirection());
         gridHandler[roomCenter.x, roomCenter.y] = RoomsLevelGenerator.GridEnum.FLOOR;
-        tileMap.SetTile(roomCenter, Floor);
-        
+        tileMap.SetTile(roomCenter, GetFloorTile());
+
         RoomsLevelGenerator.RoomsCenter.Add(roomCenter);
-        
+
         Walkers.Add(curWalker);
         TileCount++;
         CreateFloors();
+    }
+
+    private Tile GetFloorTile()
+    {
+        int randomTile = Random.Range(0, floor.Count);
+        return floor[randomTile];
     }
 
     Vector2 GetDirection()
@@ -64,7 +71,7 @@ public class RandomWalkManyRooms : MonoBehaviour
     public void CreateFloors()
     {
         int safetyIterator = 0;
-        while ((float)TileCount / (float)(RoomSize*RoomSize) < FillPercentage && safetyIterator < 5000)
+        while ((float)TileCount / (float)(RoomSize * RoomSize) < FillPercentage && safetyIterator < 5000)
         {
             safetyIterator++;
             for (int i = 0; i < Walkers.Count; i++)
@@ -74,32 +81,34 @@ public class RandomWalkManyRooms : MonoBehaviour
 
                 if (gridHandler[curPos.x, curPos.y] != RoomsLevelGenerator.GridEnum.FLOOR)
                 {
-                    tileMap.SetTile(curPos, Floor);
+                    tileMap.SetTile(curPos, GetFloorTile());
                     TileCount++;
                     gridHandler[curPos.x, curPos.y] = RoomsLevelGenerator.GridEnum.FLOOR;
                 }
+
                 curPos += Vector3Int.up;
-                if (curPos.y < MapMaxY-1)
+                if (curPos.y < MapMaxY - 1)
                 {
                     if (gridHandler[curPos.x, curPos.y] != RoomsLevelGenerator.GridEnum.FLOOR)
                     {
-                        tileMap.SetTile(curPos, Floor);
+                        tileMap.SetTile(curPos, GetFloorTile());
                         TileCount++;
-                        gridHandler[curPos.x, curPos.y] = RoomsLevelGenerator.GridEnum.FLOOR;   
+                        gridHandler[curPos.x, curPos.y] = RoomsLevelGenerator.GridEnum.FLOOR;
                     }
                 }
-                
+
                 curPos += Vector3Int.right;
-                if (curPos.x < MapMaxX-1)
+                if (curPos.x < MapMaxX - 1)
                 {
                     if (gridHandler[curPos.x, curPos.y] != RoomsLevelGenerator.GridEnum.FLOOR)
                     {
-                        tileMap.SetTile(curPos, Floor);
+                        tileMap.SetTile(curPos, GetFloorTile());
                         TileCount++;
-                        gridHandler[curPos.x, curPos.y] = RoomsLevelGenerator.GridEnum.FLOOR;   
+                        gridHandler[curPos.x, curPos.y] = RoomsLevelGenerator.GridEnum.FLOOR;
                     }
                 }
             }
+
             ChanceToRemove();
             ChanceToRedirect();
             ChanceToCreate();
@@ -110,7 +119,7 @@ public class RandomWalkManyRooms : MonoBehaviour
     void ChanceToRemove()
     {
         int updatedCount = Walkers.Count;
-        for (int i = updatedCount -1; i >= 0; i--)
+        for (int i = updatedCount - 1; i >= 0; i--)
         {
             if (Random.value < 0.4f && Walkers.Count > 1)
             {
@@ -151,15 +160,15 @@ public class RandomWalkManyRooms : MonoBehaviour
     void UpdatePosition()
     {
         for (int i = 0; i < Walkers.Count; i++)
-        { 
+        {
             Vector2 nextPosition = Walkers[i].Position + Walkers[i].Direction;
-            if (nextPosition.x < MapMinX || nextPosition.x >= MapMaxX  || nextPosition.y < MapMinY  ||
+            if (nextPosition.x < MapMinX || nextPosition.x >= MapMaxX || nextPosition.y < MapMinY ||
                 nextPosition.y >= MapMaxY)
             {
                 if (Walkers.Count > 1)
                 {
                     Walkers.RemoveAt(i);
-                    i--;    
+                    i--;
                 }
                 else
                 {
@@ -169,6 +178,11 @@ public class RandomWalkManyRooms : MonoBehaviour
             else
                 Walkers[i].Position = nextPosition;
         }
+    }
+
+    public List<Tile> GetTileFloorList()
+    {
+        return floor;
     }
 }
 
