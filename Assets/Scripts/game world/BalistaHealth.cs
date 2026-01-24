@@ -23,7 +23,7 @@ public class BalistaHealth : MonoBehaviour, IDamageable
         
         if (attack.effects != AttackStats.AttackEffectType.None)
         {
-            effects.ApplyEffect(attack.effects);
+            effects.ApplyEffect(attack.effects, damageSource);
         }
         if (currentHealth <= 0)
             Die();

@@ -11,7 +11,9 @@ public class AttackEffects : MonoBehaviour
     private bool isBurning = false;
     private bool isSlow = false;
     private float baseMovementSpeed;
-    [SerializeField] private BaseStatistic CurrentStatisticsHero;
+    
+    private ProjectileDamageSource damageSource;
+    // [SerializeField] private BaseStatistic CurrentStatisticsHero;
     private void Awake()
     {
         //health = GetComponent<EnemyHealth>();
@@ -22,8 +24,9 @@ public class AttackEffects : MonoBehaviour
         }
     }
 
-    public void ApplyEffect(AttackStats.AttackEffectType effect)
+    public void ApplyEffect(AttackStats.AttackEffectType effect, ProjectileDamageSource source)
     {
+        damageSource = source;
         switch (effect)
         {
             case AttackStats.AttackEffectType.Ice:
@@ -52,7 +55,7 @@ public class AttackEffects : MonoBehaviour
     {
         if (isSlow || agent is null) yield break;
         isSlow = true;
-        agent.speed *= (0.7f - (float)CurrentStatisticsHero.baseInt/10);
+        agent.speed *= (0.7f - (float)damageSource.GetInt()/10);
         for (int i = 0; i < 3; i++)
         {
             yield return new WaitForSeconds(1f);
@@ -65,7 +68,7 @@ public class AttackEffects : MonoBehaviour
     {
         return new AttackStats.AttackData()
         {
-            damage = 2 + (2*CurrentStatisticsHero.baseInt/10),
+            damage = 2 + (2*damageSource.GetInt()/10),
             effects = AttackStats.AttackEffectType.None
         };
     }

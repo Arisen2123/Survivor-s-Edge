@@ -66,7 +66,7 @@ public class EnemyHealth : NetworkBehaviour, IDamageable
             NetHealth.Value = Mathf.Max(0f, NetHealth.Value - attack.damage);
             
             if (attack.effects != AttackStats.AttackEffectType.None)
-                effects.ApplyEffect(attack.effects);
+                effects.ApplyEffect(attack.effects, damageSource);
             
             StartCoroutine(DamageColor());
 
@@ -89,7 +89,7 @@ public class EnemyHealth : NetworkBehaviour, IDamageable
         
         if (attack.effects != AttackStats.AttackEffectType.None)
         {
-            effects.ApplyEffect(attack.effects);
+            effects.ApplyEffect(attack.effects, damageSource);
         }
 
         StartCoroutine(DamageColor());
