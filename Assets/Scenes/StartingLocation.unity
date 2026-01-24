@@ -5662,6 +5662,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -429
       objectReference: {fileID: 0}
+    - target: {fileID: 1427307410277056213, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 22600328}
+    - target: {fileID: 1427307410277056213, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ReturnToMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 1427307410277056213, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PauseMenuControls, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1427307410277056213, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1598413889058066024, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
       propertyPath: Player
       value: 
@@ -5837,7 +5853,7 @@ PrefabInstance:
     - target: {fileID: 3370835757956226387, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 22600328}
+      objectReference: {fileID: 1989015517}
     - target: {fileID: 3421255076088049057, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -22122,6 +22138,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1967560856}
   m_CullTransparentMesh: 1
+--- !u!1 &1989015517 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7839338265750329180, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}
+  m_PrefabInstance: {fileID: 470364088}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1998512483
 GameObject:
   m_ObjectHideFlags: 0

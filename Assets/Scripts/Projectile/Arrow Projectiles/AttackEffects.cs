@@ -26,7 +26,6 @@ public class AttackEffects : MonoBehaviour
 
     public void ApplyEffect(AttackStats.AttackEffectType effect, ProjectileDamageSource source)
     {
-        Debug.Log(source.GetDex());
         damageSource = source;
         switch (effect)
         {
@@ -54,7 +53,7 @@ public class AttackEffects : MonoBehaviour
 
     IEnumerator IceSlow()
     {
-        if (isSlow || agent is null) yield break;
+        if (isSlow || agent == null) yield break;
         isSlow = true;
         agent.speed *= (0.7f - (float)damageSource.GetInt()/10);
         for (int i = 0; i < 3; i++)
