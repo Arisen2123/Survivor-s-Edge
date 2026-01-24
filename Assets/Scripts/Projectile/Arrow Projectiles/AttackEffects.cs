@@ -26,6 +26,7 @@ public class AttackEffects : MonoBehaviour
 
     public void ApplyEffect(AttackStats.AttackEffectType effect, ProjectileDamageSource source)
     {
+        Debug.Log(source.GetDex());
         damageSource = source;
         switch (effect)
         {

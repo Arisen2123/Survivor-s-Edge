@@ -10,11 +10,12 @@ public sealed class ProjectileDamageSource : MonoBehaviour
     public PlayerNetStats NetStats { get; private set; }
     public BaseStatistic SpStats { get; private set; }
 
+
     public void InitFromShooter(GameObject shooter)
     {
         if (!IsNgoRunning)
         {
-            SpStats = shooter != null ? shooter.GetComponent<BaseStatsHandler>()?.stats : null;
+            SpStats = shooter != null ? shooter.GetComponent<PlayerStatsFacade>()?.spStats : null;
             return;
         }
         

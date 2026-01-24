@@ -374,7 +374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1253880872
+  GlobalObjectIdHash: 1295745354
   InScenePlacedSourceGlobalObjectIdHash: 1295745354
   DeferredDespawnTick: 0
   Ownership: 1
@@ -482,11 +482,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0272870945fde724dbc9e85d43874bb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
+  ShowTopMostFoldoutHeaderGroup: 1
   manaRegenRate: 1
   healthRegenRate: 1
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
   regenerationCooldown: 5
+  stats: {fileID: 0}
 --- !u!114 &6416163952128360675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -500,6 +502,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsFacade
   netStats: {fileID: 0}
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &8512598895655731601
 MonoBehaviour:
   m_ObjectHideFlags: 0

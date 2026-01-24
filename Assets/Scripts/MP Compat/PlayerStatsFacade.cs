@@ -7,6 +7,8 @@ public sealed class PlayerStatsFacade : MonoBehaviour
     private PlayerHealthSystem spHealthSystem;
     public PlayerNetStats netStats;
     private NetworkObject netObj;
+    
+    public BaseStatistic spStats;
 
     private void Awake()
     {

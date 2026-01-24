@@ -35,7 +35,11 @@ public class BaseArrowDamage : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.layer != enemyLayer) return;
+        if (other.gameObject.layer != enemyLayer)
+        {
+            DisableProjectile();
+            return;
+        }
 
         if (!IsNgoRunning)
         {
