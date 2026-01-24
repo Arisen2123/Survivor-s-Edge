@@ -13,6 +13,8 @@ public class BaseArrowDamage : MonoBehaviour
     public AttackStats.DamageType DamageTypeScale;
 
     private ProjectileDamageSource source;
+
+    private GameObject delayedTarger;
     
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     
@@ -38,18 +40,22 @@ public class BaseArrowDamage : MonoBehaviour
         if (!IsNgoRunning)
         {
             ApplyDamage(other.gameObject);
-            DiasableProjectile();
+            DisableProjectile();
             return;
         }
 
         if (!NetworkManager.Singleton.IsServer)
         {
-            DiasableProjectile();
+            DisableProjectile();
             return;
         }
         
-        ApplyDamage(other.gameObject);
-        DiasableProjectile();
+        gameObject.GetComponent<SpriteRenderer>().sprite = null;
+        
+        delayedTarger = other.gameObject;
+        Invoke(nameof(ApplyDamageDelayed), 0.1f);
+        
+        Invoke(nameof(DisableProjectile),0.15f);
     }
 
     private int DamageCalculation()
@@ -90,7 +96,21 @@ public class BaseArrowDamage : MonoBehaviour
         enemy.TakeHit(damageData, source);
     }
 
-    private void DiasableProjectile()
+    private void ApplyDamageDelayed()
+    {
+        var enemy = delayedTarger.GetComponent<IDamageable>();
+        if (enemy == null) return;
+        
+        var damageData = ArrowDamage();
+        if (isCriticalHit())
+        {
+            damageData.damage = (int)(baseDamage * critMultiplier);
+        }
+        
+        enemy.TakeHit(damageData, source);
+    }
+
+    private void DisableProjectile()
     {
         if (IsNgoRunning) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
         else
