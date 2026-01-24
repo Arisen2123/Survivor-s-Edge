@@ -45,7 +45,6 @@ public class EnemyPoisonDamage : MonoBehaviour
         if (NetworkManager.Singleton.IsServer)
         {
             var dmg = other.gameObject.GetComponent<PlayerDamageFacade>();
-            Debug.Log($"obj: {dmg}");
             if (dmg != null) dmg.ApplyHit(ArrowDamage());
         }
 

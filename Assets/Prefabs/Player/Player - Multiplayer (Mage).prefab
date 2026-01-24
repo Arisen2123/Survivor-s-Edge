@@ -142,6 +142,7 @@ GameObject:
   - component: {fileID: -1143658426165648437}
   - component: {fileID: 8219200348925945036}
   - component: {fileID: 156722671777614937}
+  - component: {fileID: 4036814160812475497}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -905,6 +906,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
+--- !u!114 &4036814160812475497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 315f4364edf4c15488fb3e820ee9ef39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGetEffect
+  agent: {fileID: 398947186358334107}
+  CurrentStatisticsHero: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!1 &3848606217664100795
 GameObject:
   m_ObjectHideFlags: 0

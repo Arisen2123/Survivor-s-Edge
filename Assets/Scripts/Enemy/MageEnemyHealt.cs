@@ -58,6 +58,9 @@ public class MageEnemyHealt : NetworkBehaviour, IDamageable
             
             NetHealth.Value = Mathf.Max(0f, NetHealth.Value - attack.damage);
             
+            if (attack.effects != AttackStats.AttackEffectType.None)
+                effects.ApplyEffect(attack.effects);
+            
             StartCoroutine(DamageColor());
 
             if (NetHealth.Value <= 0)

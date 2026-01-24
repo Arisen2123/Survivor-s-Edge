@@ -35,8 +35,6 @@ public class BasicRegeneration : NetworkBehaviour
             if (stats == null) stats = GetComponent<PlayerStatsFacade>();
             stats.AddMana(manaRegenRate);
             lastManaRegenerationTime = Time.time;
-            Debug.Log($"{gameObject.name}: Regenerated {manaRegenRate} Mana");
-            
         }
     }
 
@@ -48,8 +46,6 @@ public class BasicRegeneration : NetworkBehaviour
             
             stats.Heal(healthRegenRate);
             lastHealthRegenerationTime = Time.time;
-            Debug.Log($"{gameObject.name}: Regenerated {healthRegenRate} Health");
-            
         }
         
     }

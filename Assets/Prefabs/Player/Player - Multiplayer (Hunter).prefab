@@ -114,6 +114,7 @@ GameObject:
   - component: {fileID: 3415889126963460575}
   - component: {fileID: -5938078708395989651}
   - component: {fileID: 1325254996635283344}
+  - component: {fileID: -8305823028896332300}
   m_Layer: 10
   m_Name: Player - Multiplayer (Hunter)
   m_TagString: Hunter
@@ -862,6 +863,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
+--- !u!114 &-8305823028896332300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 315f4364edf4c15488fb3e820ee9ef39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGetEffect
+  agent: {fileID: 392405239259720051}
+  CurrentStatisticsHero: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!1 &6544355497905928960
 GameObject:
   m_ObjectHideFlags: 0
