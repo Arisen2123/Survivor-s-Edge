@@ -6,7 +6,6 @@ public class MageEnemyAttack : NetworkBehaviour
     [Header("Singleplayer pool")]
     [SerializeField] private GameObject[] projectiles;
     
-    [Header("Multiplayer prefabs (must have NetworkObject)")]
     [SerializeField] private NetworkObject enemyBoltPrefab;
     
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;

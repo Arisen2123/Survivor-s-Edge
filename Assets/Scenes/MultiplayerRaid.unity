@@ -2755,7 +2755,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyNetSpawner
   ShowTopMostFoldoutHeaderGroup: 1
   enemyRangePrefab: {fileID: -4791084729327376801, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
-  enemyMeleePrefab: {fileID: 2443688108346504176, guid: 4819af1651f650d4788dff09a505442c, type: 3}
+  enemyMeleePrefab: {fileID: -2743632972866903136, guid: 4a1da7df700bfa04fae5831af06f68d2, type: 3}
 --- !u!1 &66118568
 GameObject:
   m_ObjectHideFlags: 0
