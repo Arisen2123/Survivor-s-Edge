@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 176798770727442952}
   - component: {fileID: 2940903917133286360}
   - component: {fileID: 5868762609169344323}
+  - component: {fileID: 2443688108346504176}
   - component: {fileID: 1684183638729323296}
   - component: {fileID: 7137263062624177645}
-  - component: {fileID: 2443688108346504176}
   - component: {fileID: 2371294593003853200}
   - component: {fileID: 7489913338230585609}
   - component: {fileID: 1658194196489986483}
@@ -215,6 +215,31 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 7
+--- !u!114 &2443688108346504176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3742790176135769063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 572873554
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &1684183638729323296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,6 +252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 968cddf8e3c6e114c8fbe6bc2b62c481, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyFSM
+  ShowTopMostFoldoutHeaderGroup: 1
   expWorth: 0
   currentState: 0
   agent: {fileID: 176798770727442952}
@@ -289,31 +315,6 @@ PolygonCollider2D:
       - {x: -4, y: 4}
       - {x: 4, y: 4}
   m_UseDelaunayMesh: 0
---- !u!114 &2443688108346504176
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3742790176135769063}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 572873554
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
 --- !u!114 &2371294593003853200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348,7 +349,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackEffects
   agent: {fileID: 176798770727442952}
-  CurrentStatisticsHero: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &1658194196489986483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -814,6 +814,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce0a4336f66d0a74fb090f6e77b13b60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyAttackRange
+  ShowTopMostFoldoutHeaderGroup: 1
   Direction: {fileID: 7137263062624177645}
   baseDamage: 10
   effects: 0

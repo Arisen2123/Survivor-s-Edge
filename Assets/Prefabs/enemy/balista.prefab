@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 8494949805293221559}
   - component: {fileID: 4278645458755365858}
   - component: {fileID: -5215772390571872812}
+  - component: {fileID: 8869101470886868830}
   m_Layer: 7
   m_Name: balista
   m_TagString: Enemy
@@ -353,6 +354,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetDispawnOnHit
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &8869101470886868830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237474795004275112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
 --- !u!1 &1006320074922030453
 GameObject:
   m_ObjectHideFlags: 0

@@ -40,15 +40,15 @@ public class InitiatingLevelObjects : MonoBehaviour
             EnvironmentElementsPosition.Clear();
         }
     }
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        foreach (var x in RoomsCenter)
-        {
-            Vector3 pos = x + new Vector3Int(40,40,0);
-            Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
-        }
-    }
+    // void OnDrawGizmos()
+    // {
+    //     Gizmos.color = Color.red;
+    //     foreach (var x in RoomsCenter)
+    //     {
+    //         Vector3 pos = x + new Vector3Int(40,40,0);
+    //         Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
+    //     }
+    // }
 
     private void BalistaPosition(Vector3Int roomPos, int roomSize)
     {
@@ -101,4 +101,5 @@ public class InitiatingLevelObjects : MonoBehaviour
             numberOfSample--;
         }
     }
+
 }

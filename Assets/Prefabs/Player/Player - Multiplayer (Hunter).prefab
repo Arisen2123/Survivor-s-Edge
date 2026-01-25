@@ -232,7 +232,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!58 &8013493601354682653
 CircleCollider2D:
@@ -495,7 +495,7 @@ MonoBehaviour:
   coolDownAttack: 1
   wallLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
 --- !u!114 &6465565918483371022
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -777,6 +777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsFacade
   netStats: {fileID: -4798439068171649659}
+  spStats: {fileID: 0}
 --- !u!114 &4791796401253145831
 MonoBehaviour:
   m_ObjectHideFlags: 0

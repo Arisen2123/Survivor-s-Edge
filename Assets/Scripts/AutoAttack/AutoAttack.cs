@@ -2,6 +2,7 @@ using System.Linq;
 using UnityEngine;
 using Unity.Mathematics;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using Unity.VisualScripting;
 
 public class AutoAttack : NetworkBehaviour
@@ -12,6 +13,7 @@ public class AutoAttack : NetworkBehaviour
     private Transform enemyTarget;
     public LayerMask enemyLayer;
     public Animator anim;
+    private NetworkAnimator networkAnimator;
     private float minDistance = 0;
     private string PointedEnemy;
     public float coolDownAttack;
@@ -25,54 +27,73 @@ public class AutoAttack : NetworkBehaviour
     void Start()
     {
         SR = GetComponent<SpriteRenderer>();
+        
+        anim = GetComponent<Animator>();
+        
+        networkAnimator = GetComponent<NetworkAnimator>();
+        
     }
     
     void Update()
     {
         if (IsNgoRunning && !IsOwner)
             return;
+        Vector3 origin = IsNgoRunning
+            ? NetworkManager.Singleton.LocalClient.PlayerObject.transform.position
+            : transform.position;
         
-            Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(transform.position, attackRange, enemyLayer);
-            if (enemiesInRange.Length == 0 || enemiesInRange.All(enemys => enemys.isTrigger)) 
-                return;
-            minDistance = Vector2.Distance(transform.position, enemiesInRange[0].transform.position);
-            foreach (Collider2D enemy in enemiesInRange)
-            {
-                if (enemy.isTrigger) continue;
-                
-                float newMinDistance = Vector2.Distance(transform.position, enemy.transform.position);
-                if (minDistance >= Vector2.Distance(transform.position, enemy.transform.position))
-                {
-                    minDistance = newMinDistance;
-                    target = enemy.transform.position;
-                }
-            }
+        Collider2D[] enemiesInRange = Physics2D.OverlapCircleAll(origin, attackRange, enemyLayer);
+        if (enemiesInRange.Length == 0 || enemiesInRange.All(enemys => enemys.isTrigger)) 
+            return;
+        
+        minDistance = Vector2.Distance(origin, enemiesInRange[0].GetComponent<Rigidbody2D>().position);
+        foreach (Collider2D enemy in enemiesInRange)
+        {
+            if (enemy.isTrigger) continue;
             
-            ProjectileControl.target = target;
-            if (anim.GetBool("isAttack") == false && anim.GetBool("isMoving") == false && cooldownTimer > coolDownAttack)
+            float newMinDistance = Vector2.Distance(origin, enemy.GetComponent<Rigidbody2D>().position);
+            if (minDistance >= Vector2.Distance(origin, enemy.GetComponent<Rigidbody2D>().position))
             {
-                if (HasLineOfSight(transform.position, target))
-                AttackPos(target);
+                minDistance = newMinDistance;
+                target = enemy.GetComponent<Rigidbody2D>().position;
             }
-            cooldownTimer += Time.deltaTime;
+        }
+        
+        ProjectileControl.target = target;
+        
+        Debug.Log($"After SetBool: {anim.GetBool("isAttack")}  anim:{anim.GetInstanceID()} go:{anim.gameObject.name}");
+        
+        if (anim.GetBool("isAttack") == false && anim.GetBool("isMoving") == false && cooldownTimer > coolDownAttack)
+        {
+            if (HasLineOfSight(origin, target)) AttackPos(target);
+        }
+        
+        cooldownTimer += Time.deltaTime;
     }
     
     private void AttackPos(Vector3 target)
     {
-        Vector2 animAttack = (target - transform.position).normalized;
-        //ArrowPointer.transform.position = new Vector3(target.x, target.y, 0);
+        Vector3 origin = IsNgoRunning
+            ? NetworkManager.Singleton.LocalClient.PlayerObject.transform.position
+            : transform.position;
+        
+        Vector2 animAttack = (target - origin).normalized;
+
         if (math.abs(animAttack.x) > math.abs(animAttack.y))
         {
             anim.SetBool("isAttack", true);
-            anim.SetTrigger("AttackSide");
-            //Debug.Log(animAttack.x < 0);
-            if (animAttack.x < 0)
-                //transform.localScale = new Vector3(1, 1, 1);
-                SR.flipX = false;
-            else
+            
+            if (IsNgoRunning)  networkAnimator.SetTrigger("AttackSide");
+            else anim.SetTrigger("AttackSide");
+            
+            if (!IsNgoRunning)
             {
-                //transform.localScale = new Vector3(-1, 1, 1);
-                SR.flipX = true;
+                if (animAttack.x < 0)
+                    SR.flipX = false;
+                else
+                {
+                    SR.flipX = true;
+                }
             }
         }
         else
@@ -80,11 +101,13 @@ public class AutoAttack : NetworkBehaviour
             anim.SetBool("isAttack", true);
             if (animAttack.y > 0)
             {
-                anim.SetTrigger("AttackUp");
+                if (IsNgoRunning) networkAnimator.SetTrigger("AttackUp");
+                else anim.SetTrigger("AttackUp");
             }
             if (animAttack.y < 0)
             {
-                anim.SetTrigger("AttackDown");
+                if (IsNgoRunning) networkAnimator.SetTrigger("AttackDown");
+                else anim.SetTrigger("AttackDown");
             }   
         }
         cooldownTimer = 0;

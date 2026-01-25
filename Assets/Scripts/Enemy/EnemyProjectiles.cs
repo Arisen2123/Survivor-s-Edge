@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public class EnemyProjectiles : MonoBehaviour
@@ -17,6 +18,7 @@ public class EnemyProjectiles : MonoBehaviour
     {
         //transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
         transform.position += direction * speed * Time.deltaTime;
+        if (direction == Vector3.zero) DespawnOrDestroy();
     }
 
     public void SetDirection(Vector3 _target, Vector3 _start)
@@ -30,5 +32,14 @@ public class EnemyProjectiles : MonoBehaviour
         direction = direction.normalized;
         gameObject.SetActive(true);
         boxCollider.enabled = true;
+    }
+    
+    private void DespawnOrDestroy()
+    {
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 }

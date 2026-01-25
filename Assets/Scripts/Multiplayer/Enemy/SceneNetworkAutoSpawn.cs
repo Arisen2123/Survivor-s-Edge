@@ -6,12 +6,14 @@ public class SceneNetworkAutoSpawn : MonoBehaviour
 {
     void Start()
     {
-        if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening) return;
         
+        if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening) return;
         if (!NetworkManager.Singleton.IsServer) return;
-
         var no = GetComponent<NetworkObject>();
-        if (!no.IsSpawned) no.Spawn();
-        else Debug.Log("spawned");
+        if (!no.IsSpawned)
+        {
+            no.Spawn();
+        }
     }
+    
 }

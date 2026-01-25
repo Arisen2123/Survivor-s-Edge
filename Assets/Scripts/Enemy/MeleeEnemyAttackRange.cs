@@ -1,7 +1,8 @@
+using Unity.Netcode;
 using UnityEngine;
 using IDamageable = InterfaceDamageable.IDamageable;
 
-public class MeleeEnemyAttackRange : MonoBehaviour
+public class MeleeEnemyAttackRange : NetworkBehaviour
 {
     private PolygonCollider2D AttackRange;
     public PolygonCollider2D Direction;

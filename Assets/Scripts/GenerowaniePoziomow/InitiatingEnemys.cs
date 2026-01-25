@@ -37,15 +37,15 @@ public class InitiatingEnemys : MonoBehaviour
         int randomEnemy = UnityEngine.Random.Range(0, enemysList.Count);
         return enemysList[randomEnemy];
     }
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        foreach (var x in RoomsCenter)
-        {
-            Vector3 pos = x + new Vector3Int(40,40,0);
-            Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
-        }
-    }
+    // void OnDrawGizmos()
+    // {
+    //     Gizmos.color = Color.red;
+    //     foreach (var x in RoomsCenter)
+    //     {
+    //         Vector3 pos = x + new Vector3Int(40,40,0);
+    //         Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
+    //     }
+    // }
 
     private void EnemyPosition(Vector3Int roomPos, int roomSize)
     {
