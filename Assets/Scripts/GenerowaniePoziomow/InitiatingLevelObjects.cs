@@ -11,25 +11,28 @@ public class InitiatingLevelObjects : MonoBehaviour
     private List<Vector3Int> RoomsCenter;
     private List<Vector3> EnvironmentElementsPosition = new List<Vector3>();
     public Transform SpawnPoint;
-    
+
     public GameObject Balista;
     public GameObject NextLevelPortal;
     public LayerMask groundLayer;
     public LayerMask wallLayer;
     public Tilemap tileMap;
-    
+    private Vector3 portalPosition;
     private int RoomSize;
+
     public void Init()
     {
         RoomSize = GetComponent<RoomsLevelGenerator>().roomSize;
         RoomsCenter = RoomsLevelGenerator.RoomsCenter;
-        Vector3Int spawnPointPos = new Vector3Int((int)SpawnPoint.transform.position.x, (int)SpawnPoint.transform.position.y, 0);
-        RoomsCenter.Remove(spawnPointPos - new Vector3Int((int)tileMap.transform.position.x,(int)tileMap.transform.position.y,0));
+        Vector3Int spawnPointPos =
+            new Vector3Int((int)SpawnPoint.transform.position.x, (int)SpawnPoint.transform.position.y, 0);
+        RoomsCenter.Remove(spawnPointPos -
+                           new Vector3Int((int)tileMap.transform.position.x, (int)tileMap.transform.position.y, 0));
         NextLevelPortalPosition(spawnPointPos, RoomsCenter);
         float balistaChangeInRoom = 0.6f;
         foreach (var room in RoomsCenter)
         {
-            if(UnityEngine.Random.value <= balistaChangeInRoom)
+            if (UnityEngine.Random.value <= balistaChangeInRoom)
                 BalistaPosition(room, RoomSize);
             if (EnvironmentElementsPosition.Count < 0)
                 continue;
@@ -37,16 +40,18 @@ public class InitiatingLevelObjects : MonoBehaviour
             {
                 Instantiate(Balista, y, Quaternion.identity);
             }
+
             EnvironmentElementsPosition.Clear();
         }
     }
+
     void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
         foreach (var x in RoomsCenter)
         {
-            Vector3 pos = x + new Vector3Int(40,40,0);
-            Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
+            Vector3 pos = x + new Vector3Int(40, 40, 0);
+            Gizmos.DrawWireSphere(pos, (RoomSize / 2) * math.pow(2, 0.5f));
         }
     }
 
@@ -58,9 +63,10 @@ public class InitiatingLevelObjects : MonoBehaviour
         while (EnvironmentElementsPosition.Count <= numberOfBalist && numberOfSample > 0)
         {
             Vector3 point = roomPos;
-            Vector3 random = Random.insideUnitCircle * (19f/2)*math.pow(2, 0.5f);
-            point += random + tileMap.transform.position; 
-            if (Physics2D.OverlapPoint(point, groundLayer) && !Physics2D.OverlapCircle(point, 0.5f, wallLayer))
+            float roomRadius = (RoomSize / 2) * math.pow(2, 0.5f);
+            Vector3 random = Random.insideUnitCircle * roomRadius;
+            point += random + tileMap.transform.position;
+            if (IsPointInLevel(point, 0.75f) && Physics2D.OverlapCircle(portalPosition, 1.5f))
             {
                 EnvironmentElementsPosition.Add(point);
             }
@@ -73,7 +79,8 @@ public class InitiatingLevelObjects : MonoBehaviour
         float newMaxDistance = 0f;
         Vector3 portalPosition = startRoom;
         NavMeshPath path = new NavMeshPath();
-        RoomList = RoomList.Select(v => v + new Vector3Int((int)tileMap.transform.position.x,(int)tileMap.transform.position.y,0)).ToList();
+        RoomList = RoomList.Select(v =>
+            v + new Vector3Int((int)tileMap.transform.position.x, (int)tileMap.transform.position.y, 0)).ToList();
         foreach (var room in RoomList)
         {
             if (NavMesh.CalculatePath(startRoom, room, NavMesh.AllAreas, path))
@@ -86,19 +93,28 @@ public class InitiatingLevelObjects : MonoBehaviour
                 }
             }
         }
-        
+
         int numberOfSample = 50;
         while (numberOfSample > 0)
         {
             Vector3 point = portalPosition;
-            Vector3 random = Random.insideUnitCircle * (19f/2)*math.pow(2, 0.5f);
-            point += random; 
-            if (Physics2D.OverlapPoint(point, groundLayer) && !Physics2D.OverlapCircle(point, 1.5f, wallLayer))
+            float roomRadius = RoomSize / 2 * math.pow(2, 0.5f);
+            Vector3 random = Random.insideUnitCircle * roomRadius;
+            point += random;
+            if (IsPointInLevel(point, 1.5f))
             {
                 Instantiate(NextLevelPortal, point, Quaternion.identity);
+                portalPosition = point;
                 break;
             }
+
             numberOfSample--;
         }
     }
+
+    private bool IsPointInLevel(Vector3 point, float radius)
+    {
+        return Physics2D.OverlapPoint(point, groundLayer) && !Physics2D.OverlapCircle(point, radius, wallLayer);
+    }
+
 }

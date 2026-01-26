@@ -331,6 +331,7 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 80
   HpBar: {fileID: 8173524209911066947}
+  SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}
   NetHealth:
     m_InternalValue: 0
   NetMaxHealth:
@@ -348,7 +349,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackEffects
   agent: {fileID: 176798770727442952}
-  CurrentStatisticsHero: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &1658194196489986483
 MonoBehaviour:
   m_ObjectHideFlags: 0

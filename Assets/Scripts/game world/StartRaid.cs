@@ -20,6 +20,7 @@ public class StartRaid : MonoBehaviour
         {
             saveManager.SaveAll();
             SceneManager.LoadScene(gameScene);
+            TimeManager.Instance.StartTimer();
         }
     }
 }
