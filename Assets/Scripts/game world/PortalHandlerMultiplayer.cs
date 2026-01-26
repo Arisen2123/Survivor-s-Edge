@@ -61,7 +61,6 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
     private void Start()
     {
-        // Find countdown UI (kept from your setup)
         if (countdownText == null)
         {
             var texts = GameObject.Find("UI PopUp Canvas")
@@ -128,7 +127,6 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
         ReadyCount.Value = _readyClients.Count;
 
-        // Timer = visual indicator only (ANY player)
         if (countdownActive.Value)
         {
             TimeRemaining.Value = Mathf.Max(
@@ -140,10 +138,8 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
             TimeRemaining.Value = countdownDuration;
         }
 
-        // Countdown starts when ANY player is ready
         countdownActive.Value = ReadyCount.Value > 0;
 
-        // Portal visuals + raid start ONLY when ALL players are ready
         portalVisualsActive.Value =
             ReadyCount.Value == TotalPlayers.Value &&
             ReadyCount.Value > 0;
@@ -190,7 +186,6 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
             yield return new WaitForSeconds(stepDelay);
         }
 
-        // Server triggers raid ONLY if everyone is still inside
         if (IsServer && !_raidLoading && portalVisualsActive.Value)
         {
             StartRaidLoad();
