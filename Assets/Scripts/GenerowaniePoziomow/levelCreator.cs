@@ -57,7 +57,10 @@ public class levelCreator : NetworkBehaviour
 
     private void Start()
     {
-        if (NetworkManager.Singleton != null && !NetworkManager.Singleton.IsServer) return;
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+        {
+            if (!NetworkManager.Singleton.IsServer) return;
+        }
         
         StartCoroutine(GenerateLevel());
     }
@@ -161,8 +164,16 @@ public class levelCreator : NetworkBehaviour
     private void SpawnAllPlayers()
     {
         if (!NetworkManager.Singleton.IsServer) return;
-        Debug.Log("Spawning all players");
         var players = NetworkManager.Singleton.ConnectedClients.Values;
+
+        if (!isLevelGenerated)
+        {
+            Debug.Log("Player spawn delayed");
+            Invoke("SpawnAllPlayers", .1f);
+            return;
+        }
+        
+        Debug.Log("All players loaded");
         
         foreach (var player in players)
         {
@@ -179,8 +190,7 @@ public class levelCreator : NetworkBehaviour
                 {
                     var po = player.PlayerObject;
                     po.GetComponent<NetworkTransform>().Teleport(point, po.transform.rotation, po.transform.lossyScale);
-                    // po.transform.SetPositionAndRotation(point, Quaternion.identity);
-                    Debug.Log($"Player spawned : {point}");
+                    
                     break;
                 }
                 
@@ -195,17 +205,17 @@ public class levelCreator : NetworkBehaviour
     {
         // if (NetworkManager.Singleton.IsServer) return;
 
-        
-        if (isLevelGenerated)
-        {
-            Debug.Log("all players loaded");
-            SpawnAllPlayers();
-        }
-        else
-        {
-            Debug.Log("Player spawn delayed");
-            Invoke("SpawnAllPlayers", .1f);
-        }
+        SpawnAllPlayers();
+        // if (isLevelGenerated)
+        // {
+        //     Debug.Log("all players loaded");
+        //     SpawnAllPlayers();
+        // }
+        // else
+        // {
+        //     Debug.Log("Player spawn delayed");
+        //     Invoke("SpawnAllPlayers", .1f);
+        // }
     }
 
     public void PaintFloorsFromGrid()

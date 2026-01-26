@@ -1,0 +1,68 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class NextLevel : MonoBehaviour
+{
+    //public string gameScene;
+    private int PlayerLayer = 10;
+    public List<GameObject> SpriteOnPortal;
+    private SaveAllToFile saveManager;
+    private Coroutine LevelCountDown;
+
+    private void Awake()
+    {
+        saveManager = GameObject.Find("Controller").GetComponent<SaveAllToFile>();
+    }
+
+    private void Start()
+    {
+        foreach (var runes in SpriteOnPortal)
+        {
+            runes.SetActive(false);
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.layer != PlayerLayer) return;
+        
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        Debug.Log(ngoRunning);
+        if (!ngoRunning)
+        { 
+            LevelCountDown = StartCoroutine(NextLevelCountDown());
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.gameObject.layer != PlayerLayer) return;
+        StopCoroutine(LevelCountDown);
+        foreach (var runes in SpriteOnPortal)
+        {
+            runes.SetActive(false);
+        }
+    }
+
+    private int NextSceneIndex()
+    {
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        int nextSceneIndex = currentSceneIndex == 4 ? 1 : currentSceneIndex + 1;
+        return nextSceneIndex;
+    }
+
+    private IEnumerator NextLevelCountDown()
+    {
+        foreach (var runes in SpriteOnPortal)
+        {
+            runes.SetActive(true);
+            yield return new WaitForSeconds(1f);
+        }
+        saveManager.SaveAll();
+        SceneManager.LoadScene(NextSceneIndex());
+    }
+}

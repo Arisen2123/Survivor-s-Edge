@@ -11,10 +11,12 @@ public class InitiatingEnemys : MonoBehaviour
     public Transform SpawnPoint;
     
     public List<GameObject> enemysList;
+    public List<GameObject> bossList;
     public LayerMask groundLayer;
     public LayerMask wallLayer;
     public Tilemap tileMap;
     private int RoomSize;
+    public bool IsFinalLevel;
     public void Init()
     {
         RoomSize = GetComponent<RoomsLevelGenerator>().roomSize;
@@ -29,7 +31,17 @@ public class InitiatingEnemys : MonoBehaviour
                 Instantiate(DrawEnemy(), y, Quaternion.identity);
             }
             StartEnemyPosition.Clear();
+            if (IsFinalLevel)
+            {
+                Instantiate(DrawBoss(), room, Quaternion.identity);
+            }
         }
+    }
+    
+    private GameObject DrawBoss()
+    {
+        int randomEnemy = UnityEngine.Random.Range(0, bossList.Count);
+        return bossList[randomEnemy];
     }
     
     private GameObject DrawEnemy()
@@ -37,15 +49,15 @@ public class InitiatingEnemys : MonoBehaviour
         int randomEnemy = UnityEngine.Random.Range(0, enemysList.Count);
         return enemysList[randomEnemy];
     }
-    // void OnDrawGizmos()
-    // {
-    //     Gizmos.color = Color.red;
-    //     foreach (var x in RoomsCenter)
-    //     {
-    //         Vector3 pos = x + new Vector3Int(40,40,0);
-    //         Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
-    //     }
-    // }
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        foreach (var x in RoomsCenter)
+        {
+            Vector3 pos = x + new Vector3Int(40,40,0);
+            Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
+        }
+    }
 
     private void EnemyPosition(Vector3Int roomPos, int roomSize)
     {
