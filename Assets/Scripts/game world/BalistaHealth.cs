@@ -59,6 +59,7 @@ public class BalistaHealth : NetworkBehaviour, IDamageable
             }
             return;
         }
+        
         currentHealth = Mathf.Max(0f, currentHealth - attack.damage);
         RefreshBar(currentHealth, maxHealth);
         
@@ -66,6 +67,8 @@ public class BalistaHealth : NetworkBehaviour, IDamageable
         {
             effects.ApplyEffect(attack.effects, damageSource);
         }
+        
+        if (currentHealth <= 0) Die();
     }
 
     private void Die()

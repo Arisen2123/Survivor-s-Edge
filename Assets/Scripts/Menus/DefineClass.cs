@@ -15,7 +15,8 @@ public class DefineClass : MonoBehaviour
         bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
         if (!ngoRunning)
         {
-            GetCurrentClass();
+            SetCurrentClass("Hunter");
+            // GetCurrentClass();
         }
     }
     public void SetCurrentClass(string className)
@@ -42,8 +43,8 @@ public class DefineClass : MonoBehaviour
                 CurrentStatistics.characterStats = BaseStatistic.CharacterStats.Mage;
                 break;
             default:
-                hunter.SetActive(false);
-                mage.SetActive(true);
+                hunter.SetActive(true);
+                mage.SetActive(false);
                 break;
         }
     }

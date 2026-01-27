@@ -4276,7 +4276,6 @@ GameObject:
   - component: {fileID: 376258063}
   - component: {fileID: 376258062}
   - component: {fileID: 376258061}
-  - component: {fileID: 376258060}
   - component: {fileID: 376258059}
   - component: {fileID: 376258058}
   - component: {fileID: 376258057}
@@ -4405,22 +4404,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MiniMapControl
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   MiniMapCanvas: {fileID: 108396658}
---- !u!114 &376258060
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 376258053}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4680830310327bc459095daa9c008da0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DefineClass
-  cinemachine: {fileID: 1496599018}
-  hunter: {fileID: 0}
-  mage: {fileID: 0}
-  CurrentStatistics: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &376258061
 MonoBehaviour:
   m_ObjectHideFlags: 0

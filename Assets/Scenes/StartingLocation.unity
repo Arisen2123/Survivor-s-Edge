@@ -221,7 +221,6 @@ GameObject:
   - component: {fileID: 22600333}
   - component: {fileID: 22600332}
   - component: {fileID: 22600331}
-  - component: {fileID: 22600330}
   - component: {fileID: 22600329}
   - component: {fileID: 22600337}
   m_Layer: 0
@@ -300,22 +299,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 61a13b1f1701c9a44be01a0dfc15df1a, type: 2}
   - {fileID: 11400000, guid: cea3d4a37fff6dc4685aabd4502170dd, type: 2}
   - {fileID: 11400000, guid: c5de842f1e9032140bdeedfe1c173c81, type: 2}
---- !u!114 &22600330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 22600327}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4680830310327bc459095daa9c008da0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DefineClass
-  cinemachine: {fileID: 1028165227}
-  hunter: {fileID: 0}
-  mage: {fileID: 0}
-  CurrentStatistics: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &22600331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -427,6 +410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InstantinateSingleplayer
   hunter: {fileID: 1195094088}
   mage: {fileID: 1551214517}
+  CurrentStatistics: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!1 &49577491 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2665802988703933851, guid: 9ed565bb09a191c42a5e6ac8ea4df235, type: 3}

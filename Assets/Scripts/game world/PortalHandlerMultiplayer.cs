@@ -20,6 +20,8 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
     private bool _raidLoading;
 
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+
     // =======================
     // Networked State
     // =======================
@@ -61,6 +63,7 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
     private void Start()
     {
+        if (!IsNgoRunning) return;
         if (countdownText == null)
         {
             var texts = GameObject.Find("UI PopUp Canvas")
@@ -94,6 +97,8 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
     private void Update()
     {
+        if (!IsNgoRunning) return;
+        
         HandleVisualTimer();
 
         // =======================
@@ -110,13 +115,17 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
             portalVisualCoroutine = null;
 
             foreach (var rune in SpriteOnPortal)
+            {
                 rune.SetActive(false);
+            }
         }
 
         if (ReadyCount.Value == 0)
         {
             foreach (var rune in SpriteOnPortal)
+            {
                 rune.SetActive(false);
+            }
         }
 
         // =======================
@@ -178,7 +187,6 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
     private IEnumerator HandlePortalVisuals()
     {
-        Debug.Log("HandlePortalVisuals started");
         float stepDelay = countdownDuration / SpriteOnPortal.Count;
 
         foreach (var rune in SpriteOnPortal)
@@ -216,8 +224,6 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
             raidSceneName = "StartingLocation";
         else
             raidSceneName = sceneName + " 1";
-
-        Debug.Log($"StartRaidLoad scene: {raidSceneName}");
         
         NetworkManager.SceneManager.LoadScene(
             raidSceneName,

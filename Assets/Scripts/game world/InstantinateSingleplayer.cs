@@ -9,6 +9,9 @@ public class InstantinateSingleplayer : MonoBehaviour
     public GameObject hunter;
     public GameObject mage;
     private string controlScheme;
+    
+    [SerializeField] private BaseStatistic CurrentStatistics;
+    [SerializeField] private CinemachineCamera cinemachineCam;
     void Awake()
     {
         bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
@@ -18,20 +21,22 @@ public class InstantinateSingleplayer : MonoBehaviour
         if (!ngoRunning)
         {
             string className = PlayerPrefs.GetString("CurrentClass");
-            if (className == "Hunter")
+            if (className == "Mage")
             {
-                // player = Instantiate(hunter);
-                // player.name = "Player";
-                hunter.SetActive(true);
-                player = hunter;
+                mage.SetActive(true);
+                CurrentStatistics.characterStats = BaseStatistic.CharacterStats.Mage;
+                player = mage;
             }
             else
             {
-                // player = Instantiate(mage);
-                // player.name = "Player";
-                mage.SetActive(true);
-                player = mage;
+                hunter.SetActive(true);
+                CurrentStatistics.characterStats = BaseStatistic.CharacterStats.Hunter;
+                player = hunter;
             }
+            
+            if (cinemachineCam == null) cinemachineCam = FindFirstObjectByType<CinemachineCamera>();
+            
+            if (cinemachineCam != null) cinemachineCam.Target.TrackingTarget = player.transform;
             
             if (PlayerPrefs.GetString("ControlScheme") == String.Empty ||
                 PlayerPrefs.GetString("ControlScheme") == null) return;

@@ -41,7 +41,7 @@ public class levelCreator : NetworkBehaviour
 
     public void OnEnable()
     {
-        if (NetworkManager.Singleton != null)
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
         {
             NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnLoadCompleted;
         }
@@ -49,7 +49,7 @@ public class levelCreator : NetworkBehaviour
 
     public void OnDisable()
     {
-        if (NetworkManager.Singleton != null)
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
         {
             NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= OnLoadCompleted;
         }
