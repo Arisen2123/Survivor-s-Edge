@@ -78,8 +78,9 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
         foreach (var rune in SpriteOnPortal)
             rune.SetActive(false);
-    }
 
+    }
+    
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
@@ -198,7 +199,6 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
     private void StartRaidLoad()
     {
-        Debug.Log("StartRaidLoad");
         _raidLoading = true;
 
         if (countdownText != null)
@@ -212,16 +212,19 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
         else if (sceneName.Contains("2"))
             raidSceneName = sceneName.Replace("2", "3");
         else if (sceneName.Contains("3"))
-            raidSceneName = sceneName.Replace("3", "4");
-        else if (sceneName.Contains("4"))
-            raidSceneName = sceneName.Remove(sceneName.Length - 2);
+            // raidSceneName = sceneName.Remove(sceneName.Length - 2);
+            raidSceneName = "StartingLocation";
         else
             raidSceneName = sceneName + " 1";
 
         Debug.Log($"StartRaidLoad scene: {raidSceneName}");
+        
         NetworkManager.SceneManager.LoadScene(
             raidSceneName,
             LoadSceneMode.Single);
+        
+        if (!IsServer) return;
+        NetworkObject.Despawn(true);
     }
 
     // =======================

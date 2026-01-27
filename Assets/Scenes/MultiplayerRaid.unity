@@ -2857,12 +2857,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 63495617}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b4aaf443cc351a44a67b5affb7a3aa3, type: 3}
+  m_Script: {fileID: 11500000, guid: 751445b92e8f85340ad1eea89107d991, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyNetSpawner
+  m_EditorClassIdentifier: Assembly-CSharp::OldSceneHandler
   ShowTopMostFoldoutHeaderGroup: 1
-  enemyRangePrefab: {fileID: -4791084729327376801, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
-  enemyMeleePrefab: {fileID: 2443688108346504176, guid: 4819af1651f650d4788dff09a505442c, type: 3}
 --- !u!1 &66118568
 GameObject:
   m_ObjectHideFlags: 0

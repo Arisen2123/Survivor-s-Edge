@@ -1,9 +1,17 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(NetworkObject))]
-public class SceneNetworkAutoSpawn : MonoBehaviour
+public class SceneNetworkAutoSpawn : NetworkBehaviour
 {
+    private string originalSceneName;
+
+    void Awake()
+    {
+        originalSceneName = SceneManager.GetActiveScene().name;
+    }
     void Start()
     {
         
@@ -15,5 +23,23 @@ public class SceneNetworkAutoSpawn : MonoBehaviour
             no.Spawn();
         }
     }
+
+    public override void OnNetworkSpawn()
+    {
+        NetworkManager.SceneManager.OnLoadEventCompleted += OnLoadCompleted;
+    }
     
+    public override void OnNetworkDespawn()
+    {
+        NetworkManager.SceneManager.OnLoadEventCompleted -= OnLoadCompleted;
+    }
+
+    public void OnLoadCompleted(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
+    {
+        if (originalSceneName != sceneName)
+        {
+            if (!IsServer) return;
+            NetworkObject.Despawn(true);
+        }
+    }
 }

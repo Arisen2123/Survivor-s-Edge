@@ -4281,7 +4281,7 @@ GameObject:
   - component: {fileID: 376258058}
   - component: {fileID: 376258057}
   - component: {fileID: 376258056}
-  - component: {fileID: 376258055}
+  - component: {fileID: 376258067}
   m_Layer: 0
   m_Name: Controller
   m_TagString: Untagged
@@ -4337,21 +4337,6 @@ MonoBehaviour:
   confirmUnsavedObj: {fileID: 1818278741}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   menuSceneName: MainMenu
---- !u!114 &376258055
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 376258053}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b4aaf443cc351a44a67b5affb7a3aa3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyNetSpawner
-  ShowTopMostFoldoutHeaderGroup: 1
-  enemyRangePrefab: {fileID: -4791084729327376801, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
-  enemyMeleePrefab: {fileID: 2443688108346504176, guid: 4819af1651f650d4788dff09a505442c, type: 3}
 --- !u!114 &376258056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4533,6 +4518,19 @@ RectTransform:
   m_AnchoredPosition: {x: -0.06, y: 0.1}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &376258067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376258053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 751445b92e8f85340ad1eea89107d991, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OldSceneHandler
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &404180789
 GameObject:
   m_ObjectHideFlags: 0
