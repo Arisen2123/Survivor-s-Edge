@@ -29,6 +29,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MultiplayerRaid.unity
     guid: 85205d45ffcb6304596454270e6d5bb1
+  - enabled: 1
+    path: Assets/Scenes/MultiplayerRaid 1.unity
+    guid: 55f6b28e7ebb13f4db22e0143a386547
+  - enabled: 1
+    path: Assets/Scenes/MultiplayerRaid 2.unity
+    guid: 806aaa5d627d1864ca8b508c6cc27f9a
+  - enabled: 1
+    path: Assets/Scenes/MultiplayerRaid 3.unity
+    guid: 6e756cf5e25c7a94e94bff4d3d108938
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

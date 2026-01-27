@@ -7,6 +7,7 @@ public static class HomingTargeting
     {
         target = null;
         Collider2D[] targets = Physics2D.OverlapCircleAll(origin, range, enemyLayer);
+        
         Transform closestTarget = null;
         float closestDistance = float.MaxValue;
 
@@ -22,6 +23,7 @@ public static class HomingTargeting
                 closestTarget = t;
             }
         }
+        
         target = closestTarget;
         return target != null;
     }

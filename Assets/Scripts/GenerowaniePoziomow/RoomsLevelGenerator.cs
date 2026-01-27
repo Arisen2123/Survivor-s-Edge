@@ -46,7 +46,9 @@ public class RoomsLevelGenerator : MonoBehaviour
             roomsGen.MaximumWalkers = MaximumWalkers;
             roomsGen.RoomSize = roomSize;
             if (i == 0)
+            {
                 SpawnPoint.position = new Vector3Int((pos.x + roomSize + pos.x) / 2, (pos.y + roomSize + pos.y) / 2, 0);
+            }
             roomsGen.InitializeRoom();
         }
     }

@@ -318,7 +318,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 724702472
+  GlobalObjectIdHash: 690343563
   InScenePlacedSourceGlobalObjectIdHash: 690343563
   DeferredDespawnTick: 0
   Ownership: 1
@@ -358,9 +358,9 @@ MonoBehaviour:
   AttackCollider: {fileID: 557902452419739314}
   AttackVisual: {fileID: 4715899807622419533}
   Daggers:
-  - {fileID: 197473834146650534, guid: ffd6c71d0576e2748ac72cf0179e3131, type: 3}
-  - {fileID: 197473834146650534, guid: ffd6c71d0576e2748ac72cf0179e3131, type: 3}
-  - {fileID: 197473834146650534, guid: ffd6c71d0576e2748ac72cf0179e3131, type: 3}
+  - {fileID: 197473834146650534, guid: 5e9cfa140643c224c9e265154c0cb418, type: 3}
+  - {fileID: 197473834146650534, guid: 5e9cfa140643c224c9e265154c0cb418, type: 3}
+  - {fileID: 197473834146650534, guid: 5e9cfa140643c224c9e265154c0cb418, type: 3}
   playerTrack: {fileID: 604126269435075298}
   coolDownAttack: 2
   meleeEnemyMovementSpeed: 1.8
@@ -466,6 +466,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &7660359497966388722
 MonoBehaviour:
   m_ObjectHideFlags: 0

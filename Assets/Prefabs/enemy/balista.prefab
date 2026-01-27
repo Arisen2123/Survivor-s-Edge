@@ -15,10 +15,13 @@ GameObject:
   - component: {fileID: 65203051661325653}
   - component: {fileID: 4417263956517198558}
   - component: {fileID: 1309654570903420201}
+  - component: {fileID: -2743632972866903136}
   - component: {fileID: 7061997915088107972}
   - component: {fileID: 8730078890023768327}
   - component: {fileID: 8494949805293221559}
   - component: {fileID: 4278645458755365858}
+  - component: {fileID: -5215772390571872812}
+  - component: {fileID: 8869101470886868830}
   m_Layer: 7
   m_Name: balista
   m_TagString: Enemy
@@ -233,6 +236,31 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   RayCastDistance: 40
+--- !u!114 &-2743632972866903136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237474795004275112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2403840000
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &7061997915088107972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,12 +273,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f48859d3d23790e429ed18d2f58ddee9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BalistaManager
+  ShowTopMostFoldoutHeaderGroup: 1
   anim: {fileID: 6867695713109031117}
   direction: {x: 0, y: 0}
   range: 10
   playerLayer:
     serializedVersion: 2
     m_Bits: 1024
+  enemyArrowPrefab: {fileID: 4761706542062724370, guid: 769c8243c47f6cb4a8c6ec5044088018, type: 3}
 --- !u!50 &8730078890023768327
 Rigidbody2D:
   serializedVersion: 5
@@ -290,9 +320,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ca252ba62bdb9742a5bfba21a118007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BalistaHealth
+  ShowTopMostFoldoutHeaderGroup: 1
   maxHealth: 20
   currentHealth: 0
   HpBar: {fileID: 7762437356216334695}
+  NetHealth:
+    m_InternalValue: 0
+  NetMaxHealth:
+    m_InternalValue: 20
 --- !u!114 &4278645458755365858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,7 +341,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackEffects
   agent: {fileID: 0}
-  CurrentStatisticsHero: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+--- !u!114 &-5215772390571872812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237474795004275112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2a8e414b22d963409169ae14d1365b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetDispawnOnHit
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &8869101470886868830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237474795004275112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
 --- !u!1 &1006320074922030453
 GameObject:
   m_ObjectHideFlags: 0

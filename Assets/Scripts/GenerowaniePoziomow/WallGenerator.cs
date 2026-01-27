@@ -16,6 +16,9 @@ public class WallGenerator : MonoBehaviour
     public void InitWalls()
     {
         gridHandler = RoomsLevelGenerator.gridHandler;
+        
+        wallTileMap.ClearAllTiles();
+        
         for (int x = 0; x < gridHandler.GetLength(0); x++)
         {
             for (int y = 0; y < gridHandler.GetLength(1); y++)

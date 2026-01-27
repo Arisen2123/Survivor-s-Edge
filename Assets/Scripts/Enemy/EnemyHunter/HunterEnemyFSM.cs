@@ -19,7 +19,7 @@ public class HunterEnemyFSM : NetworkBehaviour
     public LayerMask playerLayer;
     public LayerMask WallsLayer;
 
-    private int currentPoint = 0;
+    // private int currentPoint = 0;
 
     public BoxCollider2D AttackCollider;
     public SpriteRenderer AttackVisual;
@@ -314,6 +314,15 @@ public class HunterEnemyFSM : NetworkBehaviour
 
     private void ThrowKnife()
     {
+        if (IsNgoRunning)
+        {
+            if (!IsOwner) return;
+        
+            EnemyShootServerRpc(playerTrack.position, transform.position);
+            return;
+        }
+        
+        
         GameObject knife = Instantiate(Daggers[0]);
         knife.GetComponent<ArrowProjectile>().SetDirection(playerTrack.position, transform.position);
         Daggers.RemoveAt(0);
@@ -346,5 +355,20 @@ public class HunterEnemyFSM : NetworkBehaviour
         {
             Destroy(gameObject);
         }
+    }
+    
+    [ServerRpc]
+    private void EnemyShootServerRpc(Vector3 tgt, Vector3 start, ServerRpcParams rpcParams = default)
+    {
+        var projectile = Daggers[0];
+        if (projectile == null) return;
+        
+        var projNo = Instantiate(projectile.GetComponent<NetworkObject>(), start, Quaternion.identity);
+        
+        var proj = projNo.GetComponent<ArrowProjectile>();
+        if (proj != null) proj.SetDirection(tgt, start);
+        
+        projNo.Spawn(true);
+        Daggers.RemoveAt(0);
     }
 }
