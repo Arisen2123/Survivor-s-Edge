@@ -22,6 +22,7 @@ public class HunterEnemyFSM : MonoBehaviour
     private int currentPoint = 0;
 
     public BoxCollider2D AttackCollider;
+    public SpriteRenderer AttackVisual;
     public List<GameObject> Daggers;
     public Transform playerTrack;
     public float coolDownAttack;
@@ -243,6 +244,7 @@ public class HunterEnemyFSM : MonoBehaviour
         anim.SetFloat("AttackVertical", 0);
         isAttacking = false;
         AttackCollider.enabled = false;
+        AttackVisual.enabled = false;
         inAttackAnim = false;
     }
     
@@ -290,6 +292,7 @@ public class HunterEnemyFSM : MonoBehaviour
         else
         {
             AttackCollider.enabled = true;
+            AttackVisual.enabled = true;
             if (PlayerDistance(playerTrack) > 1.2)
             {
                 currentState = EnemyState.ChasePlayer;
