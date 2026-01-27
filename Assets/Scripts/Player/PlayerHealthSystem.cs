@@ -10,6 +10,8 @@ public class PlayerHealthSystem : MonoBehaviour, IDamageable
     [SerializeField] private PlayerResource PlayerMana;
     private PlayerGetEffect effects;
 
+    [SerializeField] private GameObject EndRunUI;
+
     private void Awake()
     {
         effects = GetComponent<PlayerGetEffect>();
@@ -46,8 +48,11 @@ public class PlayerHealthSystem : MonoBehaviour, IDamageable
 
     private void ResetAfterDeath()
     {
-        PlayerHealth.value = PlayerHealth.baseMaxValue;
-        PlayerMana.value = PlayerMana.baseMaxValue;
-        SceneManager.LoadScene("StartingLocation");
+        //PlayerHealth.value = PlayerHealth.baseMaxValue;
+        //PlayerMana.value = PlayerMana.baseMaxValue;
+        //SceneManager.LoadScene("StartingLocation");
+        this.gameObject.SetActive(false);
+        EndRunUI.gameObject.GetComponent<EndRunUI>().isDefeat = true;
+        EndRunUI.SetActive(true);
     }
 }

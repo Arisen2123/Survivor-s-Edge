@@ -49,7 +49,7 @@ public class FireballAbility : Ability
         
         var homing = fireballPrefab.GetComponent<Homing>();
         if (homing == null) return false;
-
+        
         return HomingTargeting.TryGetClosestTarget(parent.transform.position, homing.detectionRange, homing.enemyLayer,
             parent.transform, out _);
     }

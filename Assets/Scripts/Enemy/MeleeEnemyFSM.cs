@@ -5,7 +5,7 @@ using UnityEngine.AI;
 using System.Collections;
 using Unity.Netcode;
 
-public class MeleeEnemyFSM : MonoBehaviour
+public class MeleeEnemyFSM : NetworkBehaviour
 {
     public int expWorth;
     public EnemyState currentState;

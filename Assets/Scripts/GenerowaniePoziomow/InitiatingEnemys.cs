@@ -11,10 +11,12 @@ public class InitiatingEnemys : MonoBehaviour
     public Transform SpawnPoint;
     
     public List<GameObject> enemysList;
+    public List<GameObject> bossList;
     public LayerMask groundLayer;
     public LayerMask wallLayer;
     public Tilemap tileMap;
     private int RoomSize;
+    public bool IsFinalLevel;
     public void Init()
     {
         RoomSize = GetComponent<RoomsLevelGenerator>().roomSize;
@@ -29,7 +31,17 @@ public class InitiatingEnemys : MonoBehaviour
                 Instantiate(DrawEnemy(), y, Quaternion.identity);
             }
             StartEnemyPosition.Clear();
+            if (IsFinalLevel)
+            {
+                Instantiate(DrawBoss(), room, Quaternion.identity);
+            }
         }
+    }
+    
+    private GameObject DrawBoss()
+    {
+        int randomEnemy = UnityEngine.Random.Range(0, bossList.Count);
+        return bossList[randomEnemy];
     }
     
     private GameObject DrawEnemy()

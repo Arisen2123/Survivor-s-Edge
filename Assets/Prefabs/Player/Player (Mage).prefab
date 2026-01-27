@@ -44,7 +44,7 @@ Transform:
   m_GameObject: {fileID: 3284303903221935434}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.38, y: -1.14, z: 0}
+  m_LocalPosition: {x: 51, y: 51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -374,7 +374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1730626765
+  GlobalObjectIdHash: 2011720987
   InScenePlacedSourceGlobalObjectIdHash: 1730626765
   DeferredDespawnTick: 0
   Ownership: 1
@@ -456,6 +456,7 @@ MonoBehaviour:
   shieldHealth: 0
   PlayerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   PlayerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+  EndRunUI: {fileID: 0}
 --- !u!114 &7714859183873781368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -483,12 +484,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
   ShowTopMostFoldoutHeaderGroup: 1
-  manaRegenRate: 0
-  healthRegenRate: 0
+  manaRegenRate: 1.2
+  healthRegenRate: 0.6
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
-  regenerationCooldown: 0
-  stats: {fileID: 0}
+  regenerationCooldown: 1
+  stats: {fileID: 2046156023794961351}
 --- !u!114 &2046156023794961351
 MonoBehaviour:
   m_ObjectHideFlags: 0

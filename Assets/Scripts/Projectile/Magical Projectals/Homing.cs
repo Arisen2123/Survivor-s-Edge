@@ -60,14 +60,13 @@ public class Homing : NetworkBehaviour
   
   void Start()
   {
-    if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening)
+    if (NetworkManager.Singleton != null || NetworkManager.Singleton.IsListening) return;
+    
+    AcquireTargetSingleplayer();
+    
+    if (target == null)
     {
-      AcquireTargetSingleplayer();
-      
-      if (target == null)
-      {
-        Destroy(gameObject);
-      }
+      Destroy(gameObject);
     }
   }
 
@@ -133,7 +132,7 @@ public class Homing : NetworkBehaviour
     if (rb == null) rb = GetComponent<Rigidbody2D>();
     
 
-    if (HomingTargeting.TryGetClosestTarget(rb.position, detectionRange, enemyLayer, transform, out var t))
+    if (HomingTargeting.TryGetClosestTarget(transform.position, detectionRange, enemyLayer, transform, out var t))
     {
       target = t;
     }

@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 176798770727442952}
   - component: {fileID: 2940903917133286360}
   - component: {fileID: 5868762609169344323}
+  - component: {fileID: 2443688108346504176}
   - component: {fileID: 1684183638729323296}
   - component: {fileID: 7137263062624177645}
-  - component: {fileID: 2443688108346504176}
   - component: {fileID: 2371294593003853200}
   - component: {fileID: 7489913338230585609}
   - component: {fileID: 1658194196489986483}
@@ -227,6 +227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 968cddf8e3c6e114c8fbe6bc2b62c481, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyFSM
+  ShowTopMostFoldoutHeaderGroup: 1
   expWorth: 0
   currentState: 0
   agent: {fileID: 176798770727442952}
@@ -331,6 +332,7 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 80
   HpBar: {fileID: 8173524209911066947}
+  SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}
   NetHealth:
     m_InternalValue: 0
   NetMaxHealth:
@@ -348,7 +350,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackEffects
   agent: {fileID: 176798770727442952}
-  CurrentStatisticsHero: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &1658194196489986483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -814,6 +815,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce0a4336f66d0a74fb090f6e77b13b60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyAttackRange
+  ShowTopMostFoldoutHeaderGroup: 1
   Direction: {fileID: 7137263062624177645}
   baseDamage: 10
   effects: 0

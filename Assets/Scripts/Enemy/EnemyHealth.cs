@@ -14,7 +14,7 @@ public class EnemyHealth : NetworkBehaviour, IDamageable
     private MeleeEnemyFSM fsm;
     public Image HpBar;
     private SpriteRenderer SR;
-    
+    public GameSummary SinglePlayerGameSummary;
     [Header("Multiplayer stats")]
     public NetworkVariable<float> NetHealth = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<float> NetMaxHealth = new(value: 50f, writePerm: NetworkVariableWritePermission.Server);
@@ -97,6 +97,8 @@ public class EnemyHealth : NetworkBehaviour, IDamageable
         {
             Die();
             GameObject.Find("Player").GetComponent<Player>().addExperience(expWorth);
+            SinglePlayerGameSummary.CollectedExp += expWorth;
+            SinglePlayerGameSummary.defeatedEnemies += 1;
         }
     }
     
