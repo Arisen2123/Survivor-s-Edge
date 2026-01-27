@@ -16,7 +16,6 @@ public class EnemyProjectiles : MonoBehaviour
     
     void Update()
     {
-        //transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
         transform.position += direction * speed * Time.deltaTime;
         if (direction == Vector3.zero) DespawnOrDestroy();
     }
@@ -39,7 +38,8 @@ public class EnemyProjectiles : MonoBehaviour
         if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening) gameObject.GetComponent<NetDispawnOnHit>().Despawn();
         else
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false);
+            if (boxCollider != null) boxCollider.enabled = false;
         }
     }
 }
