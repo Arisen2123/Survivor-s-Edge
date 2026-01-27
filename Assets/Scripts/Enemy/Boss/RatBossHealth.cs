@@ -13,11 +13,10 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
     private AttackEffects effects;
     public Image HpBar;
     private SpriteRenderer SR;
-    
     [Header("Multiplayer stats")]
     public NetworkVariable<float> NetHealth = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<float> NetMaxHealth = new(value: 50f, writePerm: NetworkVariableWritePermission.Server);
-    
+    private GameObject BossUIbar;
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
     private void Awake()
@@ -29,6 +28,16 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
         SR = GetComponent<SpriteRenderer>();
         
         if (!IsNgoRunning) RefreshBar(currentHealth, maxHealth);
+    }
+    
+    void Start()
+    {
+        GameObject uiHpBar = GameObject.FindWithTag("BossUI");
+        if (uiHpBar != null)
+        {
+            HpBar = uiHpBar.GetComponent<Image>();
+            BossUIbar = uiHpBar.transform.parent.gameObject;
+        }
     }
     
     public override void OnNetworkSpawn()
@@ -103,11 +112,17 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
     private void Die()
     {
         Animator anim = GetComponent<Animator>();
-        
+           
         anim.SetTrigger("isDead");
-        anim.SetBool("CanAttack", false);
+        //anim.SetBool("CanAttack", false);
     }
-    
+
+    public void BossDisable()
+    {
+        Destroy(gameObject);
+        BossUIbar.SetActive(false);
+    }
+
     private void OnHealthChanged(float oldV, float newV) => RefreshBar(newV, NetMaxHealth.Value);
     private void OnMaxHealthChanged(float oldV, float newV) => RefreshBar(NetHealth.Value, newV);
 }

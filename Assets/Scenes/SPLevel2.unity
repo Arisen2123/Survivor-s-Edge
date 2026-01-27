@@ -27093,12 +27093,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomsLevelGenerator
   roomsGen: {fileID: 1399284617}
-  MapWidth: 40
-  MapHeight: 40
+  MapWidth: 60
+  MapHeight: 60
   MaximumWalkers: 7
-  NumberOfRooms: 8
+  NumberOfRooms: 4
   SpawnPoint: {fileID: 148934604}
-  roomSize: 12
+  roomSize: 20
 --- !u!114 &1399284622
 MonoBehaviour:
   m_ObjectHideFlags: 0
