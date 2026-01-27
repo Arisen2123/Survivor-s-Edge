@@ -28,6 +28,7 @@ GameObject:
   - component: {fileID: 3529812807023371472}
   - component: {fileID: 2046156023794961351}
   - component: {fileID: 1827955923255105621}
+  - component: {fileID: -5432008667596866504}
   m_Layer: 10
   m_Name: Player (Mage)
   m_TagString: Mage
@@ -456,6 +457,7 @@ MonoBehaviour:
   shieldHealth: 0
   PlayerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   PlayerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
+  EndRunUI: {fileID: 0}
 --- !u!114 &7714859183873781368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -515,6 +517,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
+--- !u!114 &-5432008667596866504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3284303903221935434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 0
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000003dc99193f5a4d9177a9b4d0e5c8021a0dfdebb9896500f1
+  m_ShapePath:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  m_ShapePathHash: 0
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 2045739048964850182}
+  m_ShadowShape2DProvider:
+    rid: 1974227616944357663
+  m_ShadowCastingSource: 2
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0, y: 0, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.3
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0
+  m_PreviousEdgeProcessing: -1
+  m_PreviousShadowCastingSource: -1
+  m_PreviousShadowShape2DSource: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 1974227616944357663
+      type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
 --- !u!1 &5244883990040749620
 GameObject:
   m_ObjectHideFlags: 0
