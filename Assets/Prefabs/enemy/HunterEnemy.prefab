@@ -106,7 +106,6 @@ GameObject:
   - component: {fileID: 5868762609169344323}
   - component: {fileID: 2443688108346504176}
   - component: {fileID: 2005782965724717787}
-  - component: {fileID: 2371294593003853200}
   - component: {fileID: 7489913338230585609}
   - component: {fileID: 1658194196489986483}
   - component: {fileID: -6474002691791503757}
@@ -114,6 +113,7 @@ GameObject:
   - component: {fileID: -6336260079470152526}
   - component: {fileID: 7660359497966388722}
   - component: {fileID: 3782435882609779084}
+  - component: {fileID: 675136562266359263}
   m_Layer: 7
   m_Name: HunterEnemy
   m_TagString: Enemy
@@ -343,6 +343,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b58db49d8ab31ae4aa067044996f2a7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HunterEnemyFSM
+  ShowTopMostFoldoutHeaderGroup: 1
   expWorth: 0
   currentState: 0
   agent: {fileID: 176798770727442952}
@@ -363,28 +364,6 @@ MonoBehaviour:
   playerTrack: {fileID: 604126269435075298}
   coolDownAttack: 2
   meleeEnemyMovementSpeed: 1.8
---- !u!114 &2371294593003853200
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3742790176135769063}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b684f0a5a8159c4e9ea7be02cdfb0b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 200
-  maxHealth: 100
-  currentHealth: 80
-  HpBar: {fileID: 8173524209911066947}
-  SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}
-  NetHealth:
-    m_InternalValue: 0
-  NetMaxHealth:
-    m_InternalValue: 50
 --- !u!114 &7489913338230585609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -536,6 +515,28 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.9
+--- !u!114 &675136562266359263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3742790176135769063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3f2743da6e90b84e88289b00060cb34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HunterEnemyHealth
+  ShowTopMostFoldoutHeaderGroup: 1
+  expWorth: 10
+  maxHealth: 75
+  currentHealth: 0
+  HpBar: {fileID: 8173524209911066947}
+  SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}
+  NetHealth:
+    m_InternalValue: 0
+  NetMaxHealth:
+    m_InternalValue: 75
 --- !u!1 &4658245898261203990
 GameObject:
   m_ObjectHideFlags: 0

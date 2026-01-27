@@ -6,7 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
 
-public class HunterEnemyFSM : MonoBehaviour
+public class HunterEnemyFSM : NetworkBehaviour
 {
     public int expWorth;
     public EnemyState currentState;
@@ -41,6 +41,14 @@ public class HunterEnemyFSM : MonoBehaviour
     private void NextPatrolPoint()
     {
         losowePunkty = GetComponent<PatrolPoint>().GetPatrolPoints(1);
+    }
+    
+    public override void OnDestroy()
+    {
+        if (IsNgoRunning)
+            TargetRef.OnValueChanged -= OnTargetChanged;
+        
+        base.OnDestroy();
     }
 
     private void OnTargetChanged(NetworkObjectReference oldRef, NetworkObjectReference newRef)
