@@ -28,11 +28,11 @@ public class MeleeEnemyAttackRange : MonoBehaviour
             var player = other.gameObject.GetComponent<PlayerDamageFacade>();
             if (player == null) return;
             
-            player.ApplyHit(MelleAttack());
+            player.ApplyHit(MeleeEnemyAttack());
         }
     }
     
-    public AttackStats.AttackData MelleAttack()
+    public AttackStats.AttackData MeleeEnemyAttack()
     {
         return new AttackStats.AttackData()
         {

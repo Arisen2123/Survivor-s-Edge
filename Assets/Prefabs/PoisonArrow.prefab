@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 8005455940289643746, guid: 6d0ce7d6aef34d8409cc416b510af533, type: 3}
   m_Color: {r: 0.9669811, g: 0.9707362, b: 1, a: 1}
