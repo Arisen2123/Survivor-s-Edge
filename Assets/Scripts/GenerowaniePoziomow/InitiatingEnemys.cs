@@ -33,7 +33,8 @@ public class InitiatingEnemys : MonoBehaviour
             StartEnemyPosition.Clear();
             if (IsFinalLevel)
             {
-                Instantiate(DrawBoss(), room, Quaternion.identity);
+                GameObject boss = DrawBoss();
+                Instantiate(boss, room + tileMap.transform.position, Quaternion.identity);
             }
         }
     }
