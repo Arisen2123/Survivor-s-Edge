@@ -36,6 +36,9 @@ public class AutoAttack : NetworkBehaviour
     
     void Update()
     {
+        var respawn = GetComponent<NetworkPlayerRespawn>();
+        if (respawn != null && !respawn.IsAlive.Value) return;
+        
         if (IsNgoRunning && !IsOwner)
             return;
         Vector3 origin = IsNgoRunning

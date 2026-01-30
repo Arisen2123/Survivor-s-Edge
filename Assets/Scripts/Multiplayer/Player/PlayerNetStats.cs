@@ -142,6 +142,19 @@ public class PlayerNetStats : NetworkBehaviour
         }
     }
     
-    private void OnHealthChanged(float oldV, float newV) => RefreshBar(newV, MaxHealth.Value);
+    private void OnHealthChanged(float oldV, float newV)
+    {
+        RefreshBar(newV, MaxHealth.Value);
+        
+        if (!IsServer) return;
+
+        // Trigger once, when crossing to 0
+        if (oldV > 0f && newV <= 0f)
+        {
+            var respawn = GetComponent<NetworkPlayerRespawn>();
+            if (respawn != null)
+                respawn.ServerOnDied();
+        }
+    }
     private void OnMaxHealthChanged(float oldV, float newV) => RefreshBar(Health.Value, newV);
 }

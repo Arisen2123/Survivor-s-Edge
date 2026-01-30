@@ -14,11 +14,13 @@ public sealed class ServerMovementInput : NetworkBehaviour
     private Vector2 _serverMoveInput;
 
     private InputActionAsset actionsInstance;
+    private NetworkPlayerRespawn respawn;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         movement = GetComponent<Movement>();
+        respawn = GetComponent<NetworkPlayerRespawn>();
     }
 
     public override void OnNetworkSpawn()
@@ -39,6 +41,7 @@ public sealed class ServerMovementInput : NetworkBehaviour
     private void Update()
     {
         if (!IsOwner) return;
+        if (respawn != null && !respawn.IsAlive.Value) return;
         if (_move == null) return;
 
         var v = _move.ReadValue<Vector2>();

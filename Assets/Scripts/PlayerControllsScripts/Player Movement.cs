@@ -49,6 +49,9 @@ public class Movement : MonoBehaviour
 
     void Update()
     {
+        var respawn = GetComponent<NetworkPlayerRespawn>();
+        if (respawn != null && !respawn.IsAlive.Value) return;
+        
         switch (state)
         {
             case State.Normal:
