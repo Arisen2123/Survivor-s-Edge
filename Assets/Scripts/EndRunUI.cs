@@ -1,5 +1,6 @@
 using System;
 using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,6 +17,8 @@ public class EndRunUI : MonoBehaviour
     [SerializeField] private TMP_Text expValue;
 
     public bool isDefeat;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     private void Awake()
     {
         saveManager = GameObject.Find("Controller").GetComponent<SaveAllToFile>();
@@ -29,14 +32,32 @@ public class EndRunUI : MonoBehaviour
         int sec = Mathf.FloorToInt(time % 60);
         int milSec = Mathf.FloorToInt((time * 100) % 100);
         timeValue.text = $"{minutes:00}:{sec:00}:{milSec:00}";
-        enemiesCounterValue.text = SinglePlayerGameSummary.defeatedEnemies.ToString();
-        expValue.text = SinglePlayerGameSummary.CollectedExp.ToString();
+        if (!IsNgoRunning)
+        {
+            enemiesCounterValue.text = SinglePlayerGameSummary.defeatedEnemies.ToString();
+            expValue.text = SinglePlayerGameSummary.CollectedExp.ToString();
+        }
+        else
+        {
+            var enemiesKilled = NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>()
+                .EnemiesKilled.Value;
+            var xpCollected = NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>()
+                .CollectedXP.Value;
+            
+            enemiesCounterValue.text = enemiesKilled.ToString();
+            expValue.text = xpCollected.ToString();
+        }
+        
         TimeManager.Instance.StopTimer();
         TimeManager.Instance.ResetTimer();
     }
     
     public void BackToMenu()
     {
+        if (IsNgoRunning)
+        {
+            return;
+        }
         PlayerHealth.value = PlayerHealth.baseMaxValue;
         PlayerMana.value = PlayerMana.baseMaxValue;
         SinglePlayerGameSummary.CollectedExp = 0;
@@ -44,6 +65,16 @@ public class EndRunUI : MonoBehaviour
     }
     public void ContinueButton()
     {
+        if (IsNgoRunning)
+        {
+            if (isDefeat)
+            {
+                gameObject.SetActive(false);
+            }
+            
+            NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
+            return;
+        }
         PlayerHealth.value = PlayerHealth.baseMaxValue;
         PlayerMana.value = PlayerMana.baseMaxValue;
         SinglePlayerGameSummary.CollectedExp = 0;

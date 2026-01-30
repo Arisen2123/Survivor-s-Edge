@@ -30,6 +30,10 @@ public class PlayerNetStats : NetworkBehaviour
     public NetworkVariable<int> Intelligence = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<int> CriticalChance = new(writePerm: NetworkVariableWritePermission.Server);
     
+    [Header("Game summary")]
+    public NetworkVariable<int> CollectedXP = new(writePerm: NetworkVariableWritePermission.Server);
+    public NetworkVariable<int> EnemiesKilled = new(writePerm: NetworkVariableWritePermission.Server);
+    
     public NetworkVariable<bool> Initialized =
         new(writePerm: NetworkVariableWritePermission.Server);
 
@@ -53,14 +57,13 @@ public class PlayerNetStats : NetworkBehaviour
         Health.Value = MaxHealth.Value;
         Mana.Value = MaxMana.Value;
 
-        
-
         Level.Value = 1;
         MaxExperience.Value = 100;
         
         AbilityPoints.Value = 20;
         
-        
+        CollectedXP.Value = 0;
+        EnemiesKilled.Value = 0;
         
         RefreshBar(Health.Value, MaxHealth.Value);
         
@@ -90,7 +93,6 @@ public class PlayerNetStats : NetworkBehaviour
             Shield.Value = 0;
             Health.Value = Mathf.Max(0, Health.Value + (Shield.Value - amount));
         }
-        
     }
 
     public void ServerApplyShield(int amount)
@@ -155,6 +157,13 @@ public class PlayerNetStats : NetworkBehaviour
             if (respawn != null)
                 respawn.ServerOnDied();
         }
+    }
+
+    public void ResetSessionStats()
+    {
+        if (!IsServer) return;
+        EnemiesKilled.Value = 0;
+        CollectedXP.Value = 0;
     }
     private void OnMaxHealthChanged(float oldV, float newV) => RefreshBar(Health.Value, newV);
 }

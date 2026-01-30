@@ -30,6 +30,8 @@ public class NetworkPlayerRespawn : NetworkBehaviour
     private PlayerNetStats stats;
     private Coroutine respawnRoutine;
     private bool awaitingRespawnClick;
+    
+    private EndRunUI EndRunUI;
 
     private bool IsNgoRunning =>
         NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
@@ -52,6 +54,8 @@ public class NetworkPlayerRespawn : NetworkBehaviour
             var sp = GameObject.FindWithTag(respawnPointTag);
             if (sp != null) respawnPoint = sp.transform;
         }
+
+        EndRunUI = FindAnyObjectByType<EndRunUI>();
     }
     
     public override void OnNetworkSpawn()
@@ -102,6 +106,14 @@ public class NetworkPlayerRespawn : NetworkBehaviour
 
         // Show UI only for the owning client (also starts spectate locally)
         ShowDeathUiClientRpc(OwnerOnlyRpcParams);
+        
+        if (EndRunUI == null) EndRunUI = FindAnyObjectByType<EndRunUI>();
+
+        if (EndRunUI != null)
+        {
+            EndRunUI.gameObject.SetActive(true);
+            EndRunUI.isDefeat = true;
+        }
     }
     
     public void RequestRespawnFromUI()
