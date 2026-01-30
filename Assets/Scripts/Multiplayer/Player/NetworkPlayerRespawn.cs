@@ -69,6 +69,12 @@ public class NetworkPlayerRespawn : NetworkBehaviour
     private void OnLoadEventCompleted(string sceneName, LoadSceneMode mode,
         List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
     {
+        if (respawnPoint == null && !string.IsNullOrWhiteSpace(respawnPointTag))
+        {
+            var sp = GameObject.FindWithTag(respawnPointTag);
+            if (sp != null) respawnPoint = sp.transform;
+        }
+        
         if (!IsServer) return;
         
         if (!IsAlive.Value)
@@ -159,8 +165,9 @@ public class NetworkPlayerRespawn : NetworkBehaviour
 
         
         if (respawnPoint != null)
-            GetComponent<NetworkTransform>().Teleport(transform.position, Quaternion.identity, transform.lossyScale);
-
+        {
+            GetComponent<NetworkTransform>().Teleport(respawnPoint.position, Quaternion.identity, transform.lossyScale);
+        }
         IsAlive.Value = true;
 
         // Re-enable for everyone

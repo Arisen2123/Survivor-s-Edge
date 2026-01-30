@@ -64,8 +64,6 @@ public class AutoAttack : NetworkBehaviour
         
         ProjectileControl.target = target;
         
-        Debug.Log($"After SetBool: {anim.GetBool("isAttack")}  anim:{anim.GetInstanceID()} go:{anim.gameObject.name}");
-        
         if (anim.GetBool("isAttack") == false && anim.GetBool("isMoving") == false && cooldownTimer > coolDownAttack)
         {
             if (HasLineOfSight(origin, target)) AttackPos(target);
