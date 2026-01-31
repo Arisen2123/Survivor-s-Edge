@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5685096160044310031}
   - component: {fileID: -1562284146353708033}
   - component: {fileID: -4991375283023938312}
+  - component: {fileID: 3451580480592564989}
   m_Layer: 0
   m_Name: torch
   m_TagString: Untagged
@@ -92,7 +93,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!114 &-1562284146353708033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,14 +106,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 0
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 2864359971
+  InScenePlacedSourceGlobalObjectIdHash: 1615116676
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
   ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
+  SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
@@ -131,6 +132,63 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!60 &3451580480592564989
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950987417717257648}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.13259506, y: -0.28926778}
+      - {x: 0.13626385, y: 0.052806854}
+      - {x: 0.02745819, y: 0.06972146}
+      - {x: -0.09460926, y: 0.07470894}
+      - {x: -0.118701935, y: -0.1273961}
+      - {x: -0.118136406, y: -0.31672084}
+      - {x: -0.18283081, y: -0.3684194}
+      - {x: -0.2720518, y: -0.51372623}
+      - {x: 0.3414154, y: -0.5068631}
+      - {x: 0.13551998, y: -0.32650876}
+  m_UseDelaunayMesh: 0
 --- !u!1 &5490401963437135646
 GameObject:
   m_ObjectHideFlags: 0
@@ -180,10 +238,10 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.4
   m_Color: {r: 0.9056604, g: 0.24837688, b: 0, a: 1}
-  m_Intensity: 8
+  m_Intensity: 9
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 0000000003dc99193f5a4d9177a9b4d0e5c8021a0dfdebb9896500f1
+  m_ApplyToSortingLayers: 0000000003dc99193f5a4d9177a9b4d0e5c8021a0dfdebb9896500f1a3c14308
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -204,7 +262,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.6
-  m_PointLightOuterRadius: 4
+  m_PointLightOuterRadius: 5
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1

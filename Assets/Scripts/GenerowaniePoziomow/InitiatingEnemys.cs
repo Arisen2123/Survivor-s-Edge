@@ -9,14 +9,22 @@ public class InitiatingEnemys : MonoBehaviour
     private List<Vector3Int> RoomsCenter;
     private List<Vector3> StartEnemyPosition = new List<Vector3>();
     public Transform SpawnPoint;
-    
+    [Header("Enemy")]
     public List<GameObject> enemysList;
-    public List<GameObject> bossList;
+    public int minNumberOfEnemy;
+    public int maxNumberOfEnemy;
+    
+    [Header("Layer")]
     public LayerMask groundLayer;
     public LayerMask wallLayer;
     public Tilemap tileMap;
     private int RoomSize;
+    
+    [Header("FinalLevel")]
+    public List<GameObject> bossList;
     public bool IsFinalLevel;
+    
+    
     public void Init()
     {
         RoomSize = GetComponent<RoomsLevelGenerator>().roomSize;
@@ -50,6 +58,7 @@ public class InitiatingEnemys : MonoBehaviour
         int randomEnemy = UnityEngine.Random.Range(0, enemysList.Count);
         return enemysList[randomEnemy];
     }
+    /*
     void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
@@ -59,17 +68,17 @@ public class InitiatingEnemys : MonoBehaviour
             Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
         }
     }
+    */
 
     private void EnemyPosition(Vector3Int roomPos, int roomSize)
     {
         NavMeshHit hit;
-        int maxNumberOfEnemys = Mathf.CeilToInt(roomSize / 4);
-        int numberOfEnemys = UnityEngine.Random.Range(3, maxNumberOfEnemys);
+        int numberOfEnemys = UnityEngine.Random.Range(minNumberOfEnemy, maxNumberOfEnemy);
         int NumberOfSample = 100;
         while (StartEnemyPosition.Count <= numberOfEnemys && NumberOfSample > 0)
         {
             Vector3 point = roomPos;
-            Vector3 random = UnityEngine.Random.insideUnitCircle * (19f/2)*math.pow(2, 0.5f);
+            Vector3 random = UnityEngine.Random.insideUnitCircle * (roomSize/2)*math.pow(2, 0.5f);
             point += random + tileMap.transform.position; 
             if (Physics2D.OverlapPoint(point, groundLayer) && !Physics2D.OverlapCircle(point, 0.5f, wallLayer)
                 && NavMesh.SamplePosition(point, out hit, 0.2f, NavMesh.AllAreas))

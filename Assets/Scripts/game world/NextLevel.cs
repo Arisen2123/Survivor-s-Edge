@@ -12,6 +12,7 @@ public class NextLevel : MonoBehaviour
     public List<GameObject> SpriteOnPortal;
     private SaveAllToFile saveManager;
     private Coroutine LevelCountDown;
+    private bool isActivePortal;
 
     private void Awake()
     {
@@ -24,6 +25,8 @@ public class NextLevel : MonoBehaviour
         {
             runes.SetActive(false);
         }
+        bool isFinalLevel = GameObject.Find("LevelManager").GetComponent<InitiatingEnemys>().IsFinalLevel;
+        isActivePortal = !isFinalLevel ? true : false;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -32,7 +35,7 @@ public class NextLevel : MonoBehaviour
         
         bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
         Debug.Log(ngoRunning);
-        if (!ngoRunning)
+        if (!ngoRunning && isActivePortal)
         { 
             LevelCountDown = StartCoroutine(NextLevelCountDown());
         }
@@ -41,7 +44,8 @@ public class NextLevel : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.gameObject.layer != PlayerLayer) return;
-        StopCoroutine(LevelCountDown);
+        if(isActivePortal)
+            StopCoroutine(LevelCountDown);
         foreach (var runes in SpriteOnPortal)
         {
             runes.SetActive(false);
@@ -64,5 +68,10 @@ public class NextLevel : MonoBehaviour
         }
         saveManager.SaveAll();
         SceneManager.LoadScene(NextSceneIndex());
+    }
+
+    public void ActivePortal()
+    {
+        isActivePortal = true;
     }
 }

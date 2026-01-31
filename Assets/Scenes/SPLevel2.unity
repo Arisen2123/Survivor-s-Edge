@@ -4873,19 +4873,19 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1219162842}
     - target: {fileID: 8836892883571425691, guid: 792c40a291b67044f8e02b16940b2922, type: 3}
-      propertyPath: projectiles.Array.data[0]
+      propertyPath: 'projectiles.Array.data[0]'
       value: 
       objectReference: {fileID: 1806714687}
     - target: {fileID: 8836892883571425691, guid: 792c40a291b67044f8e02b16940b2922, type: 3}
-      propertyPath: projectiles.Array.data[1]
+      propertyPath: 'projectiles.Array.data[1]'
       value: 
       objectReference: {fileID: 2111621206}
     - target: {fileID: 8836892883571425691, guid: 792c40a291b67044f8e02b16940b2922, type: 3}
-      propertyPath: projectiles.Array.data[2]
+      propertyPath: 'projectiles.Array.data[2]'
       value: 
       objectReference: {fileID: 1685736035}
     - target: {fileID: 8836892883571425691, guid: 792c40a291b67044f8e02b16940b2922, type: 3}
-      propertyPath: projectiles.Array.data[3]
+      propertyPath: 'projectiles.Array.data[3]'
       value: 
       objectReference: {fileID: 1642356049}
     m_RemovedComponents: []
@@ -9258,8 +9258,8 @@ MonoBehaviour:
   m_LightType: 4
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Color: {r: 0.8235294, g: 0.8627451, b: 1, a: 1}
+  m_Intensity: 0.6
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 000000000dfdebb93f5a4d9177a9b4d0e5c8021a896500f103dc9919
@@ -12638,19 +12638,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 734148983}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 607658467}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 1224153987}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 1432797081}
     m_RemovedComponents: []
@@ -19673,7 +19673,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -251632247
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -25701,19 +25701,19 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 556605493627902398, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
-      propertyPath: projectiles.Array.data[0]
+      propertyPath: 'projectiles.Array.data[0]'
       value: 
       objectReference: {fileID: 5847307138199547762}
     - target: {fileID: 556605493627902398, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
-      propertyPath: projectiles.Array.data[1]
+      propertyPath: 'projectiles.Array.data[1]'
       value: 
       objectReference: {fileID: 1887310269}
     - target: {fileID: 556605493627902398, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
-      propertyPath: projectiles.Array.data[2]
+      propertyPath: 'projectiles.Array.data[2]'
       value: 
       objectReference: {fileID: 255389057}
     - target: {fileID: 556605493627902398, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
-      propertyPath: projectiles.Array.data[3]
+      propertyPath: 'projectiles.Array.data[3]'
       value: 
       objectReference: {fileID: 1346143466}
     - target: {fileID: 1464631734385552079, guid: 05655843c3550b9469bf9e9c122d5945, type: 3}
@@ -26924,6 +26924,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1399284615}
+  - component: {fileID: 1399284627}
   - component: {fileID: 1399284616}
   - component: {fileID: 1399284621}
   - component: {fileID: 1399284617}
@@ -27134,7 +27135,8 @@ MonoBehaviour:
   enemysList:
   - {fileID: 3742790176135769063, guid: 4819af1651f650d4788dff09a505442c, type: 3}
   - {fileID: 3555607343366836894, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
-  bossList: []
+  minNumberOfEnemy: 0
+  maxNumberOfEnemy: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -27142,6 +27144,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   tileMap: {fileID: 1304372971}
+  bossList: []
   IsFinalLevel: 0
 --- !u!114 &1399284625
 MonoBehaviour:
@@ -27157,6 +27160,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InitiatingLevelObjects
   SpawnPoint: {fileID: 148934604}
   Balista: {fileID: 237474795004275112, guid: 4a1da7df700bfa04fae5831af06f68d2, type: 3}
+  Torch: {fileID: 1950987417717257648, guid: fe25bc191d7785542a528f332407f310, type: 3}
   NextLevelPortal: {fileID: 5285610895042240259, guid: 81f4f75798a2b2447835750ac0e82dad, type: 3}
   groundLayer:
     serializedVersion: 2
@@ -27180,6 +27184,31 @@ MonoBehaviour:
   fogTilemap: {fileID: 1214590080}
   fogTile: {fileID: 11400000, guid: 2aafd83d7e575d840be5858dda6df672, type: 2}
   levelTilemap: {fileID: 1304372971}
+--- !u!114 &1399284627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399284613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 4125002985
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &1419484577
 GameObject:
   m_ObjectHideFlags: 0
@@ -31562,19 +31591,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 734148983}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 607658467}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 1224153987}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 1432797081}
     m_RemovedComponents: []
@@ -46605,19 +46634,19 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[0]
+      propertyPath: 'ExtraArrows.Array.data[0]'
       value: 
       objectReference: {fileID: 734148983}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[1]
+      propertyPath: 'ExtraArrows.Array.data[1]'
       value: 
       objectReference: {fileID: 607658467}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[2]
+      propertyPath: 'ExtraArrows.Array.data[2]'
       value: 
       objectReference: {fileID: 1224153987}
     - target: {fileID: 8272938656479830956, guid: 3e17c252bce4b7f4dac8efcbab1008f6, type: 3}
-      propertyPath: ExtraArrows.Array.data[3]
+      propertyPath: 'ExtraArrows.Array.data[3]'
       value: 
       objectReference: {fileID: 1432797081}
     m_RemovedComponents: []
