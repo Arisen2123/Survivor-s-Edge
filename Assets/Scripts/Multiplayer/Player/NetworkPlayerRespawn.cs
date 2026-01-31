@@ -55,7 +55,7 @@ public class NetworkPlayerRespawn : NetworkBehaviour
             if (sp != null) respawnPoint = sp.transform;
         }
 
-        EndRunUI = FindAnyObjectByType<EndRunUI>();
+        EndRunUI = FindAnyObjectByType<EndRunUI>(FindObjectsInactive.Include);
     }
     
     public override void OnNetworkSpawn()
@@ -95,24 +95,22 @@ public class NetworkPlayerRespawn : NetworkBehaviour
     
     public void ServerOnDied()
     {
-        if (!IsServer || !IsNgoRunning) return;
-        if (!IsAlive.Value) return;
-
-        IsAlive.Value = false;
-        awaitingRespawnClick = true;
-
-        // Hide/disable this player for everyone (your "SetActive(false)" effect)
-        SetAvatarActiveClientRpc(false);
-
-        // Show UI only for the owning client (also starts spectate locally)
-        ShowDeathUiClientRpc(OwnerOnlyRpcParams);
+        if (!IsNgoRunning) return;
         
-        if (EndRunUI == null) EndRunUI = FindAnyObjectByType<EndRunUI>();
-
-        if (EndRunUI != null)
+        if (IsServer)
         {
-            EndRunUI.gameObject.SetActive(true);
-            EndRunUI.isDefeat = true;
+            if (!IsAlive.Value) return;
+
+            IsAlive.Value = false;
+            awaitingRespawnClick = true;
+
+            // Hide/disable this player for everyone (your "SetActive(false)" effect)
+            SetAvatarActiveClientRpc(false);
+
+            // Show UI only for the owning client (also starts spectate locally)
+            ShowDeathUiClientRpc(OwnerOnlyRpcParams);
+        
+            ShowGameSummaryClientRpc(OwnerOnlyRpcParams);
         }
     }
     
@@ -236,5 +234,16 @@ public class NetworkPlayerRespawn : NetworkBehaviour
         if (disableWhenDead != null)
             foreach (var b in disableWhenDead)
                 if (b != null) b.enabled = active;
+    }
+
+    [ClientRpc]
+    private void ShowGameSummaryClientRpc(ClientRpcParams rpcParams = default)
+    {
+        if (EndRunUI == null) EndRunUI = FindAnyObjectByType<EndRunUI>(FindObjectsInactive.Include);
+        if (EndRunUI != null)
+        {
+            EndRunUI.isDefeat = true;
+            EndRunUI.gameObject.SetActive(true);
+        }
     }
 }
