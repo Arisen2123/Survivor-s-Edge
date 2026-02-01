@@ -122,6 +122,12 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
         Destroy(gameObject);
         BossUIbar.SetActive(false);
     }
+    
+    public void ActivePortal()
+    {
+        GameObject portal = GameObject.FindWithTag("NextLevelPortal");
+        portal.GetComponent<NextLevel>().NextLevelActivePortal();
+    }
 
     private void OnHealthChanged(float oldV, float newV) => RefreshBar(newV, NetMaxHealth.Value);
     private void OnMaxHealthChanged(float oldV, float newV) => RefreshBar(NetHealth.Value, newV);

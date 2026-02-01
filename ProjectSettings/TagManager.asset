@@ -21,6 +21,7 @@ TagManager:
   - EnemySpawn
   - EnemySpawnMelee
   - BossUI
+  - NextLevelPortal
   layers:
   - Default
   - TransparentFX

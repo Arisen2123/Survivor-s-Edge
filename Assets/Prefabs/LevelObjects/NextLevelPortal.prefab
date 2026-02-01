@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: -7140488336936935042}
   m_Layer: 6
   m_Name: NextLevelPortal
-  m_TagString: Untagged
+  m_TagString: NextLevelPortal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -277,7 +277,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 354169893
+  GlobalObjectIdHash: 241436980
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -302,6 +302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &-7140488336936935042
 MonoBehaviour:
   m_ObjectHideFlags: 0

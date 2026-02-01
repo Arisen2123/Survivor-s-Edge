@@ -20,6 +20,7 @@ public class InitiatingLevelObjects : MonoBehaviour
     public Tilemap tileMap;
     private Vector3 portalPosition;
     private int RoomSize;
+    public Transform Lights;
 
     public void Init()
     {
@@ -58,7 +59,7 @@ public class InitiatingLevelObjects : MonoBehaviour
             TorchesPosition(room, numberOfTorches);
             foreach (var y in EnvironmentElementsPosition)
             {
-                Instantiate(Torch, y, Quaternion.identity);
+                Instantiate(Torch, y, Quaternion.identity, Lights);
             }
             EnvironmentElementsPosition.Clear();
         }

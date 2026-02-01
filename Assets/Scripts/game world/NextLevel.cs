@@ -13,6 +13,8 @@ public class NextLevel : MonoBehaviour
     private SaveAllToFile saveManager;
     private Coroutine LevelCountDown;
     private bool isActivePortal;
+    public GameObject WinScreenUI;
+    private bool isFinalLevel;
 
     private void Awake()
     {
@@ -25,8 +27,9 @@ public class NextLevel : MonoBehaviour
         {
             runes.SetActive(false);
         }
-        bool isFinalLevel = GameObject.Find("LevelManager").GetComponent<InitiatingEnemys>().IsFinalLevel;
+        isFinalLevel = GameObject.Find("LevelManager").GetComponent<InitiatingEnemys>().IsFinalLevel;
         isActivePortal = !isFinalLevel ? true : false;
+        if(isFinalLevel) WinScreenUI = GameObject.Find("EndRunUIGameObject").transform.Find("EndRunUI").gameObject;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -67,11 +70,23 @@ public class NextLevel : MonoBehaviour
             yield return new WaitForSeconds(1f);
         }
         saveManager.SaveAll();
-        SceneManager.LoadScene(NextSceneIndex());
+        if (isFinalLevel)
+            WinScreen();
+        else
+        {
+            SceneManager.LoadScene(NextSceneIndex());
+        }
+
     }
 
-    public void ActivePortal()
+    public void NextLevelActivePortal()
     {
         isActivePortal = true;
+    }
+
+    public void WinScreen()
+    {
+        WinScreenUI.GetComponent<EndRunUI>().isDefeat = false;
+        WinScreenUI.SetActive(true);
     }
 }

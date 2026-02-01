@@ -20,6 +20,7 @@ public class ProjectileControl : NetworkBehaviour
     [SerializeField] private GameObject fireArrowsHolder;
     [SerializeField] private GameObject IceArrowsHolder;
     [SerializeField] private GameObject TripleArrowsHolder;
+    [SerializeField] private GameObject ExplodingArrowsHolder;
 
     public SpecialArrowsType arrowType;
     public int SpecialArrowsNumber = 0;
@@ -129,7 +130,8 @@ public class ProjectileControl : NetworkBehaviour
         None,
         FireA,
         IceA,
-        TripleA
+        TripleA,
+        ExplosionA
     }
 
     // -------------------- Server RPCs --------------------
@@ -204,6 +206,15 @@ public class ProjectileControl : NetworkBehaviour
                 SpecialArrows.Add(arrow.gameObject);
             }
         }
+        if (arrowType == SpecialArrowsType.ExplosionA)
+        {
+            Transform _ExploadingArrowHolder = ExplodingArrowsHolder.transform;
+            foreach (Transform arrow in _ExploadingArrowHolder)
+            {
+                SpecialArrows.Add(arrow.gameObject);
+            }
+        }
+        
     }
     
     private int GetProjectile()
@@ -242,6 +253,7 @@ public class ProjectileControl : NetworkBehaviour
         if (fireArrowsHolder == null) fireArrowsHolder = GameObject.Find("FireArrowHolder");
         if (IceArrowsHolder == null) IceArrowsHolder = GameObject.Find("IceArrowHolder");
         if (TripleArrowsHolder == null) TripleArrowsHolder = GameObject.Find("TripleArrowHolder");
+        if (ExplodingArrowsHolder == null) ExplodingArrowsHolder = GameObject.Find("ExploadingArrowHolder");
 
         if (basicProjectileHolder == null)
             basicProjectileHolder = CompareTag("Mage") ? GameObject.Find("FireboltHolder") : GameObject.Find("ArrowHolder");
