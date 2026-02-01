@@ -26,8 +26,8 @@ public class ExplosionDamage : MonoBehaviour
         SR.sprite = CenterExplosion;
         float radius = 1.75f;
         Vector2 center = transform.position;
-        Collider2D[] EnemyInRadius = Physics2D.OverlapCircleAll(center, radius, enemyLayer);
-        foreach (var enemy in EnemyInRadius)
+        Collider2D[] ExpoloadingInRadius = Physics2D.OverlapCircleAll(center, radius, enemyLayer );
+        foreach (var enemy in ExpoloadingInRadius)
         {
             if (!enemy.isTrigger)
             {

@@ -43,6 +43,7 @@ public class HandleNicknames : NetworkBehaviour
    [ServerRpc]
    private void SetNicknameServerRpc(FixedString32Bytes lobbyNick)
    {
+      if(!IsServer) return;
       Nickname.Value = lobbyNick.IsEmpty ? new FixedString32Bytes("Player") : lobbyNick;
    }
 
