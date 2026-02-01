@@ -33,6 +33,7 @@ public class ProjectileControl : NetworkBehaviour
     [SerializeField] private NetworkObject fireArrowPrefab;
     [SerializeField] private NetworkObject iceArrowPrefab;
     [SerializeField] private NetworkObject tripleArrowPrefab;
+    [SerializeField] private NetworkObject explosiveArrowPrefab;
     
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     
@@ -245,6 +246,7 @@ public class ProjectileControl : NetworkBehaviour
         if (specialType == SpecialArrowsType.FireA) return fireArrowPrefab;
         if (specialType == SpecialArrowsType.IceA) return iceArrowPrefab;
         if (specialType == SpecialArrowsType.TripleA) return tripleArrowPrefab;
+        if (specialType == SpecialArrowsType.ExplosionA) return explosiveArrowPrefab;
         
         return arrowPrefab;
     }

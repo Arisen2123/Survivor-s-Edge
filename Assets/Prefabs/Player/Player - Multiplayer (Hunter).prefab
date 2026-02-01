@@ -659,6 +659,7 @@ MonoBehaviour:
   fireArrowsHolder: {fileID: 0}
   IceArrowsHolder: {fileID: 0}
   TripleArrowsHolder: {fileID: 0}
+  ExplodingArrowsHolder: {fileID: 0}
   arrowType: 1
   SpecialArrowsNumber: 0
   arrowPrefab: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
@@ -666,6 +667,7 @@ MonoBehaviour:
   fireArrowPrefab: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
   iceArrowPrefab: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
   tripleArrowPrefab: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+  explosiveArrowPrefab: {fileID: -8520914561811805111, guid: 783b4b53a37cf56469a3e54825c6e999, type: 3}
 --- !u!114 &1997257633408810430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1082,7 +1084,7 @@ MonoBehaviour:
   m_ShadowGroup: 0
   m_Priority: 0
   m_ComponentVersion: 5
-  m_HasRenderer: 0
+  m_HasRenderer: 1
   m_UseRendererSilhouette: 1
   m_CastsShadows: 1
   m_SelfShadows: 0
@@ -1103,17 +1105,17 @@ MonoBehaviour:
     m_Mesh: {fileID: 0}
     m_LocalBounds:
       m_Center: {x: 0, y: 0, z: 0}
-      m_Extent: {x: 0.4287567, y: 0.5537567, z: 0}
+      m_Extent: {x: 0.16874695, y: 0.29374695, z: 0}
     m_EdgeProcessing: 1
     m_TrimEdge: 0.3
     m_FlipX: 0
     m_FlipY: 0
     m_InitialTrim: 0.04
   m_CastingOption: 1
-  m_PreviousTrimEdge: 0
-  m_PreviousEdgeProcessing: -1
-  m_PreviousShadowCastingSource: -1
-  m_PreviousShadowShape2DSource: {fileID: 0}
+  m_PreviousTrimEdge: 0.3
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 2
+  m_PreviousShadowShape2DSource: {fileID: 98666015875982712}
   references:
     version: 2
     RefIds:

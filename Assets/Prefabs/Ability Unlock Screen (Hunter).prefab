@@ -524,7 +524,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockSlot
   unlockMask: {fileID: 0}
-  ability: {fileID: 0}
+  ability: {fileID: 11400000, guid: b03233eca47b64442a68549d5400876d, type: 2}
   mageAbilities: {fileID: 11400000, guid: 24f7729adc8a44746a35295f6ba05d93, type: 2}
   hunterAbilities: {fileID: 11400000, guid: 61a13b1f1701c9a44be01a0dfc15df1a, type: 2}
 --- !u!114 &8073629160579613384
@@ -551,7 +551,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa29a03adf4ed3e47b150a76a3bf7d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockAbility
-  previousSlots: []
+  previousSlots:
+  - {fileID: 7342799564541063882}
 --- !u!1 &4053288495951518554
 GameObject:
   m_ObjectHideFlags: 0
