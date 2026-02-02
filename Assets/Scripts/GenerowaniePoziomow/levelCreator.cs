@@ -181,7 +181,7 @@ public class levelCreator : NetworkBehaviour
             while (numberOfSample > 0)
             {
                 Vector3 point = SpawnPoint.position;
-                Vector3 random = Random.insideUnitCircle * (19f/2)*math.pow(2, 0.5f);
+                Vector3 random = Random.insideUnitCircle * (19f/2); //*math.pow(2, 0.5f)
                 point += random; 
                 
                 if (Physics2D.OverlapPoint(point, InitEnvironment.groundLayer) && 

@@ -246,6 +246,9 @@ GameObject:
   - component: {fileID: 156722671777614937}
   - component: {fileID: 4036814160812475497}
   - component: {fileID: 2725545161511031516}
+  - component: {fileID: -7619169114647142288}
+  - component: {fileID: 32319927643532558}
+  - component: {fileID: 1722443852628764567}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -553,7 +556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 693602864
+  GlobalObjectIdHash: 3496407493
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -1041,7 +1044,136 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   nicknameText: {fileID: 8965959320729430627}
   Nickname:
-    m_InternalValue: 
+    m_InternalValue:
+      utf8LengthInBytes: 6
+      bytes:
+        offset0000:
+          byte0000: 80
+          byte0001: 108
+          byte0002: 97
+          byte0003: 121
+          byte0004: 101
+          byte0005: 114
+          byte0006: 0
+          byte0007: 0
+          byte0008: 0
+          byte0009: 0
+          byte0010: 0
+          byte0011: 0
+          byte0012: 0
+          byte0013: 0
+          byte0014: 0
+          byte0015: 0
+        byte0016: 0
+        byte0017: 0
+        byte0018: 0
+        byte0019: 0
+        byte0020: 0
+        byte0021: 0
+        byte0022: 0
+        byte0023: 0
+        byte0024: 0
+        byte0025: 0
+        byte0026: 0
+        byte0027: 0
+        byte0028: 0
+        byte0029: 0
+--- !u!114 &-7619169114647142288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 0
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000003dc99193f5a4d9177a9b4d0e5c8021a0dfdebb9896500f1
+  m_ShapePath:
+  - {x: -0.5, y: -0.59375, z: 0}
+  - {x: -0.5, y: 0.59375, z: 0}
+  - {x: 0.5, y: 0.59375, z: 0}
+  - {x: 0.5, y: -0.59375, z: 0}
+  m_ShapePathHash: 0
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 7859782110808886697}
+  m_ShadowShape2DProvider:
+    rid: 526509463634706520
+  m_ShadowCastingSource: 2
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.44999695, y: 0.54374695, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.3
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.05
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0
+  m_PreviousEdgeProcessing: -1
+  m_PreviousShadowCastingSource: -1
+  m_PreviousShadowShape2DSource: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 526509463634706520
+      type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
+--- !u!114 &32319927643532558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36d209afa0bbe5a478fe71d8e6f08219, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkPlayerRespawn
+  ShowTopMostFoldoutHeaderGroup: 1
+  respawnDelay: 20
+  respawnPoint: {fileID: 0}
+  respawnPointTag: PlayerSpawn
+  vitLossOnDeath: 1
+  strLossOnDeath: 1
+  dexLossOnDeath: 1
+  intLossOnDeath: 1
+  disableWhenDead:
+  - {fileID: -7619169114647142288}
+  - {fileID: 3690465964899527696}
+  collidersToDisable:
+  - {fileID: 342907705541115497}
+  - {fileID: 7870428680440812921}
+  renderersToDisable:
+  - {fileID: 7859782110808886697}
+  IsAlive:
+    m_InternalValue: 1
+--- !u!114 &1722443852628764567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a35997b2531d89f498fe1e1768947a4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiplayerSpectatorCamera
+  cam: {fileID: 0}
 --- !u!1 &3848606217664100795
 GameObject:
   m_ObjectHideFlags: 0

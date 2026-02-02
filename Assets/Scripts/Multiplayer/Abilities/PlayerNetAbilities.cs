@@ -207,6 +207,9 @@ public class PlayerNetAbilities : NetworkBehaviour
     [ServerRpc]
     private void CastSlotServerRpc(int slotIndex, ServerRpcParams rpcParams = default)
     {
+        var life = GetComponent<NetworkPlayerRespawn>();
+        if (life != null && !life.IsAlive.Value) return;
+        
         if (slotIndex < 0 || slotIndex >= SlotCount) return;
         if (abilityDb == null) return;
         

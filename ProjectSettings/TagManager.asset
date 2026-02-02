@@ -20,6 +20,7 @@ TagManager:
   - FireHolder
   - EnemySpawn
   - EnemySpawnMelee
+  - BossUI
   layers:
   - Default
   - TransparentFX

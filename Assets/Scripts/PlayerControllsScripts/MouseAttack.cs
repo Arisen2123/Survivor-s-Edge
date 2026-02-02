@@ -26,13 +26,11 @@ public class MouseAttack : MonoBehaviour
     
     void Update()
     {
+        
         if (IsNgoRunning)
         {
-            // var no = GetComponent<NetworkObject>();
-            // if (no != null && !no.IsOwner)
-            // {
-            //     return;
-            // }
+            var respawn = GetComponent<NetworkPlayerRespawn>();
+            if (respawn != null && !respawn.IsAlive.Value) return;
             
             var po = NetworkManager.Singleton?.LocalClient?.PlayerObject;
             if (po == null) return;

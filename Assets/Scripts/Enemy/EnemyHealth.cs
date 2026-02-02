@@ -2,6 +2,7 @@ using UnityEngine;
 using IDamageable = InterfaceDamageable.IDamageable;
 using UnityEngine.UI;
 using System.Collections;
+using NUnit.Framework;
 using Unity.Netcode;
 
 public class EnemyHealth : NetworkBehaviour, IDamageable
@@ -74,6 +75,17 @@ public class EnemyHealth : NetworkBehaviour, IDamageable
             {
                 Die();
                 damageSource?.ServerAwardXp(expWorth);
+                
+                if (damageSource != null)
+                {
+                    damageSource.NetStats.CollectedXP.Value += expWorth;
+                    damageSource.NetStats.EnemiesKilled.Value++;
+                }
+                else
+                {
+                    Debug.Log("No player object found to set summary");
+                }
+                
             }
             return;
         }
