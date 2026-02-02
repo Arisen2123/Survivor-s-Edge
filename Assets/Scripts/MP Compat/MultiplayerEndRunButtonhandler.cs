@@ -13,12 +13,12 @@ public class MultiplayerEndRunButtonhandler : MonoBehaviour
 
     private void Awake()
     {
-        if (IsNgoRunning)
+        
+        if (IsNgoRunning && GetComponent<EndRunUI>().isDefeat)
         {
             backToMenuButton.gameObject.SetActive(false);
             continueButton.gameObject.SetActive(false);
             closeButton.gameObject.SetActive(true);
-            
         }
         else
         {
@@ -27,5 +27,12 @@ public class MultiplayerEndRunButtonhandler : MonoBehaviour
             closeButton.gameObject.SetActive(false);
         }
         
+    }
+    
+    private void ChangeColors(Image image, int alpha)
+    {
+        Color c = image.color;
+        c.a = alpha/255f;
+        image.color = c;
     }
 }

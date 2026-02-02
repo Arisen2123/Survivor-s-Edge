@@ -247,10 +247,7 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
             // raidSceneName = "StartingLocation";
         }
         else
-            raidSceneName = sceneName + " 3";
-        
-        Debug.Log($"Loading raid scene from {sceneName} to {raidSceneName}");
-        
+            raidSceneName = sceneName + " 1";
         
         NetworkManager.SceneManager.LoadScene(
             raidSceneName,
