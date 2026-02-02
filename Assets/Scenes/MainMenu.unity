@@ -18472,6 +18472,18 @@ PrefabInstance:
       propertyPath: portInputHost
       value: 
       objectReference: {fileID: 1265257886}
+    - target: {fileID: 3388577444243171291, guid: 1a6ebb88eed98154381ba59fa7dc2074, type: 3}
+      propertyPath: wallLayer.m_Bits
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 3388577444243171291, guid: 1a6ebb88eed98154381ba59fa7dc2074, type: 3}
+      propertyPath: groundLayer.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 3388577444243171291, guid: 1a6ebb88eed98154381ba59fa7dc2074, type: 3}
+      propertyPath: playerLayer.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7822362272761178158, guid: 1a6ebb88eed98154381ba59fa7dc2074, type: 3}
       propertyPath: m_LocalPosition.x
       value: 989.7074

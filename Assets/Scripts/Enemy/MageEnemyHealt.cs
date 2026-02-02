@@ -67,6 +67,16 @@ public class MageEnemyHealt : NetworkBehaviour, IDamageable
             {
                 Die();
                 damageSource?.ServerAwardXp(expWorth);
+                
+                if (damageSource != null)
+                {
+                    damageSource.NetStats.CollectedXP.Value += expWorth;
+                    damageSource.NetStats.EnemiesKilled.Value++;
+                }
+                else
+                {
+                    Debug.Log("No player object found to set summary");
+                }
             }
             return;
         }

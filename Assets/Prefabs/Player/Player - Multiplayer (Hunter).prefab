@@ -253,6 +253,8 @@ GameObject:
   - component: {fileID: -8305823028896332300}
   - component: {fileID: 955862525174841689}
   - component: {fileID: -8730518436759826485}
+  - component: {fileID: -7315349754657640077}
+  - component: {fileID: -7690889873196382741}
   m_Layer: 10
   m_Name: Player - Multiplayer (Hunter)
   m_TagString: Hunter
@@ -1122,6 +1124,49 @@ MonoBehaviour:
     - rid: 526509463634706521
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
+--- !u!114 &-7315349754657640077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36d209afa0bbe5a478fe71d8e6f08219, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkPlayerRespawn
+  ShowTopMostFoldoutHeaderGroup: 1
+  respawnDelay: 20
+  respawnPoint: {fileID: 0}
+  respawnPointTag: PlayerSpawn
+  vitLossOnDeath: 1
+  strLossOnDeath: 1
+  dexLossOnDeath: 1
+  intLossOnDeath: 1
+  disableWhenDead:
+  - {fileID: -8730518436759826485}
+  - {fileID: 6889099065722528320}
+  collidersToDisable:
+  - {fileID: 342907705541115497, guid: 6f618b34c65c98d4195bd4cc4edd69d1, type: 3}
+  - {fileID: 7870428680440812921, guid: 6f618b34c65c98d4195bd4cc4edd69d1, type: 3}
+  renderersToDisable:
+  - {fileID: 7859782110808886697, guid: 6f618b34c65c98d4195bd4cc4edd69d1, type: 3}
+  IsAlive:
+    m_InternalValue: 1
+--- !u!114 &-7690889873196382741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a35997b2531d89f498fe1e1768947a4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiplayerSpectatorCamera
+  cam: {fileID: 0}
 --- !u!1 &5604681068485621196
 GameObject:
   m_ObjectHideFlags: 0

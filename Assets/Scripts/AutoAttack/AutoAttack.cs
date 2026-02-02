@@ -36,6 +36,9 @@ public class AutoAttack : NetworkBehaviour
     
     void Update()
     {
+        var respawn = GetComponent<NetworkPlayerRespawn>();
+        if (respawn != null && !respawn.IsAlive.Value) return;
+        
         if (IsNgoRunning && !IsOwner)
             return;
         Vector3 origin = IsNgoRunning
@@ -60,8 +63,6 @@ public class AutoAttack : NetworkBehaviour
         }
         
         ProjectileControl.target = target;
-        
-        Debug.Log($"After SetBool: {anim.GetBool("isAttack")}  anim:{anim.GetInstanceID()} go:{anim.gameObject.name}");
         
         if (anim.GetBool("isAttack") == false && anim.GetBool("isMoving") == false && cooldownTimer > coolDownAttack)
         {

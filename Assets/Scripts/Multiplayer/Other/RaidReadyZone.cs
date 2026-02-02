@@ -11,9 +11,6 @@ public sealed class RaidReadyZone : NetworkBehaviour
     [SerializeField] private string raidSceneName = "SampleScene";
     [SerializeField] private float countdownDuration = 10f;
     
-    [SerializeField] private bool isPortal;
-    public List<GameObject> SpriteOnPortal;
-    
     [SerializeField] private TMP_Text countdownText;
 
     public NetworkVariable<float> TimeRemaining = new(
@@ -35,7 +32,6 @@ public sealed class RaidReadyZone : NetworkBehaviour
 
     public NetworkVariable<bool> countdownActive = new();
     
-    // private bool _countdownActive;
     private bool _raidLoading;
     
     private Coroutine _raidLoadingRoutine;
@@ -53,12 +49,6 @@ public sealed class RaidReadyZone : NetworkBehaviour
                     break;
                 }
             }
-        }
-
-        if (SpriteOnPortal == null || SpriteOnPortal.Any(s => s == null))
-        {
-            var spHandler = GetComponent<NextLevel>();
-            if (spHandler != null) SpriteOnPortal = spHandler.SpriteOnPortal;
         }
     }
 
@@ -80,12 +70,6 @@ public sealed class RaidReadyZone : NetworkBehaviour
 
         if (TotalPlayers.Value > 0 && ReadyCount.Value == TotalPlayers.Value)
         {
-            if (isPortal)
-            {
-                if (_raidLoadingRoutine == null) StartCoroutine(HandlePortalVisuals());
-                else return;
-            }
-            
             StartRaidLoad();
             return;
         }
@@ -166,8 +150,6 @@ public sealed class RaidReadyZone : NetworkBehaviour
             countdownText.gameObject.SetActive(true);
             countdownText.text = $"Next raid starts in: {TimeRemaining.Value:0.0}s \n" +
                                  $"Players ready: {ReadyCount.Value} / {TotalPlayers.Value}";
-
-            if (isPortal && TimeRemaining.Value <= 3f) _raidLoadingRoutine = StartCoroutine(HandlePortalVisuals());
         }
         else
         {
@@ -175,14 +157,4 @@ public sealed class RaidReadyZone : NetworkBehaviour
         }
     }
 
-    private IEnumerator HandlePortalVisuals()
-    {
-        foreach (var runes in SpriteOnPortal)
-        {
-            runes.SetActive(true);
-            yield return new WaitForSeconds(0.75f);
-        }
-        
-        if (IsServer) StartRaidLoad();
-    }
 }
