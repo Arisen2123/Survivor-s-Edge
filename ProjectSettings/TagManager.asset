@@ -36,7 +36,7 @@ TagManager:
   - Player
   - EnemyArrow
   - MapIcon
-  - 
+  - PoisonCircle
   - 
   - 
   - 
@@ -64,6 +64,9 @@ TagManager:
     locked: 0
   - name: ground
     uniqueID: 2437765695
+    locked: 0
+  - name: PoisonCircle
+    uniqueID: 2089241845
     locked: 0
   - name: walls
     uniqueID: 3501500791
