@@ -26,6 +26,7 @@ public class MagicalProjectile : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
+        boxCollider.enabled = false;
         gameObject.GetComponent<Animator>().SetTrigger("Hit");
         transform.position = other.contacts[0].point;
         moving = false;
