@@ -18,9 +18,20 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
     public NetworkVariable<float> NetMaxHealth = new(value: 50f, writePerm: NetworkVariableWritePermission.Server);
     private GameObject BossUIbar;
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
+    private NetworkVariable<bool> IsBossAlive = new(
+        true,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
 
     private void Awake()
     {
+        GameObject uiHpBar = GameObject.FindWithTag("BossUI");
+        if (uiHpBar != null)
+        {
+            HpBar = uiHpBar.GetComponent<Image>();
+            BossUIbar = uiHpBar.transform.parent.gameObject;
+        }
         //if (expWorth <= 0) expWorth = gameObject.GetComponent<MageEnemyFSM>().expWorth;
         
         currentHealth = maxHealth;
@@ -30,15 +41,6 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
         if (!IsNgoRunning) RefreshBar(currentHealth, maxHealth);
     }
     
-    void Start()
-    {
-        GameObject uiHpBar = GameObject.FindWithTag("BossUI");
-        if (uiHpBar != null)
-        {
-            HpBar = uiHpBar.GetComponent<Image>();
-            BossUIbar = uiHpBar.transform.parent.gameObject;
-        }
-    }
     
     public override void OnNetworkSpawn()
     {
@@ -50,6 +52,8 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
         NetHealth.OnValueChanged += OnHealthChanged;
         NetMaxHealth.OnValueChanged += OnMaxHealthChanged;
 
+        IsBossAlive.OnValueChanged += OnStatusChanged;
+
         RefreshBar(NetHealth.Value, NetMaxHealth.Value);
     }
 
@@ -57,6 +61,13 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
     {
         NetHealth.OnValueChanged -= OnHealthChanged;
         NetMaxHealth.OnValueChanged -= OnMaxHealthChanged;
+        
+        IsBossAlive.OnValueChanged -= OnStatusChanged;
+    }
+    
+    private void OnStatusChanged(bool oldV, bool newV)
+    {
+        BossUIbar.SetActive(newV);
     }
 
     public void TakeHit(AttackStats.AttackData attack, ProjectileDamageSource damageSource)
@@ -115,18 +126,46 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
            
         anim.SetTrigger("isDead");
         //anim.SetBool("CanAttack", false);
+        if (IsServer) IsBossAlive.Value = false;
     }
 
     public void BossDisable()
     {
-        Destroy(gameObject);
-        BossUIbar.SetActive(false);
+        DespawnOrDestroy();
+        if (IsServer) DisableBossHPBarClientRpc();
     }
     
     public void ActivePortal()
     {
-        GameObject portal = GameObject.FindWithTag("NextLevelPortal");
-        portal.GetComponent<NextLevel>().NextLevelActivePortal();
+        if (!IsNgoRunning)
+        {
+            GameObject portal = GameObject.FindWithTag("NextLevelPortal");
+            portal.GetComponent<NextLevel>().NextLevelActivePortal();
+        }
+        else
+        {
+            GameObject portal = GameObject.FindWithTag("NextLevelPortal");
+            portal.GetComponent<PortalHandlerMultiplayer>().ActivatePortal();
+        }
+    }
+    
+    private void DespawnOrDestroy()
+    {
+        if (IsNgoRunning)
+        {
+            gameObject.GetComponent<NetDispawnOnHit>().Despawn();
+        }
+        else
+        {
+            Destroy(gameObject);
+            BossUIbar.SetActive(false);
+        }
+    }
+
+    [ClientRpc]
+    private void DisableBossHPBarClientRpc()
+    {
+        BossUIbar.SetActive(false);
     }
 
     private void OnHealthChanged(float oldV, float newV) => RefreshBar(newV, NetMaxHealth.Value);

@@ -50,6 +50,7 @@ public class RatBossFSM : NetworkBehaviour
 
     private IEnumerator SpawnCircle()
     {
+        if (PoisonCircle == null) yield break;
         for (int i = 0; i < 3; i++)
         {
             GameObject PoisonCirleInstance = Instantiate(PoisonCircle, transform.position, Quaternion.identity);

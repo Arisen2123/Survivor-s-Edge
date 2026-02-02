@@ -37,7 +37,6 @@ public class NextLevel : MonoBehaviour
         if (other.gameObject.layer != PlayerLayer) return;
         
         bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
-        Debug.Log(ngoRunning);
         if (!ngoRunning && isActivePortal)
         { 
             LevelCountDown = StartCoroutine(NextLevelCountDown());
@@ -47,7 +46,9 @@ public class NextLevel : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.gameObject.layer != PlayerLayer) return;
-        if(isActivePortal)
+        
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        if(!ngoRunning && isActivePortal)
             StopCoroutine(LevelCountDown);
         foreach (var runes in SpriteOnPortal)
         {

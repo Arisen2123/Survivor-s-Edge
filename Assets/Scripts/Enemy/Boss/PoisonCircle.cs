@@ -1,4 +1,5 @@
 using System;
+using Unity.Netcode;
 using UnityEngine;
 
 public class PoisonCircle : MonoBehaviour
@@ -17,6 +18,8 @@ public class PoisonCircle : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening && !NetworkManager.Singleton.IsServer) return;
+        
         angle += speed * Time.fixedDeltaTime;
         angle %= (Mathf.PI * 2);
         

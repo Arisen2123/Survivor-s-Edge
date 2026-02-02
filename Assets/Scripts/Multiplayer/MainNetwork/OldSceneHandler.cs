@@ -1,17 +1,22 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class OldSceneHandler : NetworkBehaviour
 {
-    private void Awake()
+    // public override void OnNetworkSpawn()
+    // {
+    //     NetworkManager.SceneManager.OnLoadEventCompleted += OnLoadCompleted;
+    // }
+    //
+    // public override void OnNetworkDespawn()
+    // {
+    //     NetworkManager.SceneManager.OnLoadEventCompleted -= OnLoadCompleted;
+    // }
+    private void OnLoadCompleted(string sceneName, LoadSceneMode mode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
     {
-        HandleOldScene();
-    }
-    
-    private void HandleOldScene()
-    {
-        string sceneName = SceneManager.GetActiveScene().name;
+        // string sceneName = SceneManager.GetActiveScene().name;
         string sceneToUnload = sceneName;
 
         if (sceneName.Contains("1"))

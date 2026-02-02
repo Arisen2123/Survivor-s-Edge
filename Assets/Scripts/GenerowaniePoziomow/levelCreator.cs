@@ -173,11 +173,12 @@ public class levelCreator : NetworkBehaviour
             return;
         }
         
-        Debug.Log("All players loaded");
+        Debug.Log("All players loaded, starting spawn sequence");
         
         foreach (var player in players)
         {
-            int numberOfSample = 50;
+            Debug.Log(player.ClientId);
+            int numberOfSample = 150;
             while (numberOfSample > 0)
             {
                 Vector3 point = SpawnPoint.position;
@@ -190,7 +191,7 @@ public class levelCreator : NetworkBehaviour
                 {
                     var po = player.PlayerObject;
                     po.GetComponent<NetworkTransform>().Teleport(point, po.transform.rotation, po.transform.lossyScale);
-                    
+                    Debug.Log($"Spawned {po.gameObject.name}");
                     break;
                 }
                 
