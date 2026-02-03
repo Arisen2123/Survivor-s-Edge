@@ -4,18 +4,18 @@ using UnityEngine;
 public class HealAbility : Ability
 {
     public int healAmount;
-    private float intelligenceBonus;
+    private int intelligenceBonus;
 
     public override void Activate(GameObject parent)
     {
         var stats = parent.GetComponent<PlayerStatsFacade>();
         if (IsMultiplayer())
         {
-            intelligenceBonus = (float)stats.netStats.Intelligence.Value / 100;
+            intelligenceBonus = healAmount * (stats.netStats.Intelligence.Value / 5);
         }
         else
         {
-            intelligenceBonus = (float)spStats.baseInt / 100;
+            intelligenceBonus = healAmount * (spStats.baseInt / 5);
         }
         
         stats.Heal(healAmount + intelligenceBonus);
