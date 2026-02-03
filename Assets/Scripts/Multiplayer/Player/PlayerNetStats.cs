@@ -58,9 +58,9 @@ public class PlayerNetStats : NetworkBehaviour
         Mana.Value = MaxMana.Value;
 
         Level.Value = 1;
-        MaxExperience.Value = 100;
+        MaxExperience.Value = 150;
         
-        AbilityPoints.Value = 20;
+        AbilityPoints.Value = 6;
         
         CollectedXP.Value = 0;
         EnemiesKilled.Value = 0;
@@ -132,7 +132,7 @@ public class PlayerNetStats : NetworkBehaviour
             Experience.Value -= MaxExperience.Value;
             Level.Value += 1;
             AbilityPoints.Value += 1;
-            MaxExperience.Value = Mathf.RoundToInt(MaxExperience.Value * 1.2f);
+            MaxExperience.Value = Mathf.RoundToInt(MaxExperience.Value * 1.3f);
         }
     }
     
