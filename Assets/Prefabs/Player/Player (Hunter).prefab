@@ -487,11 +487,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
   ShowTopMostFoldoutHeaderGroup: 1
-  manaRegenRate: 0.6
+  manaRegenRate: 1
   healthRegenRate: 1.2
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
-  regenerationCooldown: 1
+  regenerationCooldown: 4
   stats: {fileID: 6416163952128360675}
 --- !u!114 &6416163952128360675
 MonoBehaviour:
