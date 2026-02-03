@@ -22,6 +22,8 @@ public class InitiatingLevelObjects : MonoBehaviour
     private int RoomSize;
     public Transform Lights;
 
+    [HideInInspector] public Vector3 RoomportalPosition;
+
     public void Init()
     {
         RoomSize = GetComponent<RoomsLevelGenerator>().roomSize;
@@ -35,13 +37,15 @@ public class InitiatingLevelObjects : MonoBehaviour
         float balistaChangeInRoom = 0.6f;
         foreach (var room in RoomsCenter)
         {
-            if (UnityEngine.Random.value <= balistaChangeInRoom)
+            Vector3 roomWorldPos = room + tileMap.transform.position;
+            bool isPortalRoom = Vector3.Distance(roomWorldPos, RoomportalPosition) < 1.5f;
+            if (UnityEngine.Random.value <= balistaChangeInRoom && !isPortalRoom)
                 BalistaPosition(room, RoomSize);
             if (EnvironmentElementsPosition.Count < 0)
                 continue;
-            foreach (var y in EnvironmentElementsPosition)
+            foreach (var envElementPos in EnvironmentElementsPosition)
             {
-                Instantiate(Balista, y, Quaternion.identity);
+                Instantiate(Balista, envElementPos, Quaternion.identity);
             }
 
             EnvironmentElementsPosition.Clear();
@@ -140,6 +144,7 @@ public class InitiatingLevelObjects : MonoBehaviour
                 {
                     newMaxDistance = distance;
                     portalPosition = room;
+                    RoomportalPosition = portalPosition;
                 }
             }
         }
