@@ -16,7 +16,7 @@ MonoBehaviour:
   name: Barrier
   icon: {fileID: 3354812652992376534, guid: a99f2bbebbca9df45ab50edd6d571e9e, type: 3}
   description: Creates a shield that absorbs some damage
-  cooldownTime: 5
+  cooldownTime: 40
   activeTime: 0
   remainingActiveTime: 0
   manaCost: 20

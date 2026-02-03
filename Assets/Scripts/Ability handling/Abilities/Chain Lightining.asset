@@ -16,7 +16,7 @@ MonoBehaviour:
   name: Chain Lightning
   icon: {fileID: 21300000, guid: d2400aac8599a624cb7fd46a605db28f, type: 3}
   description: Creates a lightning that jumps to the nearest enemy. Up to 3 targets.
-  cooldownTime: 3
+  cooldownTime: 5
   activeTime: 0
   remainingActiveTime: 0
   manaCost: 15
