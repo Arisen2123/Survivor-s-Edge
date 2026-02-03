@@ -84,7 +84,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 8005455940289643746, guid: 6d0ce7d6aef34d8409cc416b510af533, type: 3}
   m_Color: {r: 0.9669811, g: 0.9707362, b: 1, a: 1}
@@ -160,7 +160,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4577d2afb42f8df40b138b43b1c0a1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPoisonDamage
-  baseDamage: 1
+  baseDamage: 4
   effects: 3
   DamageTypeScale: 0
 --- !u!114 &4761706542062724370
@@ -175,7 +175,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 501898884
+  GlobalObjectIdHash: 2120686495
   InScenePlacedSourceGlobalObjectIdHash: 1206979617
   DeferredDespawnTick: 0
   Ownership: 1

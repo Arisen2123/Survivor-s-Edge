@@ -77,7 +77,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 0, b: 0.5330343, a: 1}
@@ -286,7 +286,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 2847894867104497665, guid: 74d8d92e9e1ebca4b93152f83dc4ffc6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -445,7 +445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MageEnemyFSM
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 0
+  expWorth: 10
   currentState: 0
   previousState: 0
   agent: {fileID: 5757327336127607940}
@@ -528,8 +528,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MageEnemyHealt
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 200
-  maxHealth: 50
+  expWorth: 10
+  maxHealth: 60
   currentHealth: 0
   HpBar: {fileID: 698616227135019815}
   SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}

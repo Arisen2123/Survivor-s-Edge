@@ -49,6 +49,7 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
     {
         if (IsServer)
         {
+            NetMaxHealth.Value *= NetworkManager.Singleton.ConnectedClients.Count; 
             NetHealth.Value = NetMaxHealth.Value;
         }
 

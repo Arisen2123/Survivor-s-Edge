@@ -256,7 +256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4577d2afb42f8df40b138b43b1c0a1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPoisonDamage
-  baseDamage: 5
+  baseDamage: 8
   effects: 3
   DamageTypeScale: 0
 --- !u!114 &9158041396294989225
@@ -285,7 +285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 194804807
+  GlobalObjectIdHash: 1019823150
   InScenePlacedSourceGlobalObjectIdHash: 2298672946
   DeferredDespawnTick: 0
   Ownership: 1
@@ -391,3 +391,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
+  spStats: {fileID: 0}

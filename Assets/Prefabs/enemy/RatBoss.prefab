@@ -229,15 +229,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RatBossHealth
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 0
-  maxHealth: 50
+  expWorth: 100
+  maxHealth: 200
   currentHealth: 0
   HpBar: {fileID: 0}
   SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}
   NetHealth:
     m_InternalValue: 0
   NetMaxHealth:
-    m_InternalValue: 50
+    m_InternalValue: 200
 --- !u!114 &2614217439939851366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -469,6 +469,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebc5c9dacaeb35c47a33add130af6133, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RatBossDamage
-  baseDamage: 10
+  baseDamage: 50
   effects: 0
   DamageTypeScale: 0

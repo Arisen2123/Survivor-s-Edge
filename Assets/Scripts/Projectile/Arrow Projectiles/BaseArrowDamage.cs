@@ -77,7 +77,8 @@ public class BaseArrowDamage : MonoBehaviour
                 damageScale = 1;
                 break;
         }
-        return baseDamage + (baseDamage * damageScale)/5;
+        //return baseDamage + (baseDamage * damageScale)/5;
+        return baseDamage * ((100 + damageScale * 20) / 100);
     }
 
     private bool isCriticalHit()
