@@ -493,7 +493,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 2847894867104497665, guid: fb8850ffd27ea01418c370460241cb40, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -746,6 +746,10 @@ MonoBehaviour:
   Intelligence:
     m_InternalValue: 0
   CriticalChance:
+    m_InternalValue: 0
+  CollectedXP:
+    m_InternalValue: 0
+  EnemiesKilled:
     m_InternalValue: 0
   Initialized:
     m_InternalValue: 0
@@ -1008,6 +1012,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &-8305823028896332300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1347,7 +1352,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0.002629757, g: 1, b: 0, a: 1}
