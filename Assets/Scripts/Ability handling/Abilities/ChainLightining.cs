@@ -10,8 +10,11 @@ public class ChainLightining : Ability
     public int maxJumps = 2;
     public LayerMask enemyLayer;
     public LayerMask wallLayer;
-    public int damage;
+    public int baseDamage;
     public AttackStats.AttackEffectType effects;
+    public AttackStats.DamageType DamageTypeScale;
+
+    private PlayerNetStats netStats;
 
     private Coroutine chainCoroutine;
 
@@ -28,17 +31,58 @@ public class ChainLightining : Ability
         parent.GetComponent<MonoBehaviour>().StartCoroutine(ChainLightningRoutine(parent.transform));
     }
     
+    private int DamageCalculation(int multiplier)
+    {
+        int damageScale = 0;
+        if (IsMultiplayer())
+        {
+            switch (DamageTypeScale)
+            {
+                case AttackStats.DamageType.Inteligent:
+                    if (netStats != null) damageScale = netStats.Intelligence.Value;
+                    break;
+                case AttackStats.DamageType.Dexterity:
+                    if (netStats != null) damageScale = netStats.Agility.Value;
+                    break;
+                default:
+                    damageScale = 1;
+                    break;
+            }
+            if (netStats == null) damageScale = 1;
+        }
+        else
+        {
+            switch (DamageTypeScale)
+            {
+                case AttackStats.DamageType.Inteligent:
+                    if (netStats != null) damageScale = spStats.baseInt;
+                    break;
+                case AttackStats.DamageType.Dexterity:
+                    if (netStats != null) damageScale = spStats.baseDex;
+                    break;
+                default:
+                    damageScale = 1;
+                    break;
+            }
+            if (spStats == null) damageScale = 1;
+        }
+        
+        return baseDamage + ((baseDamage * damageScale) / 5) * multiplier;
+    }
+    
     public AttackStats.AttackData MagicalDamage(int multiplier)
     {
         return new AttackStats.AttackData()
         {
-            damage = damage * multiplier,
-            effects = effects
+            damage = DamageCalculation(multiplier),
+            effects = effects,
+            DamageTypeScale = DamageTypeScale
         };
     }
 
     private IEnumerator ChainLightningRoutine(Transform caster)
     {
+        netStats = caster.GetComponent<PlayerNetStats>();
         
         Transform initialTarget = FindNearestTarget(caster.position, null);
 
@@ -140,10 +184,5 @@ public class ChainLightining : Ability
     {
         RaycastHit2D hit = Physics2D.Linecast(start, end, wallLayer);
         return hit.collider == null;
-    }
-
-    private void ApplyDamage(GameObject target)
-    {
-        
     }
 }
