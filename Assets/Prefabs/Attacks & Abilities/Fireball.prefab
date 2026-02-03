@@ -333,7 +333,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99c508b8f62e6554abc43f04786f4b0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::basicMagicalDamage
-  baseDamage: 20
+  baseDamage: 15
   critMultiplier: 1.5
   effects: 2
   DamageTypeScale: 0

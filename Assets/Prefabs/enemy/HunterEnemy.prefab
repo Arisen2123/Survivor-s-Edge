@@ -319,7 +319,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1253603949
+  GlobalObjectIdHash: 690343563
   InScenePlacedSourceGlobalObjectIdHash: 690343563
   DeferredDespawnTick: 0
   Ownership: 1
@@ -345,7 +345,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HunterEnemyFSM
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 0
+  expWorth: 20
   currentState: 0
   agent: {fileID: 176798770727442952}
   anim: {fileID: 2940903917133286360}
@@ -530,7 +530,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HunterEnemyHealth
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 10
+  expWorth: 20
   maxHealth: 75
   currentHealth: 0
   HpBar: {fileID: 8173524209911066947}

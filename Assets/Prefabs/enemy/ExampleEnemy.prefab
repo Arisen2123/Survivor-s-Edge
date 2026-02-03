@@ -254,7 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyFSM
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 0
+  expWorth: 5
   currentState: 0
   agent: {fileID: 176798770727442952}
   anim: {fileID: 2940903917133286360}

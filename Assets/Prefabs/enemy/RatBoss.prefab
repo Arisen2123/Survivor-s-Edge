@@ -442,7 +442,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RatBossFSM
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 20
+  expWorth: 100
   currentState: 0
   agent: {fileID: 0}
   anim: {fileID: 0}
