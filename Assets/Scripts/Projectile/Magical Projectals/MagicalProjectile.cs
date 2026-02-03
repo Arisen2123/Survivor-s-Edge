@@ -8,7 +8,7 @@ public class MagicalProjectile : MonoBehaviour
     public Vector3 target;
     public Vector3 start;
     private CapsuleCollider2D boxCollider;
-    private Vector3 direction;
+    [HideInInspector] public Vector3 direction;
 
     public bool moving = true;
 

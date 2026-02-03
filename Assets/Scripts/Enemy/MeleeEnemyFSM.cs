@@ -165,6 +165,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
     
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (currentState == EnemyState.isDefeat) return;
         if (other.GetComponent<Player>() != null)
         {
             agent.ResetPath();
@@ -174,6 +175,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
     }
     private void OnTriggerStay2D(Collider2D other)
     {
+        if (currentState == EnemyState.isDefeat) return;
         if (other.GetComponent<Player>() != null)
         {
             EnemyAnimController(playerTrack.position);
@@ -245,6 +247,11 @@ public class MeleeEnemyFSM : NetworkBehaviour
     {
         if (capsuleCollider.enabled)
             capsuleCollider.enabled = false;
+        if (agent.enabled)
+        {
+            agent.isStopped = true;
+            agent.enabled = false; 
+        }
     }
 
     IEnumerator AttackCooldown()

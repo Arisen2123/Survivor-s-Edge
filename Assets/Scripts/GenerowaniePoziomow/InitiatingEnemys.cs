@@ -67,8 +67,8 @@ public class InitiatingEnemys : MonoBehaviour
         {
             Vector3 point = PortalRoom;
             Vector3 random = UnityEngine.Random.insideUnitCircle * (roomSize/2);
-            point += random + tileMap.transform.position; 
-            if (Physics2D.OverlapPoint(point, groundLayer) && !Physics2D.OverlapCircle(point, 0.5f, wallLayer))
+            point += random; 
+            if (Physics2D.OverlapPoint(point, groundLayer) && !Physics2D.OverlapCircle(point, 2f, wallLayer))
             {
                 return point;
             }
@@ -96,5 +96,14 @@ public class InitiatingEnemys : MonoBehaviour
             NumberOfSample--;
         }
     }
+    
+    /*
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red; 
+        Vector3 pos = GetComponent<InitiatingLevelObjects>().RoomportalPosition;
+        Gizmos.DrawWireSphere(pos, (RoomSize / 2));
+    }
+    */
     
 }
