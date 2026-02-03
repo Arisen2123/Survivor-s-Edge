@@ -233,6 +233,7 @@ MonoBehaviour:
   maxHealth: 50
   currentHealth: 0
   HpBar: {fileID: 0}
+  SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}
   NetHealth:
     m_InternalValue: 0
   NetMaxHealth:

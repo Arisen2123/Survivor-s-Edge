@@ -13,9 +13,12 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
     private AttackEffects effects;
     public Image HpBar;
     private SpriteRenderer SR;
+    public GameSummary SinglePlayerGameSummary;
+    
     [Header("Multiplayer stats")]
     public NetworkVariable<float> NetHealth = new(writePerm: NetworkVariableWritePermission.Server);
     public NetworkVariable<float> NetMaxHealth = new(value: 50f, writePerm: NetworkVariableWritePermission.Server);
+    
     private GameObject BossUIbar;
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     
@@ -87,6 +90,16 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
             {
                 Die();
                 damageSource?.ServerAwardXp(expWorth);
+                
+                if (damageSource != null)
+                {
+                    damageSource.NetStats.CollectedXP.Value += expWorth;
+                    damageSource.NetStats.EnemiesKilled.Value++;
+                }
+                else
+                {
+                    Debug.Log("No player object found to set summary");
+                }
             }
             return;
         }
@@ -103,6 +116,9 @@ public class RatBossHealth : NetworkBehaviour, IDamageable
         {
             Die();
             GameObject.Find("Player").GetComponent<Player>().addExperience(expWorth);
+            
+            SinglePlayerGameSummary.CollectedExp += expWorth;
+            SinglePlayerGameSummary.defeatedEnemies += 1;
         }
     }
 
