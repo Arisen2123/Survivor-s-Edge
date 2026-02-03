@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
@@ -95,6 +96,7 @@ public class PauseMenuControls : MonoBehaviour
         }
 
         DisconnectReason.LocalUserInitiated = true;
+        
         if (NetworkManager.Singleton.IsHost)
         {
             StartCoroutine(HostReturnEveryoneToMenuThenShutdown());
@@ -113,14 +115,15 @@ public class PauseMenuControls : MonoBehaviour
 
         var nm = NetworkManager.Singleton;
         if (nm != null && nm.IsListening)
-        {
             nm.Shutdown();
+
+        float t = 0f;
+        while (nm != null && nm.IsListening && t < 2f)
+        {
+            t += Time.unscaledDeltaTime;
             yield return null;
         }
-
         NetworkCleanupUtility.DestroyNetworkPersistents();
-        yield return null;
-
         SceneManager.LoadScene(menuSceneName);
     }
     
@@ -129,15 +132,39 @@ public class PauseMenuControls : MonoBehaviour
         var nm = NetworkManager.Singleton;
         if (nm == null) yield break;
 
-        nm.SceneManager.LoadScene(menuSceneName, LoadSceneMode.Single);
+        // Tell all clients except host to load menu locally
+        var rpc = FindFirstObjectByType<SessionReturnToMenuRpc>(FindObjectsInactive.Exclude);
+        if (rpc != null && rpc.IsSpawned)
+        {
+            // Target everyone except host
+            var targets = new List<ulong>();
+            foreach (var id in nm.ConnectedClientsIds)
+                if (id != nm.LocalClientId) targets.Add(id);
+
+            var rpcParams = new ClientRpcParams
+            {
+                Send = new ClientRpcSendParams { TargetClientIds = targets }
+            };
+
+            rpc.ReturnToMenuClientRpc(rpcParams);
+        }
+
+        // Give the RPC a moment to flush out before shutting down transport
+        yield return null;
+        yield return null;
         
-        yield return new WaitForSecondsRealtime(0.5f);
-
         nm.Shutdown();
+        
+        float t = 0f;
+        while (nm.IsListening && t < 6f)
+        {
+            t += Time.unscaledDeltaTime;
+            yield return null;
+        }
         NetworkCleanupUtility.DestroyNetworkPersistents();
-
-        if (SceneManager.GetActiveScene().name != menuSceneName)
-            SceneManager.LoadScene(menuSceneName);
+        DisconnectReason.LocalUserInitiated = true;
+        SceneManager.LoadScene(menuSceneName);
+        
     }
 
     public void DiscardChanges()
@@ -212,6 +239,19 @@ public class PauseMenuControls : MonoBehaviour
         NetworkCleanupUtility.DestroyNetworkPersistents();
         if (SceneManager.GetActiveScene().name != menuSceneName)
             SceneManager.LoadScene(menuSceneName);
+    }
+    
+    private IEnumerator ShutdownAndWait(NetworkManager nm, float timeoutSeconds = 2.0f)
+    {
+        if (nm != null && nm.IsListening)
+            nm.Shutdown();
+
+        float t = 0f;
+        while (nm != null && nm.IsListening && t < timeoutSeconds)
+        {
+            t += Time.unscaledDeltaTime;
+            yield return null;
+        }
     }
 
 }

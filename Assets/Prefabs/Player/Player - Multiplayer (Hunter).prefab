@@ -255,6 +255,7 @@ GameObject:
   - component: {fileID: -8730518436759826485}
   - component: {fileID: -7315349754657640077}
   - component: {fileID: -7690889873196382741}
+  - component: {fileID: 1340872784139232203}
   m_Layer: 10
   m_Name: Player - Multiplayer (Hunter)
   m_TagString: Hunter
@@ -1172,6 +1173,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultiplayerSpectatorCamera
   cam: {fileID: 0}
+--- !u!114 &1340872784139232203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5578390669929314451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0840ebf81a6020845ab75323500dcf63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SessionReturnToMenuRpc
+  ShowTopMostFoldoutHeaderGroup: 1
+  menuSceneName: MainMenu
 --- !u!1 &5604681068485621196
 GameObject:
   m_ObjectHideFlags: 0

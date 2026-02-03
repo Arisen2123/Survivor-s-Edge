@@ -32,6 +32,38 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
     
     private void OnEnable()
     {
+        ReinitializeMenuUi();
+    }
+    
+    private void Awake()
+    {
+        // Ensure we always get a callback when the menu scene loads
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        if (hookRoutine != null)
+            StopCoroutine(hookRoutine);
+
+        UnhookCallbacks();
+    }
+    
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name != "MainMenu") return; // or menuSceneName serialized field
+
+        // Force the same setup you currently do in OnEnable
+        ReinitializeMenuUi();
+    }
+
+    private void ReinitializeMenuUi()
+    {
         flow = GetComponent<NetworkFlowController>();
         lobbyUI = FindFirstObjectByType<LobbyUIController>(FindObjectsInactive.Include);
 
@@ -61,14 +93,6 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
         DisconnectReason.Reset();
         
         HookCallbacksOrWait();
-    }
-
-    private void OnDisable()
-    {
-        if (hookRoutine != null)
-            StopCoroutine(hookRoutine);
-
-        UnhookCallbacks();
     }
     
     public void LeaveLobby()

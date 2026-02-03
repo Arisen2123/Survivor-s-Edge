@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3607499356
+  GlobalObjectIdHash: 2304284120
   InScenePlacedSourceGlobalObjectIdHash: 3731968080
   DeferredDespawnTick: 0
   Ownership: 1
@@ -109,6 +109,9 @@ MonoBehaviour:
   ipInput: {fileID: 0}
   portInput: {fileID: 0}
   errorText: {fileID: 0}
+  errorTextLabel: {fileID: 0}
+  statusColor: {r: 1, g: 1, b: 1, a: 1}
+  errorColor: {r: 1, g: 0, b: 0, a: 1}
   portInputHost: {fileID: 0}
   popUp: {fileID: 0}
 --- !u!114 &1643307850349952775
@@ -150,3 +153,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PositionResetter
   ShowTopMostFoldoutHeaderGroup: 1
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 1024
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 256

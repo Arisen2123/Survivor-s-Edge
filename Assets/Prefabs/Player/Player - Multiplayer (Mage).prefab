@@ -249,6 +249,7 @@ GameObject:
   - component: {fileID: -7619169114647142288}
   - component: {fileID: 32319927643532558}
   - component: {fileID: 1722443852628764567}
+  - component: {fileID: 4880042548848248861}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -1126,7 +1127,7 @@ MonoBehaviour:
     m_TrimEdge: 0.3
     m_FlipX: 0
     m_FlipY: 0
-    m_InitialTrim: 0.05
+    m_InitialTrim: 0
   m_CastingOption: 1
   m_PreviousTrimEdge: 0.3
   m_PreviousEdgeProcessing: 1
@@ -1181,6 +1182,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultiplayerSpectatorCamera
   cam: {fileID: 0}
+--- !u!114 &4880042548848248861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0840ebf81a6020845ab75323500dcf63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SessionReturnToMenuRpc
+  ShowTopMostFoldoutHeaderGroup: 1
+  menuSceneName: MainMenu
 --- !u!1 &3848606217664100795
 GameObject:
   m_ObjectHideFlags: 0
