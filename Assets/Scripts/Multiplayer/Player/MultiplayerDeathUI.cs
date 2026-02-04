@@ -20,6 +20,11 @@ public class MultiplayerDeathUI : MonoBehaviour
 
     private bool IsNgoRunning =>
         NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
+    public NetworkVariable<int> AlivePlayers = new(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
 
     private void Awake()
     {
@@ -96,9 +101,12 @@ public class MultiplayerDeathUI : MonoBehaviour
         if (!IsNgoRunning) return;
         if (bound == null) return;
 
+        UpdateAlivePlayersCount();
+        if (AlivePlayers.Value == 0) return;
+        
         if (respawnButton != null)
             respawnButton.interactable = false;
-
+        
         bound.RequestRespawnFromUI();
     }
 
@@ -106,5 +114,16 @@ public class MultiplayerDeathUI : MonoBehaviour
     {
         bound = null;
         if (root != null) root.SetActive(false);
+    }
+    
+    private void UpdateAlivePlayersCount()
+    {
+        int count = 0;
+        var players = NetworkManager.Singleton.ConnectedClients.Values;
+        foreach (var player in players)
+        {
+            if (player.PlayerObject.GetComponent<NetworkPlayerRespawn>().IsAlive.Value) count++;
+        }
+        AlivePlayers.Value = count;
     }
 }

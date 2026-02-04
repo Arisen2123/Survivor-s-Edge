@@ -20,10 +20,13 @@ public class EndRunUI : NetworkBehaviour
     public bool isDefeat;
     
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
     private void Awake()
     {
         saveManager = GameObject.Find("Controller").GetComponent<SaveAllToFile>();
     }
+
+    
 
     public void OnEnable()
     {
@@ -57,7 +60,7 @@ public class EndRunUI : NetworkBehaviour
     {
         if (IsNgoRunning)
         {
-            if (isDefeat) return;
+            if (isDefeat && !NetworkManager.Singleton.IsHost) return;
             
             NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
             
@@ -101,4 +104,6 @@ public class EndRunUI : NetworkBehaviour
         saveManager.SaveAll();
         SceneManager.LoadScene(1);
     }
+    
+    
 }

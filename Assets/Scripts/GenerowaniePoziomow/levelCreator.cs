@@ -177,7 +177,6 @@ public class levelCreator : NetworkBehaviour
         
         foreach (var player in players)
         {
-            Debug.Log(player.ClientId);
             int numberOfSample = 150;
             while (numberOfSample > 0)
             {
