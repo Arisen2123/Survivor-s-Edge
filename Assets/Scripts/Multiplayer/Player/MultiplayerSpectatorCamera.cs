@@ -153,7 +153,7 @@ public class MultiplayerSpectatorCamera : MonoBehaviour
 
     private void FollowSelf()
     {
-        if (cam != null) SetTarget(cached[index]);
+        if (cam != null) SetTarget(GetComponent<NetworkPlayerRespawn>());
     }
     
     private void SetTarget(NetworkPlayerRespawn t)

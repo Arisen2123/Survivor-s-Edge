@@ -42,6 +42,11 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
         0,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
+    
+    public NetworkVariable<int> AlivePlayers = new(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
 
     public NetworkVariable<bool> countdownActive = new(
         false,
@@ -57,12 +62,15 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
         false,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
+    
+    
 
     // =======================
     // Server-only
     // =======================
 
     private readonly HashSet<ulong> _readyClients = new();
+    
 
     // =======================
     // Unity Lifecycle
@@ -148,6 +156,7 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
             return;
 
         ReadyCount.Value = _readyClients.Count;
+        UpdateAlivePlayersCount();
 
         if (countdownActive.Value)
         {
@@ -162,8 +171,11 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
         countdownActive.Value = ReadyCount.Value > 0;
 
+        // portalVisualsActive.Value =
+        //     ReadyCount.Value == TotalPlayers.Value &&
+        //     ReadyCount.Value > 0;
         portalVisualsActive.Value =
-            ReadyCount.Value == TotalPlayers.Value &&
+            ReadyCount.Value == AlivePlayers.Value &&
             ReadyCount.Value > 0;
     }
 
@@ -273,7 +285,9 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
         }
 
         countdownText.gameObject.SetActive(true);
-        countdownText.text = $"Players ready: {ReadyCount.Value} / {TotalPlayers.Value}";
+        if (AlivePlayers.Value == TotalPlayers.Value) countdownText.text = $"Players ready: {ReadyCount.Value} / {TotalPlayers.Value}";
+        else countdownText.text = $"Players ready: {ReadyCount.Value} / {AlivePlayers.Value}({TotalPlayers.Value})";
+        
     }
 
     // =======================
@@ -288,6 +302,17 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
     public void ActivatePortal()
     {
         PortalActive.Value = true;
+    }
+
+    private void UpdateAlivePlayersCount()
+    {
+        int count = 0;
+        var players = NetworkManager.Singleton.ConnectedClients.Values;
+        foreach (var player in players)
+        {
+            if (player.PlayerObject.GetComponent<NetworkPlayerRespawn>().IsAlive.Value) count++;
+        }
+        AlivePlayers.Value = count;
     }
 
     [ClientRpc]

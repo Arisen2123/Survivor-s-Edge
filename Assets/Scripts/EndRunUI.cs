@@ -82,14 +82,16 @@ public class EndRunUI : NetworkBehaviour
                 return;
             }
             
-            Debug.Log($"Continue: {IsServer}");
-            if (IsServer)
+            if (NetworkManager.Singleton.IsHost)
             {
-                
+                foreach (var player in NetworkManager.Singleton.ConnectedClients.Values)
+                {
+                    player.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
+                }
+                NetworkManager.SceneManager.LoadScene("StartingLocation", LoadSceneMode.Single);
             }
-            NetworkManager.SceneManager.LoadScene("StartingLocation", LoadSceneMode.Single);
-            NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
             
+            NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
             return;
         }
         PlayerHealth.value = PlayerHealth.baseMaxValue;

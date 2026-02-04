@@ -32,6 +32,7 @@ public class HandleNicknames : NetworkBehaviour
       {
          if (playerData.ClientId == myClientId)
          {
+            if (!IsOwner) yield break;
             SetNicknameServerRpc(playerData.Nickname);
             break;
          }
