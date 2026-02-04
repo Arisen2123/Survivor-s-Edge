@@ -16,7 +16,7 @@ public class RatBossFSM : NetworkBehaviour
     public Vector3[] losowePunkty;
     public LayerMask playerLayer;
     public LayerMask WallsLayer;
-    private int currentPoint = 0;
+    //private int currentPoint = 0;
     private CapsuleCollider2D capsuleCollider;
     public Transform playerTrack;
     public float defenceCooldown;
@@ -32,13 +32,8 @@ public class RatBossFSM : NetworkBehaviour
     public NetworkVariable<NetworkObjectReference> TargetRef =
         new(default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     
-    private void GenPatrol()
-    {
-        losowePunkty = GetComponent<PatrolPoint>().GetPatrolPoints(6);
-    }
     void Start()
     {
-        GenPatrol();
         anim = GetComponent<Animator>();
         agent = GetComponent<NavMeshAgent>();
         capsuleCollider = GetComponent<CapsuleCollider2D>();

@@ -19,7 +19,7 @@ public class HunterEnemyFSM : NetworkBehaviour
     public LayerMask playerLayer;
     public LayerMask WallsLayer;
 
-    // private int currentPoint = 0;
+    //private int currentPoint = 0;
 
     public BoxCollider2D AttackCollider;
     public SpriteRenderer AttackVisual;
@@ -29,7 +29,7 @@ public class HunterEnemyFSM : NetworkBehaviour
     private float cooldownTimerAttack = Mathf.Infinity;
     private float distance;
     private bool isAttacking = false;
-    private bool inAttackAnim = false;
+    //private bool inAttackAnim = false;
     public float meleeEnemyMovementSpeed = 1.8f;
     
 
@@ -236,7 +236,7 @@ public class HunterEnemyFSM : NetworkBehaviour
         {
             isAttacking = true;
             //Debug.Log("attack");
-            inAttackAnim = true;
+            //inAttackAnim = true;
             anim.SetBool("isAttackAnim", true);
             anim.SetTrigger("AttackAnim");
             anim.SetFloat("AttackHorizontal", anim.GetFloat("HorizontalMove"));
@@ -253,7 +253,7 @@ public class HunterEnemyFSM : NetworkBehaviour
         isAttacking = false;
         AttackCollider.enabled = false;
         AttackVisual.enabled = false;
-        inAttackAnim = false;
+        //inAttackAnim = false;
     }
     
     private void OnTriggerStay2D(Collider2D other)

@@ -7,8 +7,8 @@ public class TripleArrowManager : MonoBehaviour
     [SerializeField] private GameObject[] ExtraArrows;
     void OnEnable()
     {
-        ExtraArrows[GetExtrasArrow()].GetComponent<TrippleArrowProjectile>().ThisArrowActive(direction.direction, midArrow, -45f);
-        ExtraArrows[GetExtrasArrow()].GetComponent<TrippleArrowProjectile>().ThisArrowActive(direction.direction, midArrow, 45f);
+        ExtraArrows[GetExtrasArrow()].GetComponent<TrippleArrowProjectile>().ThisArrowActive(direction.direction, midArrow, -20f);
+        ExtraArrows[GetExtrasArrow()].GetComponent<TrippleArrowProjectile>().ThisArrowActive(direction.direction, midArrow, 20f);
     }
     
     private int GetExtrasArrow()

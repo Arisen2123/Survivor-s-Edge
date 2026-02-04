@@ -54,7 +54,7 @@ public class InitiatingLevelObjects : MonoBehaviour
 
     private void InitTorches(List<Vector3Int> roomCenter, int roomSize)
     {
-        int numberOfSample = 50;
+        //int numberOfSample = 50;
         int minNumberOfTorches = Mathf.FloorToInt((roomSize*roomSize) / 78.5f);
         int maxNumberOfTorches = minNumberOfTorches + 2;
         int numberOfTorches = Random.Range(minNumberOfTorches, maxNumberOfTorches);
