@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityId: 9
   name: ExploadingArrow
   icon: {fileID: 8819244885894295575, guid: fc75896d127e1404485ce71078525c94, type: 3}
-  description: 
+  description: The next three arrows detonate on impact, damaging nearby enemies.
   cooldownTime: 6
   activeTime: 0
   remainingActiveTime: 0
@@ -34,5 +34,5 @@ MonoBehaviour:
   slotMask: {fileID: 0}
   cooldownText: {fileID: 0}
   spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
-  state: 1
+  state: 0
   arowsNumber: 3

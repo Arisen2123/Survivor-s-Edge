@@ -702,7 +702,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa29a03adf4ed3e47b150a76a3bf7d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockAbility
-  previousSlots: []
+  previousSlots:
+  - {fileID: 776340157058391723}
 --- !u!1001 &3763780104832380721
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -818,7 +819,7 @@ PrefabInstance:
     - target: {fileID: 6462168243992836490, guid: 690c15dab3c9bd844af1ee03d584e08d, type: 3}
       propertyPath: ability
       value: 
-      objectReference: {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
+      objectReference: {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -849,7 +850,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa29a03adf4ed3e47b150a76a3bf7d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockAbility
-  previousSlots: []
+  previousSlots:
+  - {fileID: 776340157058391723}
 --- !u!1001 &5095360662119578246
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -987,7 +989,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa29a03adf4ed3e47b150a76a3bf7d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockAbility
-  previousSlots: []
+  previousSlots:
+  - {fileID: 8998993971557250635}
 --- !u!224 &6757835738413088883 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1981298281697753845, guid: 690c15dab3c9bd844af1ee03d584e08d, type: 3}
@@ -1134,7 +1137,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa29a03adf4ed3e47b150a76a3bf7d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockAbility
-  previousSlots: []
+  previousSlots:
+  - {fileID: 7457755294472216096}
 --- !u!224 &4852684390729546879 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1981298281697753845, guid: 690c15dab3c9bd844af1ee03d584e08d, type: 3}
@@ -1244,6 +1248,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UnlockAbilitySlot
       objectReference: {fileID: 0}
+    - target: {fileID: 6462168243992836490, guid: 690c15dab3c9bd844af1ee03d584e08d, type: 3}
+      propertyPath: ability
+      value: 
+      objectReference: {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

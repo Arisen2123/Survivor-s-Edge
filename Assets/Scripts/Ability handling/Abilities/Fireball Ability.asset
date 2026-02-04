@@ -15,7 +15,8 @@ MonoBehaviour:
   abilityId: 5
   name: Fireball
   icon: {fileID: 21300000, guid: 447a3de3e3f0dc54aaa942d7c48e9f90, type: 3}
-  description: Fires a fireball with a homing effect on the nearest enemy
+  description: Launches a fireball that homes in on the nearest enemy, applying a
+    burning effect on hit.
   cooldownTime: 15
   activeTime: 0
   remainingActiveTime: 0

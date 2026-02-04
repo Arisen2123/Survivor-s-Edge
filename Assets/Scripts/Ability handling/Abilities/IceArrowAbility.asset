@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityId: 7
   name: Ice Arrows
   icon: {fileID: -223853020034190254, guid: ac590987ca678554fb62470623822650, type: 3}
-  description: 
+  description: Next five arrows will slow the enemy they hit.
   cooldownTime: 10
   activeTime: 0
   remainingActiveTime: 0

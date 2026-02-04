@@ -15,7 +15,8 @@ MonoBehaviour:
   abilityId: 8
   name: TripleArrow
   icon: {fileID: -4484802654268288971, guid: 9a0fb13265e1a274dbe38d9887b1d44d, type: 3}
-  description: 3 arrows
+  description: The next two shots will consist of three arrows shot in a cone-shaped
+    pattern.
   cooldownTime: 6
   activeTime: 0
   remainingActiveTime: 0
