@@ -8,7 +8,7 @@ public class MagicalProjectile : MonoBehaviour
     public Vector3 target;
     public Vector3 start;
     private CapsuleCollider2D boxCollider;
-    private Vector3 direction;
+    [HideInInspector] public Vector3 direction;
 
     public bool moving = true;
 
@@ -26,6 +26,7 @@ public class MagicalProjectile : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
+        boxCollider.enabled = false;
         gameObject.GetComponent<Animator>().SetTrigger("Hit");
         transform.position = other.contacts[0].point;
         moving = false;

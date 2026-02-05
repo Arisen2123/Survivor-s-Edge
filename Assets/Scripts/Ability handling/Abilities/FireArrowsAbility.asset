@@ -15,12 +15,12 @@ MonoBehaviour:
   abilityId: 4
   name: FireArrow
   icon: {fileID: -2278682214599933250, guid: f7509c0519f398f4d9afe289cac0ec2c, type: 3}
-  description: XDDD
+  description: Next three arrows will burn the enemy they hit.
   cooldownTime: 10
   activeTime: 0
   remainingActiveTime: 0
-  manaCost: 0
-  abilityPointCost: 0
+  manaCost: 15
+  abilityPointCost: 2
   currentCooldownTime: 0
   useAbilityAction:
     m_Name: Spell Slot 2

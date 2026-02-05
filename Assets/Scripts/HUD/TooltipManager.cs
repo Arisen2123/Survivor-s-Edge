@@ -41,9 +41,8 @@ public class TooltipManager : MonoBehaviour
     {
         if (ability == null) return;
         
-        string activeTime = ability.activeTime == 0 ? "Single Use" : ability.activeTime+"s"+"\t";
         tooltipText.alignment = TextAlignmentOptions.Justified;
-        tooltipText.text = $"Active Time: {activeTime}\t\tCooldown: {ability.cooldownTime}\n\nDescription:\n{ability.description}";
+        tooltipText.text = $"Mana Cost: {ability.manaCost}\t\t\tCooldown: {ability.cooldownTime}\n\nDescription:\n{ability.description}";
         
         tooltipPanel.SetActive(true);
         PositionTooltip();

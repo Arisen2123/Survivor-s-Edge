@@ -15,11 +15,5 @@ public static class NetworkCleanupUtility
             if (r != null)
                 Object.Destroy(r.gameObject);
         }
-        
-        var nm = Object.FindFirstObjectByType<NetworkManager>(FindObjectsInactive.Include);
-        if (nm != null)
-        {
-            Object.Destroy(nm.gameObject);
-        }
     }
 }

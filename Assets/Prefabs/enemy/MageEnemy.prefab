@@ -77,7 +77,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 0, b: 0.5330343, a: 1}
@@ -216,6 +216,7 @@ GameObject:
   - component: {fileID: -6919208693123184588}
   - component: {fileID: -2361132095349734799}
   - component: {fileID: -3077771243670434882}
+  - component: {fileID: -8376278325312565215}
   m_Layer: 7
   m_Name: MageEnemy
   m_TagString: Untagged
@@ -285,7 +286,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 2847894867104497665, guid: 74d8d92e9e1ebca4b93152f83dc4ffc6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -444,7 +445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MageEnemyFSM
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 0
+  expWorth: 10
   currentState: 0
   previousState: 0
   agent: {fileID: 5757327336127607940}
@@ -527,8 +528,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MageEnemyHealt
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 200
-  maxHealth: 50
+  expWorth: 10
+  maxHealth: 60
   currentHealth: 0
   HpBar: {fileID: 698616227135019815}
   SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}
@@ -609,6 +610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &-3077771243670434882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -622,6 +624,59 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetDispawnOnHit
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &-8376278325312565215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3555607343366836894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 0
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000003dc99193f5a4d9177a9b4d0e5c8021a0dfdebb9a3c14308896500f1
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  m_ShapePathHash: 0
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 1137205720737442710}
+  m_ShadowShape2DProvider:
+    rid: 1974227725745127516
+  m_ShadowCastingSource: 2
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.44999695, y: 0.44999695, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.25
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.05
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0
+  m_PreviousEdgeProcessing: -1
+  m_PreviousShadowCastingSource: -1
+  m_PreviousShadowShape2DSource: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 1974227725745127516
+      type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
 --- !u!1 &5830862549783465403
 GameObject:
   m_ObjectHideFlags: 0

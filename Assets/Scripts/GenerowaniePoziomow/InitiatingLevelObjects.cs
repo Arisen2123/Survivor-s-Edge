@@ -13,17 +13,22 @@ public class InitiatingLevelObjects : MonoBehaviour
     public Transform SpawnPoint;
 
     public GameObject Balista;
+    public GameObject Torch;
     public GameObject NextLevelPortal;
     public LayerMask groundLayer;
     public LayerMask wallLayer;
     public Tilemap tileMap;
     private Vector3 portalPosition;
     private int RoomSize;
+    public Transform Lights;
+
+    [HideInInspector] public Vector3 RoomportalPosition;
 
     public void Init()
     {
         RoomSize = GetComponent<RoomsLevelGenerator>().roomSize;
         RoomsCenter = RoomsLevelGenerator.RoomsCenter;
+        InitTorches(RoomsCenter, RoomSize);
         Vector3Int spawnPointPos =
             new Vector3Int((int)SpawnPoint.transform.position.x, (int)SpawnPoint.transform.position.y, 0);
         RoomsCenter.Remove(spawnPointPos -
@@ -32,19 +37,39 @@ public class InitiatingLevelObjects : MonoBehaviour
         float balistaChangeInRoom = 0.6f;
         foreach (var room in RoomsCenter)
         {
-            if (UnityEngine.Random.value <= balistaChangeInRoom)
+            Vector3 roomWorldPos = room + tileMap.transform.position;
+            bool isPortalRoom = Vector3.Distance(roomWorldPos, RoomportalPosition) < 1.5f;
+            if (UnityEngine.Random.value <= balistaChangeInRoom && !isPortalRoom)
                 BalistaPosition(room, RoomSize);
             if (EnvironmentElementsPosition.Count < 0)
                 continue;
-            foreach (var y in EnvironmentElementsPosition)
+            foreach (var envElementPos in EnvironmentElementsPosition)
             {
-                Instantiate(Balista, y, Quaternion.identity);
+                Instantiate(Balista, envElementPos, Quaternion.identity);
             }
 
             EnvironmentElementsPosition.Clear();
         }
     }
 
+    private void InitTorches(List<Vector3Int> roomCenter, int roomSize)
+    {
+        //int numberOfSample = 50;
+        int minNumberOfTorches = Mathf.FloorToInt((roomSize*roomSize) / 78.5f);
+        int maxNumberOfTorches = minNumberOfTorches + 2;
+        int numberOfTorches = Random.Range(minNumberOfTorches, maxNumberOfTorches);
+        foreach (var room in roomCenter)
+        {
+            TorchesPosition(room, numberOfTorches);
+            foreach (var y in EnvironmentElementsPosition)
+            {
+                Instantiate(Torch, y, Quaternion.identity, Lights);
+            }
+            EnvironmentElementsPosition.Clear();
+        }
+    }
+
+    /*
     void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
@@ -53,6 +78,35 @@ public class InitiatingLevelObjects : MonoBehaviour
             Vector3 pos = x + new Vector3Int(40, 40, 0);
             Gizmos.DrawWireSphere(pos, (RoomSize / 2) * math.pow(2, 0.5f));
         }
+    }
+    */
+
+    private void TorchesPosition(Vector3Int roomPos, int numberOfTorches)
+    {
+        int numberOfSample = 50;
+        while (EnvironmentElementsPosition.Count <= numberOfTorches && numberOfSample > 0)
+        {
+            Vector3 point = roomPos;
+            float roomRadius = RoomSize / 2;
+            Vector3 random = Random.insideUnitCircle * roomRadius;
+            point += random + tileMap.transform.position;
+            if (IsPointInLevel(point, 0.5f) && Physics2D.OverlapCircle(portalPosition, 0.75f) && IsDistance(point, EnvironmentElementsPosition, 6f))
+            {
+                EnvironmentElementsPosition.Add(point);
+            }
+            numberOfSample--;
+        }
+    }
+
+    private bool IsDistance(Vector3 point, List<Vector3> ObjectInRoom, float minDistance)
+    {
+        if (ObjectInRoom.Count == 0) return true;
+        foreach (var lamp in ObjectInRoom)
+        {
+            if (Vector2.Distance(point, lamp) < minDistance)
+                return false;
+        }
+        return true;
     }
 
     private void BalistaPosition(Vector3Int roomPos, int roomSize)
@@ -90,6 +144,7 @@ public class InitiatingLevelObjects : MonoBehaviour
                 {
                     newMaxDistance = distance;
                     portalPosition = room;
+                    RoomportalPosition = portalPosition;
                 }
             }
         }

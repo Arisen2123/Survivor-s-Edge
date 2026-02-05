@@ -19,7 +19,7 @@ public class HunterEnemyFSM : NetworkBehaviour
     public LayerMask playerLayer;
     public LayerMask WallsLayer;
 
-    // private int currentPoint = 0;
+    //private int currentPoint = 0;
 
     public BoxCollider2D AttackCollider;
     public SpriteRenderer AttackVisual;
@@ -29,7 +29,7 @@ public class HunterEnemyFSM : NetworkBehaviour
     private float cooldownTimerAttack = Mathf.Infinity;
     private float distance;
     private bool isAttacking = false;
-    private bool inAttackAnim = false;
+    //private bool inAttackAnim = false;
     public float meleeEnemyMovementSpeed = 1.8f;
     
 
@@ -103,6 +103,9 @@ public class HunterEnemyFSM : NetworkBehaviour
             case EnemyState.Wait:
                 Wait();
                 break;
+            case EnemyState.IsDefeat:
+                isDefeat();
+                break;
         }
         cooldownTimerAttack += Time.deltaTime;
     }
@@ -112,7 +115,8 @@ public class HunterEnemyFSM : NetworkBehaviour
         Patrol,
         Attack,
         ChasePlayer,
-        Wait
+        Wait,
+        IsDefeat
     }
 
     private void Patrol()
@@ -236,7 +240,7 @@ public class HunterEnemyFSM : NetworkBehaviour
         {
             isAttacking = true;
             //Debug.Log("attack");
-            inAttackAnim = true;
+            //inAttackAnim = true;
             anim.SetBool("isAttackAnim", true);
             anim.SetTrigger("AttackAnim");
             anim.SetFloat("AttackHorizontal", anim.GetFloat("HorizontalMove"));
@@ -253,11 +257,12 @@ public class HunterEnemyFSM : NetworkBehaviour
         isAttacking = false;
         AttackCollider.enabled = false;
         AttackVisual.enabled = false;
-        inAttackAnim = false;
+        //inAttackAnim = false;
     }
     
     private void OnTriggerStay2D(Collider2D other)
     {
+        if (currentState == EnemyState.IsDefeat) return;
         if (other.GetComponent<Player>() != null)
         {
             EnemyAnimController(other.transform.position);
@@ -276,6 +281,7 @@ public class HunterEnemyFSM : NetworkBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
+        if (currentState == EnemyState.IsDefeat) return;
         //if (inAttackAnim) return;
         if (other.GetComponent<Player>() != null)
         {
@@ -292,6 +298,7 @@ public class HunterEnemyFSM : NetworkBehaviour
 
     public void ActiveAttackEnemyHunterCollider()
     {
+        if (currentState == EnemyState.IsDefeat) return;
         if (Daggers.Count != 0)
         {
             ThrowKnife();
@@ -334,6 +341,18 @@ public class HunterEnemyFSM : NetworkBehaviour
         {
             cooldownTimerAttack = 0;
             currentState = EnemyState.Attack;
+        }
+    }
+    
+    private void isDefeat()
+    {
+        CapsuleCollider2D capsuleCollider = GetComponent<CapsuleCollider2D>();
+        if (capsuleCollider.enabled)
+            capsuleCollider.enabled = false;
+        if (agent.enabled)
+        {
+            agent.isStopped = true;
+            agent.enabled = false; 
         }
     }
 

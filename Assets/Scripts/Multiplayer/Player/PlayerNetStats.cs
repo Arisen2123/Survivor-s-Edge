@@ -7,7 +7,7 @@ public class PlayerNetStats : NetworkBehaviour
     [Header("HP bar")]
     [SerializeField] private Image healthBar;
     
-    private const float BaseMaxHealth = 100f;
+    private const float BaseMaxHealth = 90f;
     private const float BaseMaxMana = 100f;
     private const float HealthPerVit = 10f;
     private const float ManaPerInt = 10f;
@@ -49,8 +49,8 @@ public class PlayerNetStats : NetworkBehaviour
         if (Initialized.Value) return;
         Initialized.Value = true;
         
-        MaxHealth.Value = 100;
-        MaxMana.Value = 100;
+        MaxHealth.Value = BaseMaxHealth;
+        MaxMana.Value = BaseMaxMana;
         
         ServerRecomputeDerivedMax();
 
@@ -58,9 +58,9 @@ public class PlayerNetStats : NetworkBehaviour
         Mana.Value = MaxMana.Value;
 
         Level.Value = 1;
-        MaxExperience.Value = 100;
+        MaxExperience.Value = 150;
         
-        AbilityPoints.Value = 20;
+        AbilityPoints.Value = 6;
         
         CollectedXP.Value = 0;
         EnemiesKilled.Value = 0;
@@ -132,7 +132,7 @@ public class PlayerNetStats : NetworkBehaviour
             Experience.Value -= MaxExperience.Value;
             Level.Value += 1;
             AbilityPoints.Value += 1;
-            MaxExperience.Value = Mathf.RoundToInt(MaxExperience.Value * 1.2f);
+            MaxExperience.Value = Mathf.RoundToInt(MaxExperience.Value * 1.3f);
         }
     }
     

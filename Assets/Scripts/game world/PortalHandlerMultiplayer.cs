@@ -14,9 +14,11 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
     [Header("UI")]
     private TMP_Text countdownText;
+    public GameObject WinScreenUI;
 
     [Header("Settings")]
     [SerializeField] private float countdownDuration = 5f;
+    private bool isFinalLevel;
 
     private bool _raidLoading;
 
@@ -40,6 +42,11 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
         0,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
+    
+    public NetworkVariable<int> AlivePlayers = new(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
 
     public NetworkVariable<bool> countdownActive = new(
         false,
@@ -50,12 +57,20 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
         false,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
+    
+    public NetworkVariable<bool> PortalActive = new(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+    
+    
 
     // =======================
     // Server-only
     // =======================
 
     private readonly HashSet<ulong> _readyClients = new();
+    
 
     // =======================
     // Unity Lifecycle
@@ -78,6 +93,10 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
                 }
             }
         }
+        
+        isFinalLevel = GameObject.Find("LevelManager").GetComponent<InitiatingEnemys>().IsFinalLevel;
+        PortalActive.Value = !isFinalLevel ? true : false;
+        if(isFinalLevel && WinScreenUI == null) WinScreenUI = GameObject.Find("EndRunUIGameObject").transform.Find("EndRunUI").gameObject;
 
         foreach (var rune in SpriteOnPortal)
             rune.SetActive(false);
@@ -98,6 +117,7 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
     private void Update()
     {
         if (!IsNgoRunning) return;
+        if (!PortalActive.Value) return;
         
         HandleVisualTimer();
 
@@ -136,6 +156,7 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
             return;
 
         ReadyCount.Value = _readyClients.Count;
+        UpdateAlivePlayersCount();
 
         if (countdownActive.Value)
         {
@@ -150,8 +171,11 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
         countdownActive.Value = ReadyCount.Value > 0;
 
+        // portalVisualsActive.Value =
+        //     ReadyCount.Value == TotalPlayers.Value &&
+        //     ReadyCount.Value > 0;
         portalVisualsActive.Value =
-            ReadyCount.Value == TotalPlayers.Value &&
+            ReadyCount.Value == AlivePlayers.Value &&
             ReadyCount.Value > 0;
     }
 
@@ -162,6 +186,7 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!IsServer) return;
+        if (!PortalActive.Value) return;
 
         var netObj = other.GetComponentInParent<NetworkObject>();
         if (netObj == null) return;
@@ -173,6 +198,7 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         if (!IsServer) return;
+        if (!PortalActive.Value) return;
 
         var netObj = other.GetComponentInParent<NetworkObject>();
         if (netObj == null) return;
@@ -214,14 +240,24 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
 
         string sceneName = SceneManager.GetActiveScene().name;
         string raidSceneName = sceneName;
-
+        
         if (sceneName.Contains("1"))
+        {
             raidSceneName = sceneName.Replace("1", "2");
+        }
         else if (sceneName.Contains("2"))
+        {
             raidSceneName = sceneName.Replace("2", "3");
+        }
         else if (sceneName.Contains("3"))
-            // raidSceneName = sceneName.Remove(sceneName.Length - 2);
-            raidSceneName = "StartingLocation";
+        {
+            if (isFinalLevel)
+            {
+                DisplayEndRunUIClientRpc();
+                return;
+            }
+            // raidSceneName = "StartingLocation";
+        }
         else
             raidSceneName = sceneName + " 1";
         
@@ -249,7 +285,9 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
         }
 
         countdownText.gameObject.SetActive(true);
-        countdownText.text = $"Players ready: {ReadyCount.Value} / {TotalPlayers.Value}";
+        if (AlivePlayers.Value == TotalPlayers.Value) countdownText.text = $"Players ready: {ReadyCount.Value} / {TotalPlayers.Value}";
+        else countdownText.text = $"Players ready: {ReadyCount.Value} / {AlivePlayers.Value}({TotalPlayers.Value})";
+        
     }
 
     // =======================
@@ -259,5 +297,27 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
     private void UpdatePlayerCount()
     {
         TotalPlayers.Value = NetworkManager.ConnectedClientsIds.Count;
+    }
+
+    public void ActivatePortal()
+    {
+        PortalActive.Value = true;
+    }
+
+    private void UpdateAlivePlayersCount()
+    {
+        int count = 0;
+        var players = NetworkManager.Singleton.ConnectedClients.Values;
+        foreach (var player in players)
+        {
+            if (player.PlayerObject.GetComponent<NetworkPlayerRespawn>().IsAlive.Value) count++;
+        }
+        AlivePlayers.Value = count;
+    }
+
+    [ClientRpc]
+    private void DisplayEndRunUIClientRpc()
+    {
+        WinScreenUI.SetActive(true);
     }
 }

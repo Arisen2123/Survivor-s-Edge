@@ -9,14 +9,22 @@ public class InitiatingEnemys : MonoBehaviour
     private List<Vector3Int> RoomsCenter;
     private List<Vector3> StartEnemyPosition = new List<Vector3>();
     public Transform SpawnPoint;
-    
+    [Header("Enemy")]
     public List<GameObject> enemysList;
-    public List<GameObject> bossList;
+    public int minNumberOfEnemy;
+    public int maxNumberOfEnemy;
+    
+    [Header("Layer")]
     public LayerMask groundLayer;
     public LayerMask wallLayer;
     public Tilemap tileMap;
     private int RoomSize;
+    
+    [Header("FinalLevel")]
+    public List<GameObject> bossList;
     public bool IsFinalLevel;
+    
+    
     public void Init()
     {
         RoomSize = GetComponent<RoomsLevelGenerator>().roomSize;
@@ -31,11 +39,11 @@ public class InitiatingEnemys : MonoBehaviour
                 Instantiate(DrawEnemy(), y, Quaternion.identity);
             }
             StartEnemyPosition.Clear();
-            if (IsFinalLevel)
-            {
-                GameObject boss = DrawBoss();
-                Instantiate(boss, room + tileMap.transform.position, Quaternion.identity);
-            }
+        }
+        if (IsFinalLevel)
+        {
+            GameObject boss = DrawBoss();
+            Instantiate(boss, BossPosition(RoomSize), Quaternion.identity);
         }
     }
     
@@ -50,26 +58,35 @@ public class InitiatingEnemys : MonoBehaviour
         int randomEnemy = UnityEngine.Random.Range(0, enemysList.Count);
         return enemysList[randomEnemy];
     }
-    void OnDrawGizmos()
+
+    private Vector3 BossPosition(int roomSize)
     {
-        Gizmos.color = Color.red;
-        foreach (var x in RoomsCenter)
+        Vector3 PortalRoom = GetComponent<InitiatingLevelObjects>().RoomportalPosition;
+        int NumberOfSample = 100;
+        while (NumberOfSample > 0)
         {
-            Vector3 pos = x + new Vector3Int(40,40,0);
-            Gizmos.DrawWireSphere(pos, (19f/2)*math.pow(2, 0.5f));
+            Vector3 point = PortalRoom;
+            Vector3 random = UnityEngine.Random.insideUnitCircle * (roomSize/2);
+            point += random; 
+            if (Physics2D.OverlapPoint(point, groundLayer) && !Physics2D.OverlapCircle(point, 2f, wallLayer))
+            {
+                return point;
+            }
+            NumberOfSample--;
         }
+
+        return PortalRoom;
     }
 
     private void EnemyPosition(Vector3Int roomPos, int roomSize)
     {
         NavMeshHit hit;
-        int maxNumberOfEnemys = Mathf.CeilToInt(roomSize / 4);
-        int numberOfEnemys = UnityEngine.Random.Range(3, maxNumberOfEnemys);
+        int numberOfEnemys = UnityEngine.Random.Range(minNumberOfEnemy, maxNumberOfEnemy);
         int NumberOfSample = 100;
         while (StartEnemyPosition.Count <= numberOfEnemys && NumberOfSample > 0)
         {
             Vector3 point = roomPos;
-            Vector3 random = UnityEngine.Random.insideUnitCircle * (19f/2)*math.pow(2, 0.5f);
+            Vector3 random = UnityEngine.Random.insideUnitCircle * (roomSize/2)*math.pow(2, 0.5f);
             point += random + tileMap.transform.position; 
             if (Physics2D.OverlapPoint(point, groundLayer) && !Physics2D.OverlapCircle(point, 0.5f, wallLayer)
                 && NavMesh.SamplePosition(point, out hit, 0.2f, NavMesh.AllAreas))
@@ -79,5 +96,14 @@ public class InitiatingEnemys : MonoBehaviour
             NumberOfSample--;
         }
     }
+    
+    /*
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red; 
+        Vector3 pos = GetComponent<InitiatingLevelObjects>().RoomportalPosition;
+        Gizmos.DrawWireSphere(pos, (RoomSize / 2));
+    }
+    */
     
 }

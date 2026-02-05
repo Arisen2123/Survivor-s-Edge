@@ -32,6 +32,7 @@ public class HandleNicknames : NetworkBehaviour
       {
          if (playerData.ClientId == myClientId)
          {
+            if (!IsOwner) yield break;
             SetNicknameServerRpc(playerData.Nickname);
             break;
          }
@@ -43,6 +44,7 @@ public class HandleNicknames : NetworkBehaviour
    [ServerRpc]
    private void SetNicknameServerRpc(FixedString32Bytes lobbyNick)
    {
+      if(!IsServer) return;
       Nickname.Value = lobbyNick.IsEmpty ? new FixedString32Bytes("Player") : lobbyNick;
    }
 

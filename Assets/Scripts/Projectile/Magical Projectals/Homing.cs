@@ -120,6 +120,7 @@ public class Homing : NetworkBehaviour
 
   private void OnCollisionEnter2D(Collision2D other)
   {
+    rb.simulated = false;
     anim.SetTrigger("Hit");
     
     Debug.Log("Trafienie przeciwnika");

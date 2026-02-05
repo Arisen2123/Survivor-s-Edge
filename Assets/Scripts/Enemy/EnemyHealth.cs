@@ -131,6 +131,7 @@ public class EnemyHealth : NetworkBehaviour, IDamageable
     private void Die()
     {
         // GetComponent<MeleeEnemyFSM>().enabled = false;
+        fsm.currentState = MeleeEnemyFSM.EnemyState.isDefeat;
         GetComponent<Animator>().SetTrigger("isDead");
     }
     

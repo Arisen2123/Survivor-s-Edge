@@ -249,6 +249,7 @@ GameObject:
   - component: {fileID: -7619169114647142288}
   - component: {fileID: 32319927643532558}
   - component: {fileID: 1722443852628764567}
+  - component: {fileID: 4880042548848248861}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -487,7 +488,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 2847894867104497665, guid: 27daccce01c756442bc1c08cc88b75f8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -655,6 +656,7 @@ MonoBehaviour:
   fireArrowsHolder: {fileID: 0}
   IceArrowsHolder: {fileID: 0}
   TripleArrowsHolder: {fileID: 0}
+  ExplodingArrowsHolder: {fileID: 0}
   arrowType: 0
   SpecialArrowsNumber: 0
   arrowPrefab: {fileID: -8520914561811805111, guid: 7c8e676f4a66a544a99fac95e6fa0015, type: 3}
@@ -662,6 +664,7 @@ MonoBehaviour:
   fireArrowPrefab: {fileID: -2745991957818808746, guid: b5ddf92c6fe3b954f9e7426720e227c9, type: 3}
   iceArrowPrefab: {fileID: 2770374586771193100, guid: 93b48971b7856e34095393705a4cd080, type: 3}
   tripleArrowPrefab: {fileID: 4065659163708861719, guid: c3af41fc1c55cae48ba19ef73ec19c23, type: 3}
+  explosiveArrowPrefab: {fileID: -8520914561811805111, guid: 783b4b53a37cf56469a3e54825c6e999, type: 3}
 --- !u!114 &8032288526695872146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -691,11 +694,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
   ShowTopMostFoldoutHeaderGroup: 1
-  manaRegenRate: 1.2
-  healthRegenRate: 0.3
+  manaRegenRate: 1.4
+  healthRegenRate: 0.8
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
-  regenerationCooldown: 1
+  regenerationCooldown: 4
   stats: {fileID: 8377622801841163122}
 --- !u!114 &1578686782473435478
 MonoBehaviour:
@@ -738,6 +741,10 @@ MonoBehaviour:
   Intelligence:
     m_InternalValue: 0
   CriticalChance:
+    m_InternalValue: 0
+  CollectedXP:
+    m_InternalValue: 0
+  EnemiesKilled:
     m_InternalValue: 0
   Initialized:
     m_InternalValue: 0
@@ -1015,6 +1022,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &4036814160812475497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1093,7 +1101,7 @@ MonoBehaviour:
   m_ShadowGroup: 0
   m_Priority: 0
   m_ComponentVersion: 5
-  m_HasRenderer: 0
+  m_HasRenderer: 1
   m_UseRendererSilhouette: 1
   m_CastsShadows: 1
   m_SelfShadows: 0
@@ -1114,17 +1122,17 @@ MonoBehaviour:
     m_Mesh: {fileID: 0}
     m_LocalBounds:
       m_Center: {x: 0, y: 0, z: 0}
-      m_Extent: {x: 0.44999695, y: 0.54374695, z: 0}
+      m_Extent: {x: 0.19999695, y: 0.29374695, z: 0}
     m_EdgeProcessing: 1
     m_TrimEdge: 0.3
     m_FlipX: 0
     m_FlipY: 0
-    m_InitialTrim: 0.05
+    m_InitialTrim: 0
   m_CastingOption: 1
-  m_PreviousTrimEdge: 0
-  m_PreviousEdgeProcessing: -1
-  m_PreviousShadowCastingSource: -1
-  m_PreviousShadowShape2DSource: {fileID: 0}
+  m_PreviousTrimEdge: 0.3
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 2
+  m_PreviousShadowShape2DSource: {fileID: 7859782110808886697}
   references:
     version: 2
     RefIds:
@@ -1174,6 +1182,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultiplayerSpectatorCamera
   cam: {fileID: 0}
+--- !u!114 &4880042548848248861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0840ebf81a6020845ab75323500dcf63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SessionReturnToMenuRpc
+  ShowTopMostFoldoutHeaderGroup: 1
+  menuSceneName: MainMenu
 --- !u!1 &3848606217664100795
 GameObject:
   m_ObjectHideFlags: 0
@@ -1328,7 +1350,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0.002629757, g: 1, b: 0, a: 1}

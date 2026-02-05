@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 public class NetworkPlayerRespawn : NetworkBehaviour
 {
     [Header("Respawn")]
-    [SerializeField] private float respawnDelay = 10f;
+    [SerializeField] private float respawnDelay = 20f;
     [SerializeField] private Transform respawnPoint;
     [SerializeField] private string respawnPointTag = "PlayerSpawn";
 
@@ -103,8 +103,10 @@ public class NetworkPlayerRespawn : NetworkBehaviour
 
             IsAlive.Value = false;
             awaitingRespawnClick = true;
-
+            
             // Hide/disable this player for everyone (your "SetActive(false)" effect)
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            rb.linearVelocity = Vector2.zero;
             SetAvatarActiveClientRpc(false);
 
             // Show UI only for the owning client (also starts spectate locally)

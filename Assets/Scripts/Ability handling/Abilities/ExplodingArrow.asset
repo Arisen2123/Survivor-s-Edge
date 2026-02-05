@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54f98bfc3be6ee34c936d13be00834b3, type: 3}
+  m_Name: ExplodingArrow
+  m_EditorClassIdentifier: Assembly-CSharp::ExplodingArrows
+  abilityId: 9
+  name: ExploadingArrow
+  icon: {fileID: 8819244885894295575, guid: fc75896d127e1404485ce71078525c94, type: 3}
+  description: The next three arrows detonate on impact, damaging nearby enemies.
+  cooldownTime: 15
+  activeTime: 0
+  remainingActiveTime: 0
+  manaCost: 30
+  abilityPointCost: 2
+  currentCooldownTime: 2.545318
+  useAbilityAction:
+    m_Name: Spell Slot 5
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: a8fab555-817e-41c1-bca0-389c27bdd147
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+  slotMask: {fileID: 0}
+  cooldownText: {fileID: 0}
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  state: 0
+  arowsNumber: 3

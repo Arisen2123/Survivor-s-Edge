@@ -596,7 +596,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -5690,7 +5690,8 @@ MonoBehaviour:
   enemysList:
   - {fileID: 3742790176135769063, guid: 4819af1651f650d4788dff09a505442c, type: 3}
   - {fileID: 3555607343366836894, guid: 82ceff35186261d4e83e42faffdbe956, type: 3}
-  bossList: []
+  minNumberOfEnemy: 4
+  maxNumberOfEnemy: 8
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -5698,6 +5699,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   tileMap: {fileID: 443976068}
+  bossList: []
   IsFinalLevel: 0
 --- !u!114 &335557869
 MonoBehaviour:
@@ -5713,6 +5715,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InitiatingLevelObjects
   SpawnPoint: {fileID: 1442324353}
   Balista: {fileID: 237474795004275112, guid: 4a1da7df700bfa04fae5831af06f68d2, type: 3}
+  Torch: {fileID: 1950987417717257648, guid: fe25bc191d7785542a528f332407f310, type: 3}
   NextLevelPortal: {fileID: 5285610895042240259, guid: 81f4f75798a2b2447835750ac0e82dad, type: 3}
   groundLayer:
     serializedVersion: 2
@@ -5721,6 +5724,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   tileMap: {fileID: 443976068}
+  Lights: {fileID: 1480813625}
+  RoomportalPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &335557870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5849,10 +5854,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomsLevelGenerator
   roomsGen: {fileID: 335557875}
-  MapWidth: 50
-  MapHeight: 50
-  MaximumWalkers: 7
-  NumberOfRooms: 3
+  MapWidth: 150
+  MapHeight: 100
+  MaximumWalkers: 50
+  NumberOfRooms: 9
   SpawnPoint: {fileID: 1442324353}
   roomSize: 20
 --- !u!114 &335557877
@@ -8438,7 +8443,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0.11764706, g: 0.11764706, b: 0.11764706, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -8467,7 +8472,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4087
+    m_Bits: 12279
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -9928,8 +9933,8 @@ MonoBehaviour:
   m_LightType: 4
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Color: {r: 0.8352941, g: 0.8666667, b: 1, a: 1}
+  m_Intensity: 0.6
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 000000000dfdebb93f5a4d9177a9b4d0e5c8021a896500f103dc9919
@@ -18468,7 +18473,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -793466505
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 8652515607064153784, guid: 888e635db63547a419f296ccc81982a5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -19855,7 +19860,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -251632247
-  m_SortingLayer: 6
+  m_SortingLayer: 8
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -27972,7 +27977,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -793466505
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -29361,6 +29366,37 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!1 &1480813624
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1480813625}
+  m_Layer: 0
+  m_Name: Lights
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1480813625
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1480813624}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1484739035
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30634,7 +30670,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -793466505
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -48239,6 +48275,7 @@ SceneRoots:
   - {fileID: 942867222}
   - {fileID: 1355642461}
   - {fileID: 1999128828}
+  - {fileID: 1480813625}
   - {fileID: 63495619}
   - {fileID: 619394802}
   - {fileID: 411768921}

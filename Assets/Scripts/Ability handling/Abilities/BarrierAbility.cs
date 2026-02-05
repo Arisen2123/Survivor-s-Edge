@@ -15,20 +15,20 @@ public class BarrierAbility : Ability
         
         if (IsMultiplayer())
         {
-            if (stats.netStats.Shield.Value > 0) return;
+            if (stats.netStats.Shield.Value > barrierAmount) return;
             
-            intelligenceBonus = stats.netStats.Intelligence.Value / 100;
+            intelligenceBonus = barrierAmount * (stats.netStats.Intelligence.Value / 5);
             
             stats.ApplyShield(barrierAmount + intelligenceBonus);
             return;
         }
         
-        if (player.shieldHealth > 0) return;
+        if (player.shieldHealth > barrierAmount) return;
         
         m_Barrier = Instantiate(m_BarrierPrefab, player.transform.position, player.transform.rotation,
             player.transform);
         
-        intelligenceBonus = spStats.baseInt / 100;
+        intelligenceBonus = barrierAmount * (spStats.baseInt / 5);
         
         stats.ApplyShield(barrierAmount + intelligenceBonus);
     }

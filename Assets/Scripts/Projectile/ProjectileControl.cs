@@ -20,6 +20,7 @@ public class ProjectileControl : NetworkBehaviour
     [SerializeField] private GameObject fireArrowsHolder;
     [SerializeField] private GameObject IceArrowsHolder;
     [SerializeField] private GameObject TripleArrowsHolder;
+    [SerializeField] private GameObject ExplodingArrowsHolder;
 
     public SpecialArrowsType arrowType;
     public int SpecialArrowsNumber = 0;
@@ -32,6 +33,7 @@ public class ProjectileControl : NetworkBehaviour
     [SerializeField] private NetworkObject fireArrowPrefab;
     [SerializeField] private NetworkObject iceArrowPrefab;
     [SerializeField] private NetworkObject tripleArrowPrefab;
+    [SerializeField] private NetworkObject explosiveArrowPrefab;
     
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     
@@ -129,7 +131,8 @@ public class ProjectileControl : NetworkBehaviour
         None,
         FireA,
         IceA,
-        TripleA
+        TripleA,
+        ExplosionA
     }
 
     // -------------------- Server RPCs --------------------
@@ -204,6 +207,15 @@ public class ProjectileControl : NetworkBehaviour
                 SpecialArrows.Add(arrow.gameObject);
             }
         }
+        if (arrowType == SpecialArrowsType.ExplosionA)
+        {
+            Transform _ExploadingArrowHolder = ExplodingArrowsHolder.transform;
+            foreach (Transform arrow in _ExploadingArrowHolder)
+            {
+                SpecialArrows.Add(arrow.gameObject);
+            }
+        }
+        
     }
     
     private int GetProjectile()
@@ -234,6 +246,7 @@ public class ProjectileControl : NetworkBehaviour
         if (specialType == SpecialArrowsType.FireA) return fireArrowPrefab;
         if (specialType == SpecialArrowsType.IceA) return iceArrowPrefab;
         if (specialType == SpecialArrowsType.TripleA) return tripleArrowPrefab;
+        if (specialType == SpecialArrowsType.ExplosionA) return explosiveArrowPrefab;
         
         return arrowPrefab;
     }
@@ -242,6 +255,7 @@ public class ProjectileControl : NetworkBehaviour
         if (fireArrowsHolder == null) fireArrowsHolder = GameObject.Find("FireArrowHolder");
         if (IceArrowsHolder == null) IceArrowsHolder = GameObject.Find("IceArrowHolder");
         if (TripleArrowsHolder == null) TripleArrowsHolder = GameObject.Find("TripleArrowHolder");
+        if (ExplodingArrowsHolder == null) ExplodingArrowsHolder = GameObject.Find("ExploadingArrowHolder");
 
         if (basicProjectileHolder == null)
             basicProjectileHolder = CompareTag("Mage") ? GameObject.Find("FireboltHolder") : GameObject.Find("ArrowHolder");
@@ -280,8 +294,8 @@ public class ProjectileControl : NetworkBehaviour
             dir = Vector3.right;
 
         SpawnOneArrowServer(start, dir, 0f);
-        SpawnOneArrowServer(start, dir, -45f);
-        SpawnOneArrowServer(start, dir, 45f);
+        SpawnOneArrowServer(start, dir, -20f);
+        SpawnOneArrowServer(start, dir, 20f);
     }
 
     private void SpawnOneArrowServer(Vector3 start, Vector3 baseDir, float angleDeg)

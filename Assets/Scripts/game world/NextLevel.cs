@@ -12,6 +12,9 @@ public class NextLevel : MonoBehaviour
     public List<GameObject> SpriteOnPortal;
     private SaveAllToFile saveManager;
     private Coroutine LevelCountDown;
+    private bool isActivePortal;
+    public GameObject WinScreenUI;
+    private bool isFinalLevel;
 
     private void Awake()
     {
@@ -24,6 +27,9 @@ public class NextLevel : MonoBehaviour
         {
             runes.SetActive(false);
         }
+        isFinalLevel = GameObject.Find("LevelManager").GetComponent<InitiatingEnemys>().IsFinalLevel;
+        isActivePortal = !isFinalLevel ? true : false;
+        if(isFinalLevel) WinScreenUI = GameObject.Find("EndRunUIGameObject").transform.Find("EndRunUI").gameObject;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -31,8 +37,7 @@ public class NextLevel : MonoBehaviour
         if (other.gameObject.layer != PlayerLayer) return;
         
         bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
-        Debug.Log(ngoRunning);
-        if (!ngoRunning)
+        if (!ngoRunning && isActivePortal)
         { 
             LevelCountDown = StartCoroutine(NextLevelCountDown());
         }
@@ -41,7 +46,10 @@ public class NextLevel : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.gameObject.layer != PlayerLayer) return;
-        StopCoroutine(LevelCountDown);
+        
+        bool ngoRunning = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        if(!ngoRunning && isActivePortal)
+            StopCoroutine(LevelCountDown);
         foreach (var runes in SpriteOnPortal)
         {
             runes.SetActive(false);
@@ -63,6 +71,23 @@ public class NextLevel : MonoBehaviour
             yield return new WaitForSeconds(1f);
         }
         saveManager.SaveAll();
-        SceneManager.LoadScene(NextSceneIndex());
+        if (isFinalLevel)
+            WinScreen();
+        else
+        {
+            SceneManager.LoadScene(NextSceneIndex());
+        }
+
+    }
+
+    public void NextLevelActivePortal()
+    {
+        isActivePortal = true;
+    }
+
+    public void WinScreen()
+    {
+        WinScreenUI.GetComponent<EndRunUI>().isDefeat = false;
+        WinScreenUI.SetActive(true);
     }
 }

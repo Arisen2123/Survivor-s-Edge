@@ -109,7 +109,7 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
-  m_Acceleration: 8
+  m_Acceleration: 40
   avoidancePriority: 50
   m_AngularSpeed: 120
   m_StoppingDistance: 0
@@ -265,7 +265,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -435,6 +435,7 @@ MonoBehaviour:
   fireArrowsHolder: {fileID: 0}
   IceArrowsHolder: {fileID: 0}
   TripleArrowsHolder: {fileID: 0}
+  ExplodingArrowsHolder: {fileID: 0}
   arrowType: 0
   SpecialArrowsNumber: 0
   arrowPrefab: {fileID: 0}
@@ -442,6 +443,7 @@ MonoBehaviour:
   fireArrowPrefab: {fileID: 0}
   iceArrowPrefab: {fileID: 0}
   tripleArrowPrefab: {fileID: 0}
+  explosiveArrowPrefab: {fileID: 0}
 --- !u!114 &2670047322368909910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -485,11 +487,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicRegeneration
   ShowTopMostFoldoutHeaderGroup: 1
-  manaRegenRate: 1.2
-  healthRegenRate: 0.6
+  manaRegenRate: 1.4
+  healthRegenRate: 0.8
   playerHealth: {fileID: 11400000, guid: 38a56667717e4c74d8fe5d2793607827, type: 2}
   playerMana: {fileID: 11400000, guid: 1d8ccf6bd346d3646885db25df308011, type: 2}
-  regenerationCooldown: 1
+  regenerationCooldown: 4
   stats: {fileID: 2046156023794961351}
 --- !u!114 &2046156023794961351
 MonoBehaviour:
@@ -517,6 +519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d18e14ac0307f249a0a85dfb6b3554b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFacade
+  spStats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
 --- !u!114 &-5432008667596866504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -648,7 +651,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0.002629757, g: 1, b: 0, a: 1}

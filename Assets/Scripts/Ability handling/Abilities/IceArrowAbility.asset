@@ -15,12 +15,12 @@ MonoBehaviour:
   abilityId: 7
   name: Ice Arrows
   icon: {fileID: -223853020034190254, guid: ac590987ca678554fb62470623822650, type: 3}
-  description: 
-  cooldownTime: 10
+  description: Next five arrows will slow the enemy they hit.
+  cooldownTime: 20
   activeTime: 0
   remainingActiveTime: 0
-  manaCost: 0
-  abilityPointCost: 0
+  manaCost: 20
+  abilityPointCost: 2
   currentCooldownTime: 0
   useAbilityAction:
     m_Name: Spell Slot 3

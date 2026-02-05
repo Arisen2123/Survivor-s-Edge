@@ -3,8 +3,9 @@ using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-public class EndRunUI : MonoBehaviour
+public class EndRunUI : NetworkBehaviour
 {
     private SaveAllToFile saveManager;
     public GameSummary SinglePlayerGameSummary;
@@ -19,10 +20,13 @@ public class EndRunUI : MonoBehaviour
     public bool isDefeat;
     
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
     private void Awake()
     {
         saveManager = GameObject.Find("Controller").GetComponent<SaveAllToFile>();
     }
+
+    
 
     public void OnEnable()
     {
@@ -56,6 +60,12 @@ public class EndRunUI : MonoBehaviour
     {
         if (IsNgoRunning)
         {
+            if (isDefeat && !NetworkManager.Singleton.IsHost) return;
+            
+            NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
+            
+            GameObject.Find("Controller").GetComponent<PauseMenuControls>().ReturnToMenu();
+
             return;
         }
         PlayerHealth.value = PlayerHealth.baseMaxValue;
@@ -70,6 +80,18 @@ public class EndRunUI : MonoBehaviour
             if (isDefeat)
             {
                 gameObject.SetActive(false);
+                isDefeat = false;
+                NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
+                return;
+            }
+            
+            if (NetworkManager.Singleton.IsHost)
+            {
+                foreach (var player in NetworkManager.Singleton.ConnectedClients.Values)
+                {
+                    player.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
+                }
+                NetworkManager.SceneManager.LoadScene("StartingLocation", LoadSceneMode.Single);
             }
             
             NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
@@ -82,4 +104,6 @@ public class EndRunUI : MonoBehaviour
         saveManager.SaveAll();
         SceneManager.LoadScene(1);
     }
+    
+    
 }

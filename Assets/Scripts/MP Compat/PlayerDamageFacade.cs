@@ -5,6 +5,7 @@ public sealed class PlayerDamageFacade : MonoBehaviour
 {
     private PlayerHealthSystem spHealth;
     private PlayerNetStats netStats;
+    [SerializeField] private BaseStatistic spStats;
     private NetworkObject netObj;
     private PlayerGetEffect effects;
     
@@ -24,16 +25,19 @@ public sealed class PlayerDamageFacade : MonoBehaviour
 
     public void ApplyHit(AttackStats.AttackData attack)
     {
+        var modAttack = attack;
         if (!IsMultiplayer)
         {
-            if (spHealth != null) spHealth.TakeHit(attack);
+            if (spStats != null) modAttack.damage -= (modAttack.damage * spStats.baseStr)/10;
+            if (spHealth != null) spHealth.TakeHit(modAttack);
             return;
         }
 
         if (!NetworkManager.Singleton.IsServer) return;
         if (netStats == null) return;
-        
-        netStats.ServerApplyDamage(attack.damage);
+
+        modAttack.damage -= (modAttack.damage * netStats.Strength.Value)/10;
+        netStats.ServerApplyDamage(modAttack.damage);
         
         if (attack.effects != AttackStats.AttackEffectType.None && effects != null)
             effects.ApplyEffect(attack.effects);

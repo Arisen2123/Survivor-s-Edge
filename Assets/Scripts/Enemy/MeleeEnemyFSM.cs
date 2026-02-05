@@ -15,7 +15,8 @@ public class MeleeEnemyFSM : NetworkBehaviour
     public Vector3[] losowePunkty;
     public LayerMask playerLayer;
     private int currentPoint = 0;
-    private PolygonCollider2D EnemyFOV;
+    [HideInInspector] public CapsuleCollider2D capsuleCollider;
+    [HideInInspector] public PolygonCollider2D EnemyFOV;
     public PolygonCollider2D AttackCollider;
     public Transform playerTrack;
     public float coolDownAttack;
@@ -46,6 +47,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
         agent.updateUpAxis = false;
         currentState = EnemyState.Patrol;
         agent.speed = meleeEnemyMovementSpeed;
+        capsuleCollider = GetComponent<CapsuleCollider2D>();
     }
     
     void Update()
@@ -77,6 +79,9 @@ public class MeleeEnemyFSM : NetworkBehaviour
             case EnemyState.ChasePlayer:
                 ChasePlayer();
                 break;
+            case EnemyState.isDefeat:
+                isDefeat();
+                break;
         }
     }
     public enum EnemyState
@@ -84,7 +89,8 @@ public class MeleeEnemyFSM : NetworkBehaviour
         Patrol,
         PlayerInRange,
         Attack,
-        ChasePlayer
+        ChasePlayer,
+        isDefeat
     }
 
     private void Patrol()
@@ -159,6 +165,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
     
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (currentState == EnemyState.isDefeat) return;
         if (other.GetComponent<Player>() != null)
         {
             agent.ResetPath();
@@ -168,6 +175,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
     }
     private void OnTriggerStay2D(Collider2D other)
     {
+        if (currentState == EnemyState.isDefeat) return;
         if (other.GetComponent<Player>() != null)
         {
             EnemyAnimController(playerTrack.position);
@@ -232,6 +240,17 @@ public class MeleeEnemyFSM : NetworkBehaviour
         if (other.GetComponent<Player>() != null)
         {
             currentState = EnemyState.Patrol;
+        }
+    }
+
+    private void isDefeat()
+    {
+        if (capsuleCollider.enabled)
+            capsuleCollider.enabled = false;
+        if (agent.enabled)
+        {
+            agent.isStopped = true;
+            agent.enabled = false; 
         }
     }
 

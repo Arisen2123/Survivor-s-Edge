@@ -24,6 +24,7 @@ GameObject:
   - component: {fileID: -510604547758686977}
   - component: {fileID: -6336260079470152526}
   - component: {fileID: 7660359497966388722}
+  - component: {fileID: 3854560771117355486}
   m_Layer: 7
   m_Name: ExampleEnemy
   m_TagString: Enemy
@@ -94,7 +95,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 2847894867104497665, guid: 1c274d7d4271d2647969c2bce41cf455, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -215,6 +216,31 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 7
+--- !u!114 &2443688108346504176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3742790176135769063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 572873554
+  InScenePlacedSourceGlobalObjectIdHash: 572873554
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &1684183638729323296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,7 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyFSM
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 0
+  expWorth: 5
   currentState: 0
   agent: {fileID: 176798770727442952}
   anim: {fileID: 2940903917133286360}
@@ -236,6 +262,8 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 1024
+  capsuleCollider: {fileID: 0}
+  EnemyFOV: {fileID: 0}
   AttackCollider: {fileID: 3323588453724318936}
   playerTrack: {fileID: 0}
   coolDownAttack: 2
@@ -290,31 +318,6 @@ PolygonCollider2D:
       - {x: -4, y: 4}
       - {x: 4, y: 4}
   m_UseDelaunayMesh: 0
---- !u!114 &2443688108346504176
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3742790176135769063}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 572873554
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
 --- !u!114 &2371294593003853200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -328,9 +331,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 200
-  maxHealth: 100
-  currentHealth: 80
+  expWorth: 5
+  maxHealth: 45
+  currentHealth: 45
   HpBar: {fileID: 8173524209911066947}
   SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}
   NetHealth:
@@ -439,6 +442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &7660359497966388722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452,6 +456,59 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetDispawnOnHit
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &3854560771117355486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3742790176135769063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000003dc99193f5a4d9177a9b4d0e5c8021a0dfdebb9a3c14308896500f1
+  m_ShapePath:
+  - {x: -0.46875, y: -0.5, z: 0}
+  - {x: -0.46875, y: 0.5, z: 0}
+  - {x: 0.46875, y: 0.5, z: 0}
+  - {x: 0.46875, y: -0.5, z: 0}
+  m_ShapePathHash: 0
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 8505484896675855238}
+  m_ShadowShape2DProvider:
+    rid: 1974227725745127514
+  m_ShadowCastingSource: 2
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.46875, y: 0.5, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.2
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.04
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 2
+  m_PreviousShadowShape2DSource: {fileID: 8505484896675855238}
+  references:
+    version: 2
+    RefIds:
+    - rid: 1974227725745127514
+      type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
 --- !u!1 &4658245898261203990
 GameObject:
   m_ObjectHideFlags: 0
@@ -631,7 +688,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
@@ -817,7 +874,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyAttackRange
   ShowTopMostFoldoutHeaderGroup: 1
   Direction: {fileID: 7137263062624177645}
-  baseDamage: 10
+  baseDamage: 12
   effects: 0
   DamageTypeScale: 1
 --- !u!1 &8967223905346007946

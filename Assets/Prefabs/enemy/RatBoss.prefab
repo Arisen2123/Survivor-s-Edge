@@ -21,6 +21,10 @@ GameObject:
   - component: {fileID: 3072335906485455237}
   - component: {fileID: 8273990951125252309}
   - component: {fileID: 6257993407425517984}
+  - component: {fileID: -9055574205530590879}
+  - component: {fileID: 9095992638986333073}
+  - component: {fileID: 6658596873394105774}
+  - component: {fileID: -4953055735180421803}
   m_Layer: 7
   m_Name: RatBoss
   m_TagString: Enemy
@@ -88,7 +92,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1175716595
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: -7945270389654465922, guid: 0210a31efccad714f9e3828e86c23edf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -199,7 +203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1257440684
+  GlobalObjectIdHash: 1226435084
   InScenePlacedSourceGlobalObjectIdHash: 1226435084
   DeferredDespawnTick: 0
   Ownership: 1
@@ -225,14 +229,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RatBossHealth
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 0
-  maxHealth: 50
+  expWorth: 100
+  maxHealth: 200
   currentHealth: 0
   HpBar: {fileID: 0}
+  SinglePlayerGameSummary: {fileID: 11400000, guid: b75a8c85db598994f9c67808d4523af8, type: 2}
   NetHealth:
     m_InternalValue: 0
   NetMaxHealth:
-    m_InternalValue: 50
+    m_InternalValue: 200
 --- !u!114 &2614217439939851366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319,6 +324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af71fdb915ffc374b852c36ddeeaf04e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneNetworkAutoSpawn
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &8273990951125252309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,12 +346,12 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7218130375573738050}
   m_Enabled: 1
-  m_AgentTypeID: -1372625422
+  m_AgentTypeID: 0
   m_Radius: 1.04
-  m_Speed: 1.6
-  m_Acceleration: 8
+  m_Speed: 6.5
+  m_Acceleration: 20
   avoidancePriority: 50
-  m_AngularSpeed: 120
+  m_AngularSpeed: 270
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
@@ -354,3 +360,115 @@ NavMeshAgent:
   m_BaseOffset: 1.7
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &-9055574205530590879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7218130375573738050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 0000000003dc99193f5a4d9177a9b4d0e5c8021a0dfdebb9a3c14308896500f1
+  m_ShapePath:
+  - {x: -1, y: -1.4285736, z: 0}
+  - {x: -1, y: 1.4285736, z: 0}
+  - {x: 1, y: 1.4285736, z: 0}
+  - {x: 1, y: -1.4285736, z: 0}
+  m_ShapePathHash: 0
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 1124595829712149441}
+  m_ShadowShape2DProvider:
+    rid: 1974227725745127517
+  m_ShadowCastingSource: 2
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.6000061, y: 1.0285645, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.4
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.4
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 2
+  m_PreviousShadowShape2DSource: {fileID: 1124595829712149441}
+  references:
+    version: 2
+    RefIds:
+    - rid: 1974227725745127517
+      type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
+--- !u!114 &9095992638986333073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7218130375573738050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eba3188eb4d5ef5439f9edd68ece8cff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatrolPoint
+  radius: 10
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &6658596873394105774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7218130375573738050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb21b7f8b17bf8c40bb48a9fcb639bcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RatBossFSM
+  ShowTopMostFoldoutHeaderGroup: 1
+  expWorth: 100
+  currentState: 0
+  agent: {fileID: 0}
+  anim: {fileID: 0}
+  losowePunkty: []
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 1024
+  WallsLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  playerTrack: {fileID: 0}
+  defenceCooldown: 7
+  PoisonCircle: {fileID: 4152883454904232195, guid: 93152f3ce737b1847a572081f79c984e, type: 3}
+  dashCount: 0
+--- !u!114 &-4953055735180421803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7218130375573738050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebc5c9dacaeb35c47a33add130af6133, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RatBossDamage
+  baseDamage: 50
+  effects: 0
+  DamageTypeScale: 0
