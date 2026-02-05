@@ -23,7 +23,6 @@ public class PlayerGetEffect : MonoBehaviour
     
     private void Awake()
     {
-        //health = GetComponent<EnemyHealth>();
         keybordMovement = GetComponent<Movement>();
         health = GetComponent<IDamageable>();
         netStats = GetComponent<PlayerNetStats>();
@@ -34,7 +33,6 @@ public class PlayerGetEffect : MonoBehaviour
 
     public void ApplyEffect(AttackStats.AttackEffectType effect)
     {
-        Debug.Log($"[PlayerGetEffect] ApplyEffect {effect} on {gameObject.name}, Server={NetworkManager.Singleton?.IsServer}");
         switch (effect)
         {
             case AttackStats.AttackEffectType.Ice:

@@ -162,6 +162,12 @@ public class PlayerNetAbilities : NetworkBehaviour
         if (!IsOwner) return;
         CastSlotServerRpc(slotIndex);
     }
+
+    public void RequestReset()
+    {
+        if (!IsOwner) return;
+        ResetAbilitiesServerRpc();
+    }
     
     //---------- Server RPCs ----------
     
@@ -233,6 +239,22 @@ public class PlayerNetAbilities : NetworkBehaviour
         
         SetCooldown(slotIndex, ability.cooldownTime);
     }
-    
 
+    [ServerRpc]
+    private void ResetAbilitiesServerRpc()
+    {
+        Slot1.Value = 0;
+        Slot2.Value = 0;
+        Slot3.Value = 0;
+        Slot4.Value = 0;
+        Slot5.Value = 0;
+        Slot6.Value = 0;
+        
+        Cooldown1.Value = 0f;
+        Cooldown2.Value = 0f;
+        Cooldown3.Value = 0f;
+        Cooldown4.Value = 0f;
+        Cooldown5.Value = 0f;
+        Cooldown6.Value = 0f;
+    }
 }

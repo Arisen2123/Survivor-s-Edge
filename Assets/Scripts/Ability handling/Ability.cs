@@ -48,7 +48,7 @@ public class Ability : ScriptableObject
         parent.GetComponent<Player>().playerMana.value += manaCost;
     }
 
-    public void SetIcon(Image slotRoot, string componentName = "Spell Icon")
+    public void SetIcon(Image slotRoot, string componentName = "Spell Icon", bool clear = false)
     {
         if (icon == null) return;
         slotRoot.sprite = icon;

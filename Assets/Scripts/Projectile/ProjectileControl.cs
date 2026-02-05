@@ -294,8 +294,8 @@ public class ProjectileControl : NetworkBehaviour
             dir = Vector3.right;
 
         SpawnOneArrowServer(start, dir, 0f);
-        SpawnOneArrowServer(start, dir, -45f);
-        SpawnOneArrowServer(start, dir, 45f);
+        SpawnOneArrowServer(start, dir, -20f);
+        SpawnOneArrowServer(start, dir, 20f);
     }
 
     private void SpawnOneArrowServer(Vector3 start, Vector3 baseDir, float angleDeg)
