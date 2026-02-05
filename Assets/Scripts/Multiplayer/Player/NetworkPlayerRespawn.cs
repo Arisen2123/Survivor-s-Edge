@@ -18,6 +18,7 @@ public class NetworkPlayerRespawn : NetworkBehaviour
     [SerializeField] private int strLossOnDeath = 1;
     [SerializeField] private int dexLossOnDeath = 1;
     [SerializeField] private int intLossOnDeath = 1;
+    [SerializeField] private int critLossOnDeath = 1;
 
     [Header("Soft-despawn (disable across all clients)")]
     [SerializeField] private Behaviour[] disableWhenDead;
@@ -161,6 +162,7 @@ public class NetworkPlayerRespawn : NetworkBehaviour
         stats.Strength.Value = Mathf.Max(0, stats.Strength.Value - strLossOnDeath);
         stats.Agility.Value = Mathf.Max(0, stats.Agility.Value - dexLossOnDeath);
         stats.Intelligence.Value = Mathf.Max(0, stats.Intelligence.Value - intLossOnDeath);
+        stats.CriticalChance.Value = Mathf.Max(0, stats.CriticalChance.Value - critLossOnDeath);
 
         stats.ServerRecomputeDerivedMax();
     }
