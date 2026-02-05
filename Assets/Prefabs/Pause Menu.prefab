@@ -3480,20 +3480,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.InputSystem.Samples.RebindUI.RebindActionUI,
-          Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 556225320361718108}
+      - m_Target: {fileID: 7710929730341042004}
         m_TargetAssemblyTypeName: UnityEngine.InputSystem.Samples.RebindUI.RebindActionUI,
           Assembly-CSharp
         m_MethodName: ResetToDefault
@@ -3506,7 +3493,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1650948943983897016}
+      - m_Target: {fileID: 1400577650594984218}
         m_TargetAssemblyTypeName: UnityEngine.InputSystem.Samples.RebindUI.RebindActionUI,
           Assembly-CSharp
         m_MethodName: ResetToDefault
@@ -3637,6 +3624,32 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 6915008213526125088}
+        m_TargetAssemblyTypeName: UnityEngine.InputSystem.Samples.RebindUI.RebindActionUI,
+          Assembly-CSharp
+        m_MethodName: ResetToDefault
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 163969756860665482}
+        m_TargetAssemblyTypeName: UnityEngine.InputSystem.Samples.RebindUI.RebindActionUI,
+          Assembly-CSharp
+        m_MethodName: ResetToDefault
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 348894051814620757}
         m_TargetAssemblyTypeName: UnityEngine.InputSystem.Samples.RebindUI.RebindActionUI,
           Assembly-CSharp
         m_MethodName: ResetToDefault
@@ -8514,33 +8527,33 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2158465cafdc864399abef5d0709892, type: 3}
+--- !u!114 &163969756860665482 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1605915935339078050, guid: e2158465cafdc864399abef5d0709892, type: 3}
+  m_PrefabInstance: {fileID: 1445608926808649512}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc11d99b1a6682f4cbc4aba1fcd9ac5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &348894051814620757 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1213809032246595965, guid: e2158465cafdc864399abef5d0709892, type: 3}
+  m_PrefabInstance: {fileID: 1445608926808649512}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc11d99b1a6682f4cbc4aba1fcd9ac5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &461371474774990358 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1326533572607488318, guid: e2158465cafdc864399abef5d0709892, type: 3}
   m_PrefabInstance: {fileID: 1445608926808649512}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &556225320361718108 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1420831066518511220, guid: e2158465cafdc864399abef5d0709892, type: 3}
-  m_PrefabInstance: {fileID: 1445608926808649512}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc11d99b1a6682f4cbc4aba1fcd9ac5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1650948943983897016 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 209009436527117968, guid: e2158465cafdc864399abef5d0709892, type: 3}
-  m_PrefabInstance: {fileID: 1445608926808649512}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc11d99b1a6682f4cbc4aba1fcd9ac5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &3698957748239188886 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2835723852148501694, guid: e2158465cafdc864399abef5d0709892, type: 3}
@@ -9199,6 +9212,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc11d99b1a6682f4cbc4aba1fcd9ac5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1400577650594984218 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7163736786014787393, guid: 61ca4e086a64f404d86855b650922757, type: 3}
+  m_PrefabInstance: {fileID: 8071978119958881883}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc11d99b1a6682f4cbc4aba1fcd9ac5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1424037319635990944 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7189538517273452539, guid: 61ca4e086a64f404d86855b650922757, type: 3}
@@ -9279,6 +9303,17 @@ MonoBehaviour:
 --- !u!114 &6953519500036032561 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1187455454913605226, guid: 61ca4e086a64f404d86855b650922757, type: 3}
+  m_PrefabInstance: {fileID: 8071978119958881883}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc11d99b1a6682f4cbc4aba1fcd9ac5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7710929730341042004 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1947759462968594703, guid: 61ca4e086a64f404d86855b650922757, type: 3}
   m_PrefabInstance: {fileID: 8071978119958881883}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}

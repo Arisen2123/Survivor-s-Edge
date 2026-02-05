@@ -377,7 +377,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ReferenceResolution: {x: 2560, y: 1440}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -22626,21 +22626,13 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
-  pauseActionPlayerMouse:
-    m_Name: Pause Action Player Mouse
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 244ca265-2a99-4cf1-9c74-13f4d6e96acf
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings: []
-    m_Flags: 0
   pauseMenuObj: {fileID: 105612557}
   pauseOptionsObj: {fileID: 105612561}
   pauseControlsObj: {fileID: 105612560}
   pauseSettingsObj: {fileID: 105612559}
   pauseGameOptionsObj: {fileID: 105612560}
   confirmUnsavedObj: {fileID: 105612558}
+  confirmPopUpObj: {fileID: 0}
   actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   menuSceneName: MainMenu
 --- !u!114 &844582462
@@ -33440,6 +33432,7 @@ GameObject:
   - component: {fileID: 1308296695}
   - component: {fileID: 1308296697}
   - component: {fileID: 1308296696}
+  - component: {fileID: 1308296699}
   - component: {fileID: 1308296698}
   m_Layer: 5
   m_Name: BackgroundAndBorder
@@ -33467,7 +33460,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 498}
+  m_AnchoredPosition: {x: 0, y: 650}
   m_SizeDelta: {x: 600, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1308296696
@@ -33521,6 +33514,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetDispawnOnHit
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &1308296699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308296694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2493721628
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &1311323740
 GameObject:
   m_ObjectHideFlags: 0

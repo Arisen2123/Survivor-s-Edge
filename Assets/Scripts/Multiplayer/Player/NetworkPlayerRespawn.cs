@@ -106,7 +106,8 @@ public class NetworkPlayerRespawn : NetworkBehaviour
             
             // Hide/disable this player for everyone (your "SetActive(false)" effect)
             Rigidbody2D rb = GetComponent<Rigidbody2D>();
-            rb.linearVelocity = Vector2.zero;
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
+            // rb.linearVelocity = Vector2.zero;
             SetAvatarActiveClientRpc(false);
 
             // Show UI only for the owning client (also starts spectate locally)
@@ -178,6 +179,9 @@ public class NetworkPlayerRespawn : NetworkBehaviour
         
         if (respawnPoint != null)
         {
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            rb.constraints = RigidbodyConstraints2D.None;
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
             GetComponent<NetworkTransform>().Teleport(respawnPoint.position, Quaternion.identity, transform.lossyScale);
         }
         IsAlive.Value = true;

@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public class TimeManager : MonoBehaviour
@@ -5,6 +6,8 @@ public class TimeManager : MonoBehaviour
     public static TimeManager Instance { get; private set; }
     private float currentTime;
     private bool isRunning;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
     void Awake()
     {
