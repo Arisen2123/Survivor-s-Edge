@@ -8,6 +8,12 @@ public class SaveAllToFile : MonoBehaviour
     public List<ScriptableObject> objectsToSave;
     private SaveDataWrapper runtimeData = new SaveDataWrapper();
     private string path;
+    
+    [SerializeField] private PlayerExperience playerExperience;
+    [SerializeField] private PlayerResource playerHealth;
+    [SerializeField] private PlayerResource playerMana;
+    [SerializeField] private HUDAbilities mageHUD;
+    [SerializeField] private HUDAbilities hunterHUD;
 
     void Awake()
     {
@@ -71,6 +77,7 @@ public class SaveAllToFile : MonoBehaviour
         
         if (!File.Exists(path))
         {
+            ResetToBasicParams();
             Debug.LogWarning($"Save file not found at {path}");
             return;
         }
@@ -140,6 +147,33 @@ public class SaveAllToFile : MonoBehaviour
     {
         runtimeData.entries.RemoveAll(e => e.objectName == dataName);
         SaveAll();
+    }
+
+    private void ResetToBasicParams()
+    {
+        playerExperience.abilityPoints = 0;
+        playerExperience.level = 1;
+        playerExperience.maxLevel = 12;
+        playerExperience.maxValue = 150;
+        playerExperience.value = 0;
+
+        playerHealth.value = 90;
+        playerHealth.maxValue = 90;
+        playerHealth.baseMaxValue = 90;
+
+        playerMana.value = 100;
+        playerMana.maxValue = 100;
+        playerMana.baseMaxValue = 100;
+
+        for (int i = 0; i < mageHUD.abilities.Count; i++)
+        {
+            mageHUD.abilities[i] = null;
+        }
+
+        for (int i = 0; i < hunterHUD.abilities.Count; i++)
+        {
+            hunterHUD.abilities[i] = null;
+        }
     }
 }
 
