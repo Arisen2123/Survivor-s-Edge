@@ -16,11 +16,11 @@ MonoBehaviour:
   name: ExploadingArrow
   icon: {fileID: 8819244885894295575, guid: fc75896d127e1404485ce71078525c94, type: 3}
   description: The next three arrows detonate on impact, damaging nearby enemies.
-  cooldownTime: 6
+  cooldownTime: 15
   activeTime: 0
   remainingActiveTime: 0
-  manaCost: 0
-  abilityPointCost: 0
+  manaCost: 30
+  abilityPointCost: 2
   currentCooldownTime: 2.545318
   useAbilityAction:
     m_Name: Spell Slot 5

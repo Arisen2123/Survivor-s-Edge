@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class DisableAllInChild : MonoBehaviour
 {
-    void Start()
+    void Awake()
     {
         var children = gameObject.GetComponentsInChildren<Transform>();
     

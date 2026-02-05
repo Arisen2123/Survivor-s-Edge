@@ -454,7 +454,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   playerTrack: {fileID: 0}
-  defenceCooldown: 10
+  defenceCooldown: 7
   PoisonCircle: {fileID: 4152883454904232195, guid: 93152f3ce737b1847a572081f79c984e, type: 3}
   dashCount: 0
 --- !u!114 &-4953055735180421803

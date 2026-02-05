@@ -11,6 +11,7 @@ public class HunterEnemyHealth : NetworkBehaviour, IDamageable
     public float maxHealth = 75f;
     public float currentHealth;
     private AttackEffects effects;
+    private HunterEnemyFSM fsm;
     public Image HpBar;
     private SpriteRenderer SR;
     public GameSummary SinglePlayerGameSummary;
@@ -27,7 +28,7 @@ public class HunterEnemyHealth : NetworkBehaviour, IDamageable
         currentHealth = maxHealth;
         effects = GetComponent<AttackEffects>();
         SR = GetComponent<SpriteRenderer>();
-        
+        fsm = GetComponent<HunterEnemyFSM>();
         if (!IsNgoRunning) RefreshBar(currentHealth, maxHealth);
     }
     
@@ -115,7 +116,7 @@ public class HunterEnemyHealth : NetworkBehaviour, IDamageable
     private void Die()
     {
         Animator anim = GetComponent<Animator>();
-        
+        fsm.currentState = HunterEnemyFSM.EnemyState.IsDefeat;
         anim.SetTrigger("isDead");
         anim.SetBool("CanAttack", false);
     }
