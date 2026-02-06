@@ -491,6 +491,7 @@ public class UpgradeManager : MonoBehaviour
             
             stats = new PlayerStats { MaxPoint = 5 };
             lastKnownAbilityPoints = netStats.AbilityPoints.Value;
+            mpUiDirty = true;
         }
     }
 }
