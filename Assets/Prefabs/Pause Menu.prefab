@@ -1783,6 +1783,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SettingsHandler
   vSyncToggle: {fileID: 0}
   limitFPSText: {fileID: 5034243106197370914}
+  limitFPSSlider: {fileID: 5828745893077917113}
   maxFPS: 200
 --- !u!1 &1964637147940292759
 GameObject:
@@ -6577,6 +6578,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SettingsHandler
   vSyncToggle: {fileID: 2474473970744495361}
   limitFPSText: {fileID: 0}
+  limitFPSSlider: {fileID: 0}
   maxFPS: 200
 --- !u!1 &7315909299006306887
 GameObject:

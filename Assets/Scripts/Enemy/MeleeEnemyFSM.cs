@@ -208,6 +208,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
         else
         {
             currentState = EnemyState.Patrol;
+            agent.ResetPath();
         }
     }
 

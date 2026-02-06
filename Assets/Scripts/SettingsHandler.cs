@@ -7,6 +7,7 @@ public class SettingsHandler : MonoBehaviour
 {
     public Toggle vSyncToggle;
     public TMP_Text limitFPSText;
+    public Slider limitFPSSlider;
 
     public int maxFPS = 200;
     private int currentVSync;
@@ -31,8 +32,16 @@ public class SettingsHandler : MonoBehaviour
 
         if (limitFPSText != null)
         {
-            if (currentFPS == -1) limitFPSText.text = $"Limit FPS: Unlimited";
-            else limitFPSText.text = $"Limit FPS: {currentFPS}";
+            if (currentFPS == -1)
+            {
+                if (limitFPSSlider != null) limitFPSSlider.value = (float)currentFPS/maxFPS;
+                limitFPSText.text = $"Limit FPS: Unlimited";
+            }
+            else
+            {
+                if (limitFPSSlider != null) limitFPSSlider.value = (float)currentFPS/maxFPS;
+                limitFPSText.text = $"Limit FPS: {currentFPS}";
+            }
         }
     }
 

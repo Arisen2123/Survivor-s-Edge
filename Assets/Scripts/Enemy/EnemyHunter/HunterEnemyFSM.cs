@@ -236,6 +236,7 @@ public class HunterEnemyFSM : NetworkBehaviour
         else
         {
             currentState = EnemyState.Patrol;
+            agent.ResetPath();
         }
     }
 
