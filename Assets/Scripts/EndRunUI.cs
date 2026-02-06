@@ -40,6 +40,9 @@ public class EndRunUI : NetworkBehaviour
         {
             enemiesCounterValue.text = SinglePlayerGameSummary.defeatedEnemies.ToString();
             expValue.text = SinglePlayerGameSummary.CollectedExp.ToString();
+            
+            TimeManager.Instance.StopTimer();
+            TimeManager.Instance.ResetTimer();
         }
         else
         {
@@ -50,10 +53,10 @@ public class EndRunUI : NetworkBehaviour
             
             enemiesCounterValue.text = enemiesKilled.ToString();
             expValue.text = xpCollected.ToString();
+            
+            TimeManager.Instance.ResetTimer();
         }
         
-        TimeManager.Instance.StopTimer();
-        TimeManager.Instance.ResetTimer();
     }
     
     public void BackToMenu()

@@ -95,7 +95,9 @@ public class PortalHandlerMultiplayer : NetworkBehaviour
         }
         
         isFinalLevel = GameObject.Find("LevelManager").GetComponent<InitiatingEnemys>().IsFinalLevel;
-        PortalActive.Value = !isFinalLevel ? true : false;
+        
+        if (NetworkManager.Singleton.IsServer) PortalActive.Value = !isFinalLevel ? true : false;
+        
         if(isFinalLevel && WinScreenUI == null) WinScreenUI = GameObject.Find("EndRunUIGameObject").transform.Find("EndRunUI").gameObject;
 
         foreach (var rune in SpriteOnPortal)
