@@ -62,8 +62,8 @@ public class PauseMenuControls : MonoBehaviour
 
     public void PauseResume()
     {
-        pauseOptionsObj.SetActive(true);
-        pauseMenuObj.SetActive(false);
+        // pauseOptionsObj.SetActive(true);
+        // pauseMenuObj.SetActive(false);
         actions.FindActionMap("UI").Enable();
         actions.FindActionMap("Player").Enable();
     }
@@ -191,7 +191,6 @@ public class PauseMenuControls : MonoBehaviour
         {
             actions.FindActionMap("Player").Disable();
             actions.FindActionMap("UI").Enable();
-            HideAllSecondaryOptions();
             pauseMenuObj.SetActive(true);
         }
         else if (pauseActionUI.WasPressedThisFrame())
@@ -223,6 +222,7 @@ public class PauseMenuControls : MonoBehaviour
             }
             else
             {
+                ResetPauseMenu();
                 PauseResume();
             }
         }
@@ -260,13 +260,15 @@ public class PauseMenuControls : MonoBehaviour
         }
     }
 
-    private void HideAllSecondaryOptions()
+    private void ResetPauseMenu()
     {
-    pauseControlsObj.SetActive(false);
-    pauseSettingsObj.SetActive(false);
-    pauseGameOptionsObj.SetActive(false);
-    confirmUnsavedObj.SetActive(false);
-    confirmPopUpObj.SetActive(false);
+        pauseMenuObj.SetActive(true);
+        pauseOptionsObj.SetActive(true);
+        pauseControlsObj.SetActive(false);
+        pauseSettingsObj.SetActive(false);
+        pauseGameOptionsObj.SetActive(false);
+        confirmUnsavedObj.SetActive(false);
+        confirmPopUpObj.SetActive(false);
     }
 
 }

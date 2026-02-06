@@ -7766,6 +7766,14 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1213809032246595965, guid: e2158465cafdc864399abef5d0709892, type: 3}
+      propertyPath: m_RebindText
+      value: 
+      objectReference: {fileID: 4624592511044760980}
+    - target: {fileID: 1213809032246595965, guid: e2158465cafdc864399abef5d0709892, type: 3}
+      propertyPath: m_RebindOverlay
+      value: 
+      objectReference: {fileID: 7447425359503150326}
     - target: {fileID: 1250138788728179876, guid: e2158465cafdc864399abef5d0709892, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -7858,6 +7866,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1605915935339078050, guid: e2158465cafdc864399abef5d0709892, type: 3}
+      propertyPath: m_RebindText
+      value: 
+      objectReference: {fileID: 4624592511044760980}
+    - target: {fileID: 1605915935339078050, guid: e2158465cafdc864399abef5d0709892, type: 3}
+      propertyPath: m_RebindOverlay
+      value: 
+      objectReference: {fileID: 7447425359503150326}
     - target: {fileID: 1983724802378285213, guid: e2158465cafdc864399abef5d0709892, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -8776,6 +8792,14 @@ PrefabInstance:
       propertyPath: m_RebindOverlay
       value: 
       objectReference: {fileID: 7447425359503150326}
+    - target: {fileID: 1947759462968594703, guid: 61ca4e086a64f404d86855b650922757, type: 3}
+      propertyPath: m_RebindText
+      value: 
+      objectReference: {fileID: 4624592511044760980}
+    - target: {fileID: 1947759462968594703, guid: 61ca4e086a64f404d86855b650922757, type: 3}
+      propertyPath: m_RebindOverlay
+      value: 
+      objectReference: {fileID: 7447425359503150326}
     - target: {fileID: 2142397853590016688, guid: 61ca4e086a64f404d86855b650922757, type: 3}
       propertyPath: m_RebindText
       value: 
@@ -8976,6 +9000,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7163736786014787393, guid: 61ca4e086a64f404d86855b650922757, type: 3}
+      propertyPath: m_RebindText
+      value: 
+      objectReference: {fileID: 4624592511044760980}
+    - target: {fileID: 7163736786014787393, guid: 61ca4e086a64f404d86855b650922757, type: 3}
+      propertyPath: m_RebindOverlay
+      value: 
+      objectReference: {fileID: 7447425359503150326}
     - target: {fileID: 7189538517273452536, guid: 61ca4e086a64f404d86855b650922757, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1

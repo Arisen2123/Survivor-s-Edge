@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 [CreateAssetMenu]
@@ -84,6 +85,11 @@ public class ChainLightining : Ability
     {
         netStats = caster.GetComponent<PlayerNetStats>();
         
+        ProjectileDamageSource dmgSource = caster.GetComponent<ProjectileDamageSource>();
+        if (dmgSource == null)
+            dmgSource = caster.gameObject.AddComponent<ProjectileDamageSource>();
+        dmgSource.InitFromShooter(caster.gameObject);
+        
         Transform initialTarget = FindNearestTarget(caster.position, null);
 
         if (initialTarget == null)
@@ -96,8 +102,6 @@ public class ChainLightining : Ability
         Vector2 fromPosition = caster.position;
         int jumps = 0;
         
-        Debug.Log(currentTarget);
-        
         while (currentTarget != null && jumps <= maxJumps && remainingActiveTime >= 0)
         {
             SpawnLightningEffect(fromPosition, currentTarget.position, jumps, caster);
@@ -109,7 +113,7 @@ public class ChainLightining : Ability
             if (!hitTargets.Contains(currentTarget))
             {
                 InterfaceDamageable.IDamageable enemy = currentTarget.gameObject.GetComponent<InterfaceDamageable.IDamageable>();
-                enemy.TakeHit(MagicalDamage(jumps+1));
+                enemy.TakeHit(MagicalDamage(jumps+1), dmgSource);
             }
             
             hitTargets.Add(currentTarget);

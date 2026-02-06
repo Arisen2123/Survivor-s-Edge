@@ -117,9 +117,9 @@ MonoBehaviour:
   m_ActiveFontFeatures: 6e72656b
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
+  m_isRichText: 0
+  m_EmojiFallbackSupport: 0
+  m_parseCtrlCharacters: 0
   m_isOrthographic: 1
   m_isCullingEnabled: 0
   m_horizontalMapping: 0
@@ -1118,7 +1118,7 @@ MonoBehaviour:
     m_TrimEdge: 0.3
     m_FlipX: 0
     m_FlipY: 0
-    m_InitialTrim: 0.04
+    m_InitialTrim: 0
   m_CastingOption: 1
   m_PreviousTrimEdge: 0.3
   m_PreviousEdgeProcessing: 1
@@ -1150,6 +1150,7 @@ MonoBehaviour:
   strLossOnDeath: 1
   dexLossOnDeath: 1
   intLossOnDeath: 1
+  critLossOnDeath: 1
   disableWhenDead:
   - {fileID: -8730518436759826485}
   - {fileID: 6889099065722528320}

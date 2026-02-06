@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 32319927643532558}
   - component: {fileID: 1722443852628764567}
   - component: {fileID: 4880042548848248861}
+  - component: {fileID: 8280207074788444673}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -1159,6 +1160,7 @@ MonoBehaviour:
   strLossOnDeath: 1
   dexLossOnDeath: 1
   intLossOnDeath: 1
+  critLossOnDeath: 1
   disableWhenDead:
   - {fileID: -7619169114647142288}
   - {fileID: 3690465964899527696}
@@ -1196,6 +1198,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SessionReturnToMenuRpc
   ShowTopMostFoldoutHeaderGroup: 1
   menuSceneName: MainMenu
+--- !u!114 &8280207074788444673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd958bc043fc7374890d9cc4ea02ef0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileDamageSource
 --- !u!1 &3848606217664100795
 GameObject:
   m_ObjectHideFlags: 0
@@ -1494,9 +1508,9 @@ MonoBehaviour:
   m_ActiveFontFeatures: 6e72656b
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
+  m_isRichText: 0
+  m_EmojiFallbackSupport: 0
+  m_parseCtrlCharacters: 0
   m_isOrthographic: 1
   m_isCullingEnabled: 0
   m_horizontalMapping: 0
