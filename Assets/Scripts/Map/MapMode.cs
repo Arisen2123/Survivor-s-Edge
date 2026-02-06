@@ -17,7 +17,7 @@ public class MapMode : MonoBehaviour
         MinimapUI.SetActive(false);
         slider.minValue = 2f;
         slider.maxValue = 40f;
-        slider.value = MapCamera.orthographicSize;
+        slider.value = 20f;
     }
 
     private void Update()

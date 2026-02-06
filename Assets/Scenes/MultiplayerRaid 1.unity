@@ -12029,7 +12029,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a04958c37a95cf241a84b8fe50dfedc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SliderScroll
-  scrollSpeed: 100
+  scrollSpeed: 200
 --- !u!1001 &820002280
 PrefabInstance:
   m_ObjectHideFlags: 0
