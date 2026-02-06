@@ -23,7 +23,8 @@ public class CustomCursor : MonoBehaviour
                     Cursor.SetCursor(cursorGround, new Vector2(20, 5), CursorMode.Auto); 
                     break;
                 case 7: 
-                    Cursor.SetCursor(cursorEnemy, new Vector2(0, 0), CursorMode.Auto); 
+                    Cursor.SetCursor(cursorEnemy, new Vector2(0, 0), CursorMode.Auto);
+                    if (hit.isTrigger) Cursor.SetCursor(cursorGround, new Vector2(20, 5), CursorMode.Auto);
                     break;
                 default:
                     Cursor.SetCursor(cursorDisable, new Vector2(20, 5), CursorMode.Auto); 

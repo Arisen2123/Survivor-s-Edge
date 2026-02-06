@@ -52,6 +52,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
     
     void Update()
     {
+        if (currentState == EnemyState.isDefeat && !capsuleCollider.enabled) return;
         if (!IsNgoRunning)
         {
             TickAi();
@@ -126,6 +127,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
 
     private void EnemyAnimController(Vector3 DestinationPoint)
     {
+        if (currentState == EnemyState.isDefeat) return;
         Vector2 animMovement = (DestinationPoint - transform.position).normalized;
         Vector2[] EnemyFovPoints = EnemyFOV.GetPath(0);
         if (math.abs(animMovement.x) > math.abs(animMovement.y))
@@ -196,6 +198,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
     public void ChasePlayer()
     {
         //if (currentState != EnemyState.Patrol) return;
+        if (currentState == EnemyState.isDefeat) return;
         Collider2D player = Physics2D.OverlapCircle(transform.position, 8f, playerLayer);
         if (player != null)
         {
@@ -236,6 +239,7 @@ public class MeleeEnemyFSM : NetworkBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
+        if (currentState == EnemyState.isDefeat) return;
         if (inAttackAnim) return;
         if (other.GetComponent<Player>() != null)
         {

@@ -13,7 +13,7 @@ public class MapMode : MonoBehaviour
     private void OnEnable()
     {
         MapCamera.targetTexture = FullmapTexture;
-        MapCamera.GetComponent<MinimapFollow>().enabled = false;
+        //MapCamera.GetComponent<MinimapFollow>().enabled = false;
         MinimapUI.SetActive(false);
         slider.minValue = 2f;
         slider.maxValue = 40f;
@@ -30,7 +30,7 @@ public class MapMode : MonoBehaviour
         if (MapCamera != null)
         {
             MapCamera.targetTexture = MinimapTexture;
-            MapCamera.GetComponent<MinimapFollow>().enabled = true;
+            //MapCamera.GetComponent<MinimapFollow>().enabled = true;
             MapCamera.orthographicSize = 8f;
             MinimapUI.SetActive(true);
         }
