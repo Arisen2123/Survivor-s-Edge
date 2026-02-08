@@ -6814,7 +6814,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4166239326176976261, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
       propertyPath: m_text
-      value: Knight
+      value: '(Coming Soon)
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4166239326176976261, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5874313736317571101, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5874313736317571101, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
+      propertyPath: m_Interactable
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5874313736317571101, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -7007,6 +7021,22 @@ PrefabInstance:
     - target: {fileID: 6572957154950249080, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8772541357488148119, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
+      propertyPath: m_Color.a
+      value: 0.78431374
+      objectReference: {fileID: 0}
+    - target: {fileID: 8772541357488148119, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
+      propertyPath: m_Color.b
+      value: 0.6509434
+      objectReference: {fileID: 0}
+    - target: {fileID: 8772541357488148119, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
+      propertyPath: m_Color.g
+      value: 0.6509434
+      objectReference: {fileID: 0}
+    - target: {fileID: 8772541357488148119, guid: b9ae2f9f4b913c74ba4039da84af5abb, type: 3}
+      propertyPath: m_Color.r
+      value: 0.6509434
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
