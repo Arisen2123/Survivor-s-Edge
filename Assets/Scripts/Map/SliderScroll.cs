@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class SliderScroll : MonoBehaviour
 {
-    public float scrollSpeed = 0.1f;
+    public float scrollSpeed = 200f;
     private Slider slider;
 
     void Awake()

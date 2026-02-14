@@ -60,7 +60,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: -1175716595
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!114 &880410973458228571
 MonoBehaviour:
@@ -162,7 +162,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: -1175716595
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!114 &1619497308781912786
 MonoBehaviour:
@@ -217,7 +217,6 @@ GameObject:
   - component: {fileID: 3636311342469463663}
   - component: {fileID: 398947186358334107}
   - component: {fileID: 3123839427755751082}
-  - component: {fileID: 7870428680440812921}
   - component: {fileID: 342907705541115497}
   - component: {fileID: 7859782110808886697}
   - component: {fileID: 4677753935471718633}
@@ -250,6 +249,7 @@ GameObject:
   - component: {fileID: 32319927643532558}
   - component: {fileID: 1722443852628764567}
   - component: {fileID: 4880042548848248861}
+  - component: {fileID: 8280207074788444673}
   m_Layer: 10
   m_Name: Player - Multiplayer (Mage)
   m_TagString: Mage
@@ -365,47 +365,11 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!58 &7870428680440812921
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3427841515097531402}
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
 --- !u!70 &342907705541115497
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -440,8 +404,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.17457241}
-  m_Size: {x: 0.57, y: 0.6308552}
+  m_Offset: {x: 0, y: -0.1731062}
+  m_Size: {x: 0.57, y: 0.6337877}
   m_Direction: 0
 --- !u!212 &7859782110808886697
 SpriteRenderer:
@@ -1159,12 +1123,12 @@ MonoBehaviour:
   strLossOnDeath: 1
   dexLossOnDeath: 1
   intLossOnDeath: 1
+  critLossOnDeath: 1
   disableWhenDead:
   - {fileID: -7619169114647142288}
   - {fileID: 3690465964899527696}
   collidersToDisable:
   - {fileID: 342907705541115497}
-  - {fileID: 7870428680440812921}
   renderersToDisable:
   - {fileID: 7859782110808886697}
   IsAlive:
@@ -1196,6 +1160,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SessionReturnToMenuRpc
   ShowTopMostFoldoutHeaderGroup: 1
   menuSceneName: MainMenu
+--- !u!114 &8280207074788444673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3427841515097531402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd958bc043fc7374890d9cc4ea02ef0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileDamageSource
 --- !u!1 &3848606217664100795
 GameObject:
   m_ObjectHideFlags: 0
@@ -1494,9 +1470,9 @@ MonoBehaviour:
   m_ActiveFontFeatures: 6e72656b
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
+  m_isRichText: 0
+  m_EmojiFallbackSupport: 0
+  m_parseCtrlCharacters: 0
   m_isOrthographic: 1
   m_isCullingEnabled: 0
   m_horizontalMapping: 0

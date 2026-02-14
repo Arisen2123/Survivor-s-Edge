@@ -7,13 +7,12 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Samples.RebindUI;
 using UnityEngine.SceneManagement;
 
-public class PauseMenuControls : MonoBehaviour
+public class PauseMenuControls : NetworkBehaviour
 {
     public GameObject Player;
     
     public InputAction pauseActionUI;
     public InputAction pauseActionPlayer;
-    public InputAction pauseActionPlayerMouse;
     
     [SerializeField] private GameObject pauseMenuObj;
     [SerializeField] private GameObject pauseOptionsObj;
@@ -21,6 +20,7 @@ public class PauseMenuControls : MonoBehaviour
     [SerializeField] private GameObject pauseSettingsObj;
     [SerializeField] private GameObject pauseGameOptionsObj;
     [SerializeField] private GameObject confirmUnsavedObj;
+    [SerializeField] private GameObject confirmPopUpObj;
     
     public InputActionAsset actions;
     
@@ -62,8 +62,9 @@ public class PauseMenuControls : MonoBehaviour
 
     public void PauseResume()
     {
+        pauseOptionsObj.SetActive(true);
         pauseMenuObj.SetActive(false);
-        actions.FindActionMap("UI").Enable();
+        actions.FindActionMap("UI").Disable();
         actions.FindActionMap("Player").Enable();
     }
     public void ExitGame()
@@ -100,12 +101,12 @@ public class PauseMenuControls : MonoBehaviour
         if (NetworkManager.Singleton.IsHost)
         {
             StartCoroutine(HostReturnEveryoneToMenuThenShutdown());
+            LateJoinBlocker.ServerResetRaidStarted();
         }
         else
         {
             StartCoroutine(ClientReturnToMenuRoutine());
         }
-        
     }
 
     private IEnumerator ClientReturnToMenuRoutine()
@@ -179,14 +180,15 @@ public class PauseMenuControls : MonoBehaviour
     
     private void Awake()
     {
-        pauseActionPlayerMouse = actions.FindAction("Player(Mouse)/Pause");
         pauseActionPlayer = actions.FindAction("Player/Pause");
         pauseActionUI = actions.FindAction("UI/Pause");
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         if (pauseActionUI == null || pauseActionPlayer == null) return;
+        
+        
         if (pauseActionPlayer.WasPressedThisFrame())
         {
             actions.FindActionMap("Player").Disable();
@@ -197,29 +199,46 @@ public class PauseMenuControls : MonoBehaviour
         {
             if (actions.SaveBindingOverridesAsJson() != PlayerPrefs.GetString("rebinds"))
             {
-                confirmUnsavedObj.SetActive(true);
+                if (!confirmUnsavedObj.activeSelf) confirmUnsavedObj.SetActive(true);
+                return;
             }
-            else if (pauseSettingsObj.activeSelf)
+            
+            if (pauseSettingsObj.activeSelf)
             {
                 pauseSettingsObj.SetActive(false);
                 pauseOptionsObj.SetActive(true);
+                return;
             }
-            else if (pauseControlsObj.activeSelf)
+            
+            if (pauseControlsObj.activeSelf)
             {
                 pauseControlsObj.SetActive(false);
                 pauseSettingsObj.SetActive(true);
+                return;
             }
-            else if (pauseGameOptionsObj.activeSelf)
+            
+            if (pauseGameOptionsObj.activeSelf)
             {
                 pauseGameOptionsObj.SetActive(false);
                 pauseSettingsObj.SetActive(true);
+                return;
             }
-            else
+            
+            if (confirmPopUpObj.activeSelf)
             {
-                PauseResume();
+                confirmPopUpObj.SetActive(false);
                 pauseOptionsObj.SetActive(true);
+                return;
+            }
+            
+            if (pauseOptionsObj.activeSelf)
+            {
+                ResetPauseMenu();
+                PauseResume();
+                return;
             }
         }
+        // 
     }
 
     private void OnClientDisconnected(ulong clientId)
@@ -252,6 +271,17 @@ public class PauseMenuControls : MonoBehaviour
             t += Time.unscaledDeltaTime;
             yield return null;
         }
+    }
+
+    private void ResetPauseMenu()
+    {
+        pauseMenuObj.SetActive(true);
+        pauseOptionsObj.SetActive(true);
+        pauseControlsObj.SetActive(false);
+        pauseSettingsObj.SetActive(false);
+        pauseGameOptionsObj.SetActive(false);
+        confirmUnsavedObj.SetActive(false);
+        confirmPopUpObj.SetActive(false);
     }
 
 }

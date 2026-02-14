@@ -1,29 +1,75 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public class TimeManager : MonoBehaviour
 {
-    public static TimeManager Instance { get; private set; }
-    private float currentTime;
+    private static TimeManager localInstance;
+    
+    public static TimeManager Instance
+    {
+        get
+        {
+            if (localInstance == null)
+            {
+                localInstance = FindFirstObjectByType<TimeManager>();
+            }
+            return localInstance;
+        }
+    }
+
+    public float currentTime;
     private bool isRunning;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
     void Awake()
     {
-        if (Instance == null)
+        // Allow one TimeManager per client, persistent across scenes
+        if (localInstance == null)
         {
-            Instance = this;
+            localInstance = this;
             DontDestroyOnLoad(gameObject);
         }
-        else
+        else if (localInstance != this)
         {
+            // Another TimeManager already exists for this client - destroy duplicate
             Destroy(gameObject);
         }
     }
+
+    void OnDestroy()
+    {
+        if (localInstance == this)
+        {
+            localInstance = null;
+        }
+    }
+
     void Update()
     {
-        if (isRunning) currentTime += Time.deltaTime;
+        if (isRunning)
+        {
+            currentTime += Time.deltaTime;
+        }
     }
-    public void StartTimer() => isRunning = true;
-    public void StopTimer() => isRunning = false;
-    public void ResetTimer() => currentTime = 0;
-    public float GetTime() => currentTime;
+
+    public void StartTimer()
+    {
+        isRunning = true;
+    }
+
+    public void StopTimer()
+    {
+        isRunning = false;
+    }
+
+    public void ResetTimer()
+    {
+        currentTime = 0;
+    }
+
+    public float GetTime()
+    {
+        return currentTime;
+    }
 }

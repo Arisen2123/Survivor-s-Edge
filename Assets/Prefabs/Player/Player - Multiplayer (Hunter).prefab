@@ -117,9 +117,9 @@ MonoBehaviour:
   m_ActiveFontFeatures: 6e72656b
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
+  m_isRichText: 0
+  m_EmojiFallbackSupport: 0
+  m_parseCtrlCharacters: 0
   m_isOrthographic: 1
   m_isCullingEnabled: 0
   m_horizontalMapping: 0
@@ -224,7 +224,6 @@ GameObject:
   - component: {fileID: 642939935245022487}
   - component: {fileID: 392405239259720051}
   - component: {fileID: 533084305530937647}
-  - component: {fileID: 8013493601354682653}
   - component: {fileID: 3925996182962632643}
   - component: {fileID: 98666015875982712}
   - component: {fileID: 1308054438722363900}
@@ -371,47 +370,11 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!58 &8013493601354682653
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5578390669929314451}
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
 --- !u!70 &3925996182962632643
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1118,7 +1081,7 @@ MonoBehaviour:
     m_TrimEdge: 0.3
     m_FlipX: 0
     m_FlipY: 0
-    m_InitialTrim: 0.04
+    m_InitialTrim: 0
   m_CastingOption: 1
   m_PreviousTrimEdge: 0.3
   m_PreviousEdgeProcessing: 1
@@ -1150,12 +1113,12 @@ MonoBehaviour:
   strLossOnDeath: 1
   dexLossOnDeath: 1
   intLossOnDeath: 1
+  critLossOnDeath: 1
   disableWhenDead:
   - {fileID: -8730518436759826485}
   - {fileID: 6889099065722528320}
   collidersToDisable:
   - {fileID: 342907705541115497, guid: 6f618b34c65c98d4195bd4cc4edd69d1, type: 3}
-  - {fileID: 7870428680440812921, guid: 6f618b34c65c98d4195bd4cc4edd69d1, type: 3}
   renderersToDisable:
   - {fileID: 7859782110808886697, guid: 6f618b34c65c98d4195bd4cc4edd69d1, type: 3}
   IsAlive:

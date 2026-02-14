@@ -134,6 +134,8 @@ public sealed class RaidReadyZone : NetworkBehaviour
     {
         _raidLoading = true;
         countdownText.gameObject.SetActive(false);
+        TimeManager.Instance.StartTimer();
+        StartRaidTimerClientRpc();
         NetworkManager.SceneManager.LoadScene(raidSceneName, LoadSceneMode.Single);
     }
 
@@ -155,6 +157,12 @@ public sealed class RaidReadyZone : NetworkBehaviour
         {
             countdownText.gameObject.SetActive(false);
         }
+    }
+
+    [ClientRpc]
+    private void StartRaidTimerClientRpc()
+    {
+        TimeManager.Instance.StartTimer();
     }
 
 }

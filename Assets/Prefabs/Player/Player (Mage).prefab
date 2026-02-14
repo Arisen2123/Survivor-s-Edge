@@ -29,6 +29,7 @@ GameObject:
   - component: {fileID: 2046156023794961351}
   - component: {fileID: 1827955923255105621}
   - component: {fileID: -5432008667596866504}
+  - component: {fileID: 9205512056397808290}
   m_Layer: 10
   m_Name: Player (Mage)
   m_TagString: Mage
@@ -573,6 +574,18 @@ MonoBehaviour:
     - rid: 1974227616944357663
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
+--- !u!114 &9205512056397808290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3284303903221935434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd958bc043fc7374890d9cc4ea02ef0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileDamageSource
 --- !u!1 &5244883990040749620
 GameObject:
   m_ObjectHideFlags: 0

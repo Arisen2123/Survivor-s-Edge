@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 1643307850349952775}
   - component: {fileID: 5122771996692811654}
   - component: {fileID: 3388577444243171291}
+  - component: {fileID: 891477146337883852}
   m_Layer: 0
   m_Name: NetworkControl
   m_TagString: NetworkRoot
@@ -162,3 +163,22 @@ MonoBehaviour:
   wallLayer:
     serializedVersion: 2
     m_Bits: 256
+--- !u!114 &891477146337883852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8264487856111066520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 751f9f4380c92604d83c49b666932f7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LateJoinBlocker
+  blockJoinInScenes:
+  - MultiplayerRaid
+  - MultiplayerRaid 1
+  - MultiplayerRaid 2
+  - MultiplayerRaid 3
+  - StartingLocation
+  useRaidStartedFlag: 1

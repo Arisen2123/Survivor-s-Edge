@@ -36,8 +36,8 @@ public sealed class LobbyUIController : MonoBehaviour
                 LobbyState.Instance.Players.OnListChanged += OnLobbyChanged;
                 _hooked = true;
 
-                Refresh();       // initial draw (important)
-                PushMyNickname(); // send nickname once connected
+                Refresh();
+                PushMyNickname();
                 yield break;
             }
             yield return null;
@@ -54,8 +54,7 @@ public sealed class LobbyUIController : MonoBehaviour
     {
         if (NetworkManager.Singleton == null) return;
         if (clientId != NetworkManager.Singleton.LocalClientId) return;
-
-        // Now it's safe to submit nickname.
+        
         PushMyNickname();
     }
 
@@ -76,8 +75,7 @@ public sealed class LobbyUIController : MonoBehaviour
 
         LobbyState.Instance.Players.OnListChanged += OnLobbyChanged;
         Refresh();
-
-        // Push nickname once connected (safe if called multiple times).
+        
         if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsClient)
             PushMyNickname();
     }
@@ -113,9 +111,6 @@ public sealed class LobbyUIController : MonoBehaviour
         if (!NetworkManager.Singleton.IsClient) return;
 
         string nick;
-        // var nick = nicknameInput != null && !string.IsNullOrWhiteSpace(nicknameInput.text)
-        //     ? nicknameInput.text.Trim()
-        //     : "Player";
         if (nicknameInput != null && !string.IsNullOrWhiteSpace(nicknameInput.text))
         {
             nick = nicknameInput.text.Trim();
@@ -128,8 +123,7 @@ public sealed class LobbyUIController : MonoBehaviour
         {
             nick = "Player";
         }
-
-        // FixedString32Bytes max is 32 bytes; keep it short
+        
         if (nick.Length > 16) nick = nick.Substring(0, 16);
 
         LobbyState.Instance.SubmitNicknameServerRpc(nick);
@@ -140,7 +134,7 @@ public sealed class LobbyUIController : MonoBehaviour
         foreach (var s in slots) s.BindEmpty();
         if (LobbyState.Instance == null) return;
 
-        var list = LobbyState.Instance.Players; // join order (append order) [web:76]
+        var list = LobbyState.Instance.Players;
         for (int i = 0; i < slots.Length && i < list.Count; i++)
         {
             var p = list[i];

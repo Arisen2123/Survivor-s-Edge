@@ -19,13 +19,13 @@ public class FullMapControler : MonoBehaviour
     {
         if (FullMapActionUI == null || FullMapActionPlayer == null) return;
         
-        if (FullMapActionPlayer.WasPressedThisFrame())
+        if (FullMapActionPlayer.WasPressedThisFrame() && !MapUI.activeSelf)
         {
             actions.FindActionMap("Player").Disable();
             actions.FindActionMap("UI").Enable();
             MapUI.SetActive(true);
         }
-        else if (FullMapActionUI.WasPressedThisFrame())
+        else if (FullMapActionUI.WasPressedThisFrame() && MapUI.activeSelf)
         {
             actions.FindActionMap("Player").Enable();
             actions.FindActionMap("UI").Disable();

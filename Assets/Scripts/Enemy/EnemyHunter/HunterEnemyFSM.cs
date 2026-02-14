@@ -31,6 +31,7 @@ public class HunterEnemyFSM : NetworkBehaviour
     private bool isAttacking = false;
     //private bool inAttackAnim = false;
     public float meleeEnemyMovementSpeed = 1.8f;
+    private CapsuleCollider2D capsuleCollider;
     
 
     private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
@@ -72,10 +73,12 @@ public class HunterEnemyFSM : NetworkBehaviour
         agent.updateUpAxis = false;
         currentState = EnemyState.Patrol;
         agent.speed = meleeEnemyMovementSpeed;
+        capsuleCollider = GetComponent<CapsuleCollider2D>();
     }
 
     void Update()
     {
+        if (currentState == EnemyState.IsDefeat && !capsuleCollider.enabled) return; 
         if (!IsNgoRunning)
         {
             TickAi();
@@ -123,6 +126,7 @@ public class HunterEnemyFSM : NetworkBehaviour
     {
         if (PlayerInRange())
         {
+            if (currentState == EnemyState.IsDefeat) return;
             currentState = EnemyState.ChasePlayer;
         }
 
@@ -210,6 +214,7 @@ public class HunterEnemyFSM : NetworkBehaviour
 
     public void ChasePlayer()
     {
+        if (currentState == EnemyState.IsDefeat) return;
         Collider2D player = Physics2D.OverlapCircle(transform.position, 8f, playerLayer);
         if (player != null)
         {
@@ -231,6 +236,7 @@ public class HunterEnemyFSM : NetworkBehaviour
         else
         {
             currentState = EnemyState.Patrol;
+            agent.ResetPath();
         }
     }
 
@@ -346,7 +352,7 @@ public class HunterEnemyFSM : NetworkBehaviour
     
     private void isDefeat()
     {
-        CapsuleCollider2D capsuleCollider = GetComponent<CapsuleCollider2D>();
+        //CapsuleCollider2D capsuleCollider = GetComponent<CapsuleCollider2D>();
         if (capsuleCollider.enabled)
             capsuleCollider.enabled = false;
         if (agent.enabled)

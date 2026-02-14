@@ -118,6 +118,7 @@ public class HunterEnemyHealth : NetworkBehaviour, IDamageable
         Animator anim = GetComponent<Animator>();
         fsm.currentState = HunterEnemyFSM.EnemyState.IsDefeat;
         anim.SetTrigger("isDead");
+        anim.SetBool("isDefeat", true);
         anim.SetBool("CanAttack", false);
     }
     

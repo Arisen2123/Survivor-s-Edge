@@ -259,7 +259,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7675853902026570383}
         m_TargetAssemblyTypeName: EndRunUI, Assembly-CSharp
-        m_MethodName: ContinueButton
+        m_MethodName: CloseButton
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1063,6 +1063,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4e44bf8ef782d947a8689f210ce1dfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultiplayerEndRunButtonhandler
+  ShowTopMostFoldoutHeaderGroup: 1
   backToMenuButton: {fileID: 7491286197785368694}
   continueButton: {fileID: 1720104935327325723}
   closeButton: {fileID: 8325246198472562546}

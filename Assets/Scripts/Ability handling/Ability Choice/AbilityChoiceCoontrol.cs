@@ -19,13 +19,13 @@ public class AbilityChoiceCoontrol : MonoBehaviour
     {
         if (abilityChoiceActionUI == null || abilityChoiceActionPlayer == null) return;
         
-        if (abilityChoiceActionPlayer.WasPressedThisFrame())
+        if (abilityChoiceActionPlayer.WasPressedThisFrame() && !abilityChoiceObj.activeSelf)
         {
             actions.FindActionMap("Player").Disable();
             actions.FindActionMap("UI").Enable();
             abilityChoiceObj.SetActive(true);
         }
-        else if (abilityChoiceActionUI.WasPressedThisFrame())
+        else if (abilityChoiceActionUI.WasPressedThisFrame() && abilityChoiceObj.activeSelf)
         {
             actions.FindActionMap("Player").Enable();
             actions.FindActionMap("UI").Disable();

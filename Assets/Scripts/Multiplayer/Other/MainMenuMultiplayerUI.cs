@@ -252,19 +252,28 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
     
     private void OnClientDisconnected(ulong clientId)
     {
+        bool wasConnecting = waitingForConnect;
         waitingForConnect = false;
 
+        if (NetworkManager.Singleton == null) return;
         if (clientId != NetworkManager.Singleton.LocalClientId) return;
+
         if (connectTimeoutRoutine != null) StopCoroutine(connectTimeoutRoutine);
 
         lobbyUI.HideLobby();
 
         if (NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsServer)
         {
-            if (!userRequestedLeave )
+            if (!userRequestedLeave)
             {
+                if (wasConnecting)
+                {
+                    ShowError("Connection refused: Raid has already started.");
+                    if (popUp != null) popUp.SetActive(false);
+                    return;
+                }
+
                 ShowError("Error has occured: Host terminated the session (or connection lost).");
-                
                 if (popUp != null) popUp.SetActive(true);
             }
             else
@@ -272,6 +281,7 @@ public sealed class MainMenuMultiplayerUI : MonoBehaviour
                 HideStatus();
             }
         }
+
         userRequestedLeave = false;
     }
     private void OnClientConnected(ulong clientId)

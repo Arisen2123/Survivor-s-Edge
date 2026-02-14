@@ -18,6 +18,7 @@ public class NetworkPlayerRespawn : NetworkBehaviour
     [SerializeField] private int strLossOnDeath = 1;
     [SerializeField] private int dexLossOnDeath = 1;
     [SerializeField] private int intLossOnDeath = 1;
+    [SerializeField] private int critLossOnDeath = 1;
 
     [Header("Soft-despawn (disable across all clients)")]
     [SerializeField] private Behaviour[] disableWhenDead;
@@ -28,6 +29,7 @@ public class NetworkPlayerRespawn : NetworkBehaviour
         new(true, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private PlayerNetStats stats;
+    private PlayerNetStatUpgrades upgrades;
     private Coroutine respawnRoutine;
     private bool awaitingRespawnClick;
     
@@ -48,7 +50,8 @@ public class NetworkPlayerRespawn : NetworkBehaviour
     private void Awake()
     {
         stats = GetComponent<PlayerNetStats>();
-
+        upgrades = GetComponent<PlayerNetStatUpgrades>();
+        
         if (respawnPoint == null && !string.IsNullOrWhiteSpace(respawnPointTag))
         {
             var sp = GameObject.FindWithTag(respawnPointTag);
@@ -106,7 +109,8 @@ public class NetworkPlayerRespawn : NetworkBehaviour
             
             // Hide/disable this player for everyone (your "SetActive(false)" effect)
             Rigidbody2D rb = GetComponent<Rigidbody2D>();
-            rb.linearVelocity = Vector2.zero;
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
+            // rb.linearVelocity = Vector2.zero;
             SetAvatarActiveClientRpc(false);
 
             // Show UI only for the owning client (also starts spectate locally)
@@ -153,22 +157,19 @@ public class NetworkPlayerRespawn : NetworkBehaviour
     private void ApplyDeathStatPenalty_Server()
     {
         if (!IsServer) return;
-        if (stats == null) stats = GetComponent<PlayerNetStats>();
-        if (stats == null) return;
+        if (upgrades == null) upgrades = GetComponent<PlayerNetStatUpgrades>();
+        if (upgrades == null) return;
 
-        stats.Vitality.Value = Mathf.Max(0, stats.Vitality.Value - vitLossOnDeath);
-        stats.Strength.Value = Mathf.Max(0, stats.Strength.Value - strLossOnDeath);
-        stats.Agility.Value = Mathf.Max(0, stats.Agility.Value - dexLossOnDeath);
-        stats.Intelligence.Value = Mathf.Max(0, stats.Intelligence.Value - intLossOnDeath);
-
-        stats.ServerRecomputeDerivedMax();
+        upgrades.ApplyDeathPenaltyServer(vitLossOnDeath, strLossOnDeath, dexLossOnDeath, intLossOnDeath, critLossOnDeath);
+        
+        FindAnyObjectByType<UpgradeManager>().UpdateUI();
     }
 
     private void ServerDoRespawn()
     {
         if (!IsServer) return;
         
-        if (stats != null)
+        if (upgrades != null)
         {
             stats.Shield.Value = 0;
             stats.Health.Value = stats.MaxHealth.Value;
@@ -178,6 +179,9 @@ public class NetworkPlayerRespawn : NetworkBehaviour
         
         if (respawnPoint != null)
         {
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            rb.constraints = RigidbodyConstraints2D.None;
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
             GetComponent<NetworkTransform>().Teleport(respawnPoint.position, Quaternion.identity, transform.lossyScale);
         }
         IsAlive.Value = true;

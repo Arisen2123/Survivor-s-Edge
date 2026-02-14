@@ -4,8 +4,11 @@ public static class DisconnectReason
     // False = session ended externally (host terminated / connection lost).
     public static bool LocalUserInitiated = true;
 
+    public static bool ExpectedRefusal = false;
+
     public static void Reset()
     {
         LocalUserInitiated = false;
+        ExpectedRefusal = false;
     }
 }

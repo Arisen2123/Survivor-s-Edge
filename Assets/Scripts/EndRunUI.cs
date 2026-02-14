@@ -40,6 +40,9 @@ public class EndRunUI : NetworkBehaviour
         {
             enemiesCounterValue.text = SinglePlayerGameSummary.defeatedEnemies.ToString();
             expValue.text = SinglePlayerGameSummary.CollectedExp.ToString();
+            
+            TimeManager.Instance.StopTimer();
+            TimeManager.Instance.ResetTimer();
         }
         else
         {
@@ -50,10 +53,10 @@ public class EndRunUI : NetworkBehaviour
             
             enemiesCounterValue.text = enemiesKilled.ToString();
             expValue.text = xpCollected.ToString();
+            
+            TimeManager.Instance.ResetTimer();
         }
         
-        TimeManager.Instance.StopTimer();
-        TimeManager.Instance.ResetTimer();
     }
     
     public void BackToMenu()
@@ -77,14 +80,6 @@ public class EndRunUI : NetworkBehaviour
     {
         if (IsNgoRunning)
         {
-            if (isDefeat)
-            {
-                gameObject.SetActive(false);
-                isDefeat = false;
-                NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
-                return;
-            }
-            
             if (NetworkManager.Singleton.IsHost)
             {
                 foreach (var player in NetworkManager.Singleton.ConnectedClients.Values)
@@ -103,6 +98,20 @@ public class EndRunUI : NetworkBehaviour
         SinglePlayerGameSummary.defeatedEnemies = 0;
         saveManager.SaveAll();
         SceneManager.LoadScene(1);
+    }
+
+    public void CloseButton()
+    {
+        if (IsNgoRunning)
+        {
+            if (isDefeat)
+            {
+                gameObject.SetActive(false);
+                isDefeat = false;
+                NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
+                return;
+            }
+        }
     }
     
     

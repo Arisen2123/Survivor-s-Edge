@@ -275,7 +275,7 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
-    private void UpdateUI()
+    public void UpdateUI()
     {
         int j = 0;
         foreach (var panel in Panels)
@@ -491,6 +491,7 @@ public class UpgradeManager : MonoBehaviour
             
             stats = new PlayerStats { MaxPoint = 5 };
             lastKnownAbilityPoints = netStats.AbilityPoints.Value;
+            mpUiDirty = true;
         }
     }
 }
