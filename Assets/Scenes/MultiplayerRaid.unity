@@ -38602,6 +38602,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 43484526107542796, guid: 443fbb02e937b05439885404bdedde34, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1789477075
+      objectReference: {fileID: 0}
+    - target: {fileID: 43484526107542796, guid: 443fbb02e937b05439885404bdedde34, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43484526107542796, guid: 443fbb02e937b05439885404bdedde34, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2531146861
+      objectReference: {fileID: 0}
     - target: {fileID: 3211845948214896237, guid: 443fbb02e937b05439885404bdedde34, type: 3}
       propertyPath: m_Name
       value: EndRunUI

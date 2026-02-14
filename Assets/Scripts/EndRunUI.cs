@@ -80,13 +80,13 @@ public class EndRunUI : NetworkBehaviour
     {
         if (IsNgoRunning)
         {
-            if (isDefeat)
-            {
-                gameObject.SetActive(false);
-                isDefeat = false;
-                NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
-                return;
-            }
+            // if (isDefeat)
+            // {
+            //     gameObject.SetActive(false);
+            //     isDefeat = false;
+            //     NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
+            //     return;
+            // }
             
             if (NetworkManager.Singleton.IsHost)
             {
@@ -106,6 +106,20 @@ public class EndRunUI : NetworkBehaviour
         SinglePlayerGameSummary.defeatedEnemies = 0;
         saveManager.SaveAll();
         SceneManager.LoadScene(1);
+    }
+
+    public void CloseButton()
+    {
+        if (IsNgoRunning)
+        {
+            if (isDefeat)
+            {
+                gameObject.SetActive(false);
+                isDefeat = false;
+                NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
+                return;
+            }
+        }
     }
     
     

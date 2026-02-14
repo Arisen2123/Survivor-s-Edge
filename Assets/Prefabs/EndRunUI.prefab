@@ -259,7 +259,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7675853902026570383}
         m_TargetAssemblyTypeName: EndRunUI, Assembly-CSharp
-        m_MethodName: ContinueButton
+        m_MethodName: CloseButton
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

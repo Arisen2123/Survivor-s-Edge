@@ -69,7 +69,7 @@ public sealed class PlayerNetStatUpgrades : NetworkBehaviour
         SpentPoints.Value = spent;
     }
     
-    private void ApplyToNetStats()
+    public void ApplyToNetStats()
     {
         if (!IsServer) return;
         if (netStats == null) return;
@@ -81,6 +81,25 @@ public sealed class PlayerNetStatUpgrades : NetworkBehaviour
         netStats.CriticalChance.Value = baseCrit + BonusCrit.Value;
         
         netStats.ServerRecomputeDerivedMax();
+    }
+    
+    public void ApplyDeathPenaltyServer(int vitLoss, int strLoss, int dexLoss, int intLoss, int critLoss)
+    {
+        if (!IsServer) return;
+        if (netStats == null) return;
+        Debug.LogWarning($"vit: {BonusVit.Value  - vitLoss}, str: {BonusStr.Value  - strLoss}, dex: {BonusDex.Value  - dexLoss}, int: {BonusInt.Value  - intLoss}, crit: {BonusCrit.Value - critLoss}");
+
+        BonusVit.Value  = Mathf.Clamp(BonusVit.Value  - vitLoss,  MinBonus, MaxBonusPerStat);
+        BonusStr.Value  = Mathf.Clamp(BonusStr.Value  - strLoss,  MinBonus, MaxBonusPerStat);
+        BonusDex.Value  = Mathf.Clamp(BonusDex.Value  - dexLoss,  MinBonus, MaxBonusPerStat);
+        BonusInt.Value  = Mathf.Clamp(BonusInt.Value  - intLoss,  MinBonus, MaxBonusPerStat);
+        BonusCrit.Value = Mathf.Clamp(BonusCrit.Value - critLoss, MinBonus, MaxBonusPerStat);
+        
+
+        RecomputeSpentPointsServer();
+        
+
+        ApplyToNetStats();
     }
     
     [ServerRpc]

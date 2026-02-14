@@ -29,6 +29,7 @@ public class NetworkPlayerRespawn : NetworkBehaviour
         new(true, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private PlayerNetStats stats;
+    private PlayerNetStatUpgrades upgrades;
     private Coroutine respawnRoutine;
     private bool awaitingRespawnClick;
     
@@ -49,7 +50,8 @@ public class NetworkPlayerRespawn : NetworkBehaviour
     private void Awake()
     {
         stats = GetComponent<PlayerNetStats>();
-
+        upgrades = GetComponent<PlayerNetStatUpgrades>();
+        
         if (respawnPoint == null && !string.IsNullOrWhiteSpace(respawnPointTag))
         {
             var sp = GameObject.FindWithTag(respawnPointTag);
@@ -155,23 +157,19 @@ public class NetworkPlayerRespawn : NetworkBehaviour
     private void ApplyDeathStatPenalty_Server()
     {
         if (!IsServer) return;
-        if (stats == null) stats = GetComponent<PlayerNetStats>();
-        if (stats == null) return;
+        if (upgrades == null) upgrades = GetComponent<PlayerNetStatUpgrades>();
+        if (upgrades == null) return;
 
-        stats.Vitality.Value = Mathf.Max(0, stats.Vitality.Value - vitLossOnDeath);
-        stats.Strength.Value = Mathf.Max(0, stats.Strength.Value - strLossOnDeath);
-        stats.Agility.Value = Mathf.Max(0, stats.Agility.Value - dexLossOnDeath);
-        stats.Intelligence.Value = Mathf.Max(0, stats.Intelligence.Value - intLossOnDeath);
-        stats.CriticalChance.Value = Mathf.Max(0, stats.CriticalChance.Value - critLossOnDeath);
-
-        stats.ServerRecomputeDerivedMax();
+        upgrades.ApplyDeathPenaltyServer(vitLossOnDeath, strLossOnDeath, dexLossOnDeath, intLossOnDeath, critLossOnDeath);
+        
+        FindAnyObjectByType<UpgradeManager>().UpdateUI();
     }
 
     private void ServerDoRespawn()
     {
         if (!IsServer) return;
         
-        if (stats != null)
+        if (upgrades != null)
         {
             stats.Shield.Value = 0;
             stats.Health.Value = stats.MaxHealth.Value;

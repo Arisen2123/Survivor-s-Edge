@@ -275,7 +275,7 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
-    private void UpdateUI()
+    public void UpdateUI()
     {
         int j = 0;
         foreach (var panel in Panels)
