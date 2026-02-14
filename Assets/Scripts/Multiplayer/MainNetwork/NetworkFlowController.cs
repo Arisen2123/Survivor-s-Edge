@@ -68,6 +68,7 @@ public class NetworkFlowController : NetworkBehaviour
         
         _spawningScheduled = false;
         
+        LateJoinBlocker.ServerMarkRaidStarted();
         NetworkManager.Singleton.SceneManager.LoadScene(startingLocationScene, LoadSceneMode.Single);
     }
 

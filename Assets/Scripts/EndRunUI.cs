@@ -80,14 +80,6 @@ public class EndRunUI : NetworkBehaviour
     {
         if (IsNgoRunning)
         {
-            // if (isDefeat)
-            // {
-            //     gameObject.SetActive(false);
-            //     isDefeat = false;
-            //     NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerNetStats>().ResetSessionStats();
-            //     return;
-            // }
-            
             if (NetworkManager.Singleton.IsHost)
             {
                 foreach (var player in NetworkManager.Singleton.ConnectedClients.Values)

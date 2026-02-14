@@ -101,12 +101,12 @@ public class PauseMenuControls : NetworkBehaviour
         if (NetworkManager.Singleton.IsHost)
         {
             StartCoroutine(HostReturnEveryoneToMenuThenShutdown());
+            LateJoinBlocker.ServerResetRaidStarted();
         }
         else
         {
             StartCoroutine(ClientReturnToMenuRoutine());
         }
-        
     }
 
     private IEnumerator ClientReturnToMenuRoutine()
