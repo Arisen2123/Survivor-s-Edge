@@ -9,6 +9,7 @@ public class ExplosionDamage : MonoBehaviour
     public Sprite CenterExplosion;
     public Sprite RingExlosion;
     private SpriteRenderer SR;
+    public ProjectileDamageSource source;
 
     private void OnEnable()
     {
@@ -19,6 +20,7 @@ public class ExplosionDamage : MonoBehaviour
     private void Awake()
     {
         SR = GetComponent<SpriteRenderer>();
+        source = GetComponent<ProjectileDamageSource>();
     }
 
     public void Active()
@@ -31,7 +33,7 @@ public class ExplosionDamage : MonoBehaviour
         {
             if (!enemy.isTrigger)
             {
-                enemy.gameObject.GetComponent<IDamageable>().TakeHit(ExplosionDamageEnemy());
+                enemy.gameObject.GetComponent<IDamageable>().TakeHit(ExplosionDamageEnemy(), source);
             }
             
         }
