@@ -86,15 +86,16 @@ public class levelCreator : NetworkBehaviour
     private IEnumerator GenerateLevel()
     {
         roomsCreate.CreateRooms();
+        //yield return new WaitForSeconds(6f);
         MST.Init();
-        
+        //yield return new WaitForSeconds(6f);
         if (IsNgoRunning && IsServer)
         {
             GetComponent<NetworkLevelSync>().ServerBroadcastGeneratedMap();
         }
         
         wallGen.InitWalls();
-        
+        //yield return new WaitForSeconds(6f);
         yield return new WaitForEndOfFrame();
         
         navMeshBuild.BakeNavMesh();
@@ -106,7 +107,7 @@ public class levelCreator : NetworkBehaviour
         if (!IsNgoRunning) CurrentClassPosition();
         
         InitEnvironment.Init();
-        
+        // return new WaitForSeconds(6f);
         yield return new WaitForEndOfFrame();
         
         InitEnemy.Init();

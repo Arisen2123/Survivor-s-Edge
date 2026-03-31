@@ -228,7 +228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3424122977
+  GlobalObjectIdHash: 572873554
   InScenePlacedSourceGlobalObjectIdHash: 572873554
   DeferredDespawnTick: 0
   Ownership: 1
@@ -331,7 +331,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   ShowTopMostFoldoutHeaderGroup: 1
-  expWorth: 5
+  expWorth: 1500
   maxHealth: 45
   currentHealth: 45
   HpBar: {fileID: 8173524209911066947}
