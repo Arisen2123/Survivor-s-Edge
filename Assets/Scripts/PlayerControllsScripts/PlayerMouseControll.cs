@@ -1,64 +1,140 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
+using Unity.Mathematics;
 
 public class PlayerMouseControll : MonoBehaviour
 {
     private Vector3 target;
-    public float attackRange = 1.5f;
-    public NavMeshAgent player;
-    private Transform enemyTarget;
-    public LayerMask enemyLayer;
+    [HideInInspector] public NavMeshAgent player;
+    public Animator anim;
+    private Rigidbody2D rb;
+    private SpriteRenderer SR;
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask enemyLayer;
+    
+    public Movement.State MoveState;
+    [HideInInspector] public float dashSpeedDrop;
+    [HideInInspector] public float dashSpeed;
+    [HideInInspector] public float minimumDashSpeed;
+    
+    private Vector2 currentDashDir;
 
     private void Awake()
     {
         //player = GetComponent<NavMeshAgent>();
+        // anim = GetComponent<Animator>();
+        player = GetComponent<NavMeshAgent>();
+        rb = GetComponent<Rigidbody2D>();
         player.updateRotation = false;
         player.updateUpAxis = false;
+        player.updatePosition = false;
+        SR = GetComponent<SpriteRenderer>();
+    }
+    
+    private void Start()
+    {
+        anim.runtimeAnimatorController = anim.runtimeAnimatorController;
+        MoveState = Movement.State.Normal;
     }
 
     private void Update()
     {
-        if (Mouse.current.rightButton.wasPressedThisFrame)
+        if (Mouse.current.rightButton.wasPressedThisFrame && MoveState == Movement.State.Normal)
         {
             Vector3 mousePosition = Mouse.current.position.ReadValue();
-            mousePosition.z = 10f; 
+            mousePosition.z = 10f;
             target = Camera.main.ScreenToWorldPoint(mousePosition);
             target.z = 0f;
-            
-            RaycastHit2D[] hits = Physics2D.RaycastAll(target, Vector2.zero);
-            
-            if (hits.Length == 1 && LayerMask.LayerToName(hits[0].collider.gameObject.layer)== "ground")
+            Collider2D[] enemyHits = Physics2D.OverlapPointAll(target, enemyLayer);
+            foreach (var enemyHit in enemyHits)
             {
-                //Debug.Log("Kliknięto w: " + hi.collider.name + " | Layer: " + LayerMask.LayerToName(hi.collider.gameObject.layer));
-                player.SetDestination(target);
+                if (!enemyHit.isTrigger) return;
             }
-            
-            if (LayerMask.LayerToName(hits[0].collider.gameObject.layer)== "enemy")
+            Collider2D[] hits = Physics2D.OverlapPointAll(target, groundLayer);
+            foreach (Collider2D hit in hits)
             {
-                Collider2D enemy = Physics2D.OverlapCircle(transform.position, attackRange, enemyLayer);
-                if (enemy != null && enemy.name == hits[0].collider.gameObject.name)
+                if (hit != null && hit.isTrigger)
                 {
-                    Attack();
-                }
-                else
-                {
-                    enemyTarget = hits[0].collider.transform;
-                    Vector2 direction = (enemyTarget.position - transform.position).normalized;
-                    Vector2 stopPosition = (Vector2)enemyTarget.position - direction * attackRange;
-                    player.SetDestination(stopPosition);
+                    AnimationCon(target);
+                    player.ResetPath();
+                    player.velocity = Vector3.zero;
+                    rb.linearVelocity = Vector3.zero;
+                    player.SetDestination(target);
+                    return;
                 }
             }
         }
+        if (MoveState == Movement.State.Dashing)
+        {
+            dashSpeed -= dashSpeed * dashSpeedDrop * Time.deltaTime;
+            if (dashSpeed < minimumDashSpeed)
+            {
+                MoveState = Movement.State.Normal;
+                rb.linearVelocity = Vector2.zero;
+                player.nextPosition = transform.position; 
+            }
+        }
+        bool isMoving = player.velocity.magnitude > 0.05f;
+        anim.SetBool("isMoving", isMoving);
+        //anim.SetBool("isMoving", !(Vector3.Distance(transform.position, lastPosition) < 0.01f));
     }
 
-    private void Attack()
+    public void StartDash()
     {
-        Debug.Log("Attack ");
+        if (anim.GetBool("isMoving"))
+        {
+            MoveState = Movement.State.Dashing;
+            Debug.Log("dash");
+            currentDashDir = (GetTargetPosition() - transform.position).normalized;
+            player.ResetPath();
+        }
+        else
+        {
+            MoveState = Movement.State.Normal;
+        }
     }
+
+    private void FixedUpdate()
+    {
+        if (player.hasPath && MoveState == Movement.State.Normal)
+        {
+            Vector3 next = player.nextPosition;
+            Vector2 newPos = Vector2.MoveTowards(rb.position, next, player.speed );
+            rb.MovePosition(newPos);
+        }
+        else if (MoveState == Movement.State.Dashing)
+        {
+            rb.linearVelocity = currentDashDir * dashSpeed;
+        }
+
+    }
+    
     public Vector3 GetTargetPosition()
     {
         return target;
+    }
+    private void AnimationCon(Vector3 target)
+    {
+        //Debug.Log("Anim Con hello");
+        SR.flipX = false;
+        Vector2 animMovement = (target - transform.position).normalized;
+        if (math.abs(animMovement.x) > math.abs(animMovement.y))
+        {
+            anim.SetFloat("moveX", math.abs(animMovement.x));
+            if (animMovement.x > 0)
+                //transform.localScale = new Vector3(-1, 1, 1);
+                SR.flipX = true;
+            else
+                //transform.localScale = new Vector3(1, 1, 1);
+                SR.flipX = false;
+            anim.SetFloat("moveY", 0f);
+        }
+        else
+        {
+            anim.SetFloat("moveY", animMovement.y);
+            anim.SetFloat("moveX", 0f);
+        }
     }
 }
 

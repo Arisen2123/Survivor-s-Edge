@@ -3,7 +3,25 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Hunter
+  - Mage
+  - Enemy
+  - Ground
+  - PlayerSpawn
+  - MinimapCamera
+  - HUD
+  - NetworkRoot
+  - UI Utility
+  - MagicProjectile
+  - BasicArrow
+  - IceHolder
+  - TripleHolder
+  - FireHolder
+  - EnemySpawn
+  - EnemySpawnMelee
+  - BossUI
+  - NextLevelPortal
   layers:
   - Default
   - TransparentFX
@@ -13,12 +31,12 @@ TagManager:
   - UI
   - ground
   - enemy
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Walls
+  - HunterArrow
+  - Player
+  - EnemyArrow
+  - MapIcon
+  - PoisonCircle
   - 
   - 
   - 
@@ -41,11 +59,29 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: MiniMapBackground
+    uniqueID: 429513731
+    locked: 0
   - name: ground
     uniqueID: 2437765695
     locked: 0
+  - name: PoisonCircle
+    uniqueID: 2089241845
+    locked: 0
+  - name: walls
+    uniqueID: 3501500791
+    locked: 0
+  - name: masters
+    uniqueID: 436390117
+    locked: 0
   - name: player
     uniqueID: 3119250701
+    locked: 0
+  - name: torch
+    uniqueID: 138658211
+    locked: 0
+  - name: fogOfWar
+    uniqueID: 4043335049
     locked: 0
   m_RenderingLayers:
   - Default

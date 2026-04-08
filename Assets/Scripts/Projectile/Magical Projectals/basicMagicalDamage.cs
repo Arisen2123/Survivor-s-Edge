@@ -1,0 +1,98 @@
+using Unity.Netcode;
+using UnityEngine;
+using IDamageable = InterfaceDamageable.IDamageable;
+public class basicMagicalDamage : MonoBehaviour
+{
+    private CapsuleCollider2D boxCollider;
+    private int enemyLayer = 7;
+    
+    public int baseDamage = 10;
+    public float critMultiplier = 1.5f;
+    
+    public AttackStats.AttackEffectType effects;
+    public AttackStats.DamageType DamageTypeScale;
+    
+    private ProjectileDamageSource source;
+    
+    private bool IsNgoRunning => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+    
+    
+    private void Awake()
+    {
+        boxCollider = GetComponent<CapsuleCollider2D>();
+        source = GetComponent<ProjectileDamageSource>();
+    }
+    
+    public AttackStats.AttackData MagicalDamage()
+    {
+        return new AttackStats.AttackData()
+        {
+            damage = DamageCalculation(),
+            effects = effects,
+            DamageTypeScale = DamageTypeScale
+        };
+    }
+
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.layer != enemyLayer) return;
+
+        if (!IsNgoRunning)
+        {
+            ApplyDamage(other.gameObject);
+            // DiasableProjectile();
+            gameObject.GetComponent<Animator>().SetTrigger("Hit");
+            return;
+        }
+
+        if (!NetworkManager.Singleton.IsServer)
+        {
+            return;
+        }
+        
+        ApplyDamage(other.gameObject);
+        // DiasableProjectile();
+        
+        gameObject.GetComponent<Animator>().SetTrigger("Hit");
+    }
+    
+    private int DamageCalculation()
+    {
+        int damageScale = 0;
+        switch (DamageTypeScale)
+        {
+            case AttackStats.DamageType.Inteligent:
+                if (source != null) damageScale = source.GetInt();
+                break;
+            case AttackStats.DamageType.Dexterity:
+                if (source != null) damageScale = source.GetDex();
+                break;
+            default:
+                damageScale = 1;
+                break;
+        }
+        return baseDamage + (baseDamage * damageScale)/5;
+    }
+    
+    private bool isCriticalHit()
+    {
+        int crit = source != null ? source.GetCrit() : 0;
+        return Random.value*10 < crit;
+    }
+
+    private void ApplyDamage(GameObject target)
+    {
+        var enemy = target.GetComponent<IDamageable>();
+        if (enemy == null) return;
+        
+        var damageData = MagicalDamage();
+        if (isCriticalHit())
+        {
+            damageData.damage = (int)(baseDamage * critMultiplier);
+        }
+        
+        enemy.TakeHit(damageData, source);
+    }
+
+    
+}

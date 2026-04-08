@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 6befca7256cdae746bbdb54963725541
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - icon: {instanceID: 0}
+  - slotMask: {instanceID: 0}
+  - cooldownText: {instanceID: 0}
+  - stats: {fileID: 11400000, guid: 17268700531427e44858dea19c11f7bc, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

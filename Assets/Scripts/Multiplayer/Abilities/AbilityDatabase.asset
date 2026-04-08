@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57e924ec72063414397005853c36aded, type: 3}
+  m_Name: AbilityDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityDatabase
+  all:
+  - {fileID: 11400000, guid: 30d4fdfee06368748a0946dd947a29b0, type: 2}
+  - {fileID: 11400000, guid: 4f7e4d6cb89664f479189108958a8c42, type: 2}
+  - {fileID: 11400000, guid: 9fad3ae3c449fcc4ea89d28a6f81e805, type: 2}
+  - {fileID: 11400000, guid: d968f374a8439814ebd86fcc197012ae, type: 2}
+  - {fileID: 11400000, guid: 64c636fde4447cb44bb0d53f0353eeab, type: 2}
+  - {fileID: 11400000, guid: 1e71df444a232c247ba4ab5e0fe42d0f, type: 2}
+  - {fileID: 11400000, guid: 88bde04a608c14f44b2e5e885b828cd4, type: 2}
+  - {fileID: 11400000, guid: 0f8904dee08b29b408292a1aedf0127b, type: 2}
+  - {fileID: 11400000, guid: b03233eca47b64442a68549d5400876d, type: 2}
